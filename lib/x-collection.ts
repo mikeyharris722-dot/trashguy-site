@@ -4,7 +4,8 @@ import {readX,saveX} from './x-giveaway-store';
 import {siteDb} from './site-db';
 import {postInfo,username,type XEntry} from './x-giveaway';
 
-export type XCollection={id:string;postUrl:string;startedAt:string;status:'starting'|'running'|'succeeded'|'failed';runId?:string;entries?:XEntry[];raw?:number;limited?:boolean;partial?:boolean;stopRequested?:boolean;message?:string;costUsd?:number;retryable?:boolean};
+export type XCollection={id:string;postUrl:string;startedAt:string;status:'starting'|'running'|'succeeded'|'failed';runId?:string;maxItems?:number;entries?:XEntry[];raw?:number;limited?:boolean;partial?:boolean;stopRequested?:boolean;message?:string;costUsd?:number;retryable?:boolean};
+const REPLY_LIMIT=100;
 type ReplyRow={resultType?:string;sourceTarget?:string;inReplyToId?:string;author?:{id?:string;username?:string}};
 export function collectedEntries(rows:ReplyRow[],postId:string){
     if(!Array.isArray(rows))throw Error('Collector returned invalid reply data.');
@@ -45,7 +46,7 @@ export async function freeBudget(){
 async function patchJob(id:string,change:Partial<XCollection>){for(let i=0;i<8;i++){const {state,version}=await readX();const job=state.collections?.find(j=>j.id===id);if(!job)throw Error('Collection not found.');Object.assign(job,change);if(await saveX(state,version))return job;}throw Error('Collection is busy. Check again.');}
 export async function startCollection(url:string):Promise<XCollection>{
     const {postUrl}=postInfo(url);if(!postUrl)throw Error('Enter an X post URL.');
-    const recentFor=(jobs:XCollection[])=>jobs.slice().reverse().find(j=>j.postUrl===postUrl&&!(j.status==='failed'&&j.retryable===true)&&Date.now()-Date.parse(j.startedAt)<(j.status==='succeeded'?300000:86400000));
+    const recentFor=(jobs:XCollection[])=>jobs.slice().reverse().find(j=>j.postUrl===postUrl&&!(j.status==='succeeded'&&j.limited&&(j.maxItems||20)<REPLY_LIMIT)&&!(j.status==='failed'&&j.retryable===true)&&Date.now()-Date.parse(j.startedAt)<(j.status==='succeeded'?300000:86400000));
     const existing=recentFor((await readX()).state.collections||[]);
     if(existing){if(existing.status==='starting'&&!existing.runId)throw Error('This post already has a pending start. Check Apify before trying another run.');return existing.status==='running'?pollCollection(existing.id):existing;}
     // Do not reserve a job if API access/budget cannot be verified.
@@ -57,14 +58,14 @@ export async function startCollection(url:string):Promise<XCollection>{
         if(recent){if(recent.status==='starting'&&!recent.runId)throw Error('This post already has a pending start. Check Apify before trying another run.');return recent;}
         if(jobs.some(j=>['starting','running'].includes(j.status)&&Date.now()-Date.parse(j.startedAt)<240000))throw Error('Another collection is in progress. Please wait.');
         if(jobs.filter(j=>j.startedAt.slice(0,7)===now.toISOString().slice(0,7)).length>=60)throw Error('The free site limit of 60 collections this month has been reached.');
-        job={id:randomUUID(),postUrl,startedAt:now.toISOString(),status:'starting'};jobs.push(job);
+        job={id:randomUUID(),postUrl,startedAt:now.toISOString(),status:'starting',maxItems:REPLY_LIMIT};jobs.push(job);
         if(await saveX(state,version))break;job=undefined;
     }
     if(!job)throw Error('Collection is busy. Try again.');
     // Reserve durably before making a billable call. Ambiguous failures are never retried automatically.
     try{
         const result=await apify('acts/xquik~x-engagement-scraper/runs?timeout=180&memory=256&maxTotalChargeUsd=0.05',{
-            startUrls:[postUrl],engagementTypes:['replies'],maxItems:20,maxItemsPerTarget:20,scope:'direct',includeOriginalPost:false,
+            startUrls:[postUrl],engagementTypes:['replies'],maxItems:REPLY_LIMIT,maxItemsPerTarget:REPLY_LIMIT,scope:'direct',includeOriginalPost:false,
         });
         if(!/^[a-z0-9]+$/i.test(result.data?.id||''))throw Error('Collector returned no run ID.');
         return await patchJob(job.id,{runId:result.data.id,status:'running'});
@@ -89,9 +90,11 @@ export async function pollCollection(id:string):Promise<XCollection>{
     if(!partial&&['FAILED','ABORTED'].includes(run?.status))return patchJob(id,{status:'failed',retryable:true,message:'The collector '+(run.status==='ABORTED'?'was cancelled':'failed')+'. No list was loaded. Click Save & fetch replies to try again.'});
     if(run?.status!=='SUCCEEDED'&&!partial)throw Error('Collector returned an unknown status. Check the same run again.');
     if(!/^[a-z0-9]+$/i.test(run.defaultDatasetId||''))throw Error('Collector returned no dataset.');
-    const rows=await apify('datasets/'+run.defaultDatasetId+'/items?clean=true&limit=21');
+    // Older saved runs were launched with a 20-row cap. Keep their completeness checks intact.
+    const replyLimit=job.maxItems||20;
+    const rows=await apify('datasets/'+run.defaultDatasetId+'/items?clean=true&limit='+(replyLimit+1));
     const entries=collectedEntries(rows,postInfo(job.postUrl).postUrl.split('/').pop()!);
     if(partial&&!entries.length)return patchJob(id,{status:'failed',retryable:true,partial:true,raw:0,message:'The three-minute limit was reached before any replies were collected. Try again or import a CSV.'});
-    const limited=rows.length>=20;
-    return patchJob(id,{status:'succeeded',entries,raw:rows.length,limited,partial,costUsd:typeof run.usageTotalUsd==='number'?run.usageTotalUsd:undefined,message:limited?'The 20-reply safety limit was reached. This list may be incomplete; import a full CSV before drawing.':partial?'Partial results — some replies may be missing. The collector reached the three-minute limit; review the collected accounts before spinning.':'Available direct replies retrieved. Hidden, deleted or unavailable replies may be missing.'});
+    const limited=rows.length>=replyLimit;
+    return patchJob(id,{status:'succeeded',entries,raw:rows.length,limited,partial,costUsd:typeof run.usageTotalUsd==='number'?run.usageTotalUsd:undefined,message:limited?`The ${replyLimit}-reply safety limit was reached. This list may be incomplete; import a full CSV before drawing.`:partial?'Partial results — some replies may be missing. The collector reached the three-minute limit; review the collected accounts before spinning.':'Available direct replies retrieved. Hidden, deleted or unavailable replies may be missing.'});
 }
