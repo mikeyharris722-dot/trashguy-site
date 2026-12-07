@@ -13,7 +13,8 @@ function normalize(value: string) {
 }
 
 function getDateRange() {
-  const end = new Date();
+  // providerRows uses an exclusive end; include all of today in lifetime totals.
+  const end = new Date(Date.now() + 86400000);
 
   return {
     start_at: "2024-01-01",
