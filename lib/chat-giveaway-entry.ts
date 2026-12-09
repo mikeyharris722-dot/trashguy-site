@@ -1,5 +1,6 @@
+import {isPreviousLeaderboardVip as previousMonthVip} from "@/lib/previous-leaderboard-vip";
 import {serverPrizeSettings} from "@/lib/server-prize-settings";
-import { VIP_WAGER_REQUIREMENT, previousVipRequirement } from "@/lib/vip";
+import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import {providerRows} from "@/lib/leaderboard-provider";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -122,77 +123,8 @@ async function getCurrentWeightedWager(
    PREVIOUS LEADERBOARD VIP
 ========================================================= */
 
-async function getPreviousLeaderboardVip(
-  rouloUsername: string
-) {
-  const cleanRouloUsername =
-    normalize(rouloUsername);
-
-  if (!cleanRouloUsername) {
-    return false;
-  }
-
-  const {
-    data: latestSnapshotPeriod,
-    error: latestSnapshotError,
-  } = await supabase
-    .from("vip_snapshots")
-    .select(
-      "period_start, period_end"
-    )
-    .order("period_end", {
-      ascending: false,
-    })
-    .limit(1)
-    .maybeSingle();
-
-  if (latestSnapshotError) {
-    console.error(
-      "Latest VIP snapshot lookup failed:",
-      latestSnapshotError
-    );
-
-    return false;
-  }
-
-  if (
-    !latestSnapshotPeriod?.period_start ||
-    !latestSnapshotPeriod?.period_end
-  ) {
-    return false;
-  }
-
-  const {
-    data: vipSnapshotRow,
-    error: vipSnapshotError,
-  } = await supabase
-    .from("vip_snapshots")
-    .select("roulo_username, wagered")
-    .eq(
-      "period_start",
-      latestSnapshotPeriod.period_start
-    )
-    .eq(
-      "period_end",
-      latestSnapshotPeriod.period_end
-    )
-    .ilike(
-      "roulo_username",
-      cleanRouloUsername
-    )
-    .limit(1)
-    .maybeSingle();
-
-  if (vipSnapshotError) {
-    console.error(
-      "VIP snapshot user lookup failed:",
-      vipSnapshotError
-    );
-
-    return false;
-  }
-
-  return Number(vipSnapshotRow?.wagered || 0) >= previousVipRequirement(latestSnapshotPeriod.period_end);
+async function getPreviousLeaderboardVip(rouloUsername:string) {
+  return previousMonthVip(rouloUsername);
 }
 
 /* =========================================================
@@ -494,9 +426,8 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
      *
      * VIP giveaway eligibility now uses:
      *
-     * Previous LB VIP
-     * OR
-     * Current LB weighted >= $5K
+     * At least $10K weighted wager in the previous completed leaderboard.
+     * Current-month qualification does not admit someone to this VIP draw.
      */
     const eligibleGiveaways =
       (
@@ -513,7 +444,7 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
           return (
             giveaway.giveaway_type ===
               "vip" &&
-            boost.isVip
+            boost.previousLeaderboardVip
           );
         }
       );

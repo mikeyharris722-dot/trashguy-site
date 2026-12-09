@@ -1,3 +1,4 @@
+import {previousLeaderboardVipNames} from "@/lib/previous-leaderboard-vip";
 import {giveawayLuckFields,giveawayLuckSelect} from "@/lib/giveaway-luck";
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
@@ -88,16 +89,18 @@ export async function POST(req: NextRequest) {
       })
     );
 
+    const previousVips = giveawayType === "vip" ? await previousLeaderboardVipNames() : null;
     const eligibleEntries = entries.filter((entry: any) => {
       const username = normalizeUsername(entry.username);
       const platform = entry.platform === "kick" ? "kick" : "twitch";
-      return username && !previousWinners.has(`${platform}:${username}`);
+      return username && !previousWinners.has(`${platform}:${username}`) &&
+        (!previousVips || previousVips.has(normalizeUsername(entry.roulo_username)));
     });
 
     if (eligibleEntries.length === 0) {
       return NextResponse.json({
         ok: false,
-        error: "All entries have already won. Start a new giveaway for more winners.",
+        error: giveawayType === "vip" ? "No eligible VIP entries remain. Entrants must qualify from the previous leaderboard and not have already won." : "All entries have already won. Start a new giveaway for more winners.",
       });
     }
 

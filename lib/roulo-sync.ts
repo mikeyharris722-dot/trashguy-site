@@ -1,5 +1,6 @@
+import {previousLeaderboardVipNames} from "./previous-leaderboard-vip";
 import {serverPrizeSettings} from "./server-prize-settings";
-import { VIP_WAGER_REQUIREMENT, previousVipRequirement } from "@/lib/vip";
+import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import {providerRows} from "./leaderboard-provider";
 import { createClient } from "@/lib/review-client";
 
@@ -104,6 +105,8 @@ export async function syncRouloLinks() {
     providerRows(currentRange.start_at,currentRange.end_at,{fresh:true}),
   ]);
 
+  const previousVips = await previousLeaderboardVipNames();
+
   let updated = 0;
   let matched = 0;
 
@@ -137,31 +140,9 @@ const currentLeaderboardWagered = currentMatch
 
 const isCurrentVip = currentLeaderboardWagered >= VIP_WAGER_REQUIREMENT;
 
-const { data: latestSnapshot } = await supabase
-  .from("vip_snapshots")
-  .select("period_start, period_end")
-  .order("period_end", { ascending: false })
-  .limit(1)
-  .maybeSingle();
-
-let vipSnapshot = null;
-
-if (latestSnapshot) {
-  const { data } = await supabase
-    .from("vip_snapshots")
-    .select("id, wagered")
-    .eq("roulo_username", rouloUsername)
-    .eq("period_start", latestSnapshot.period_start)
-    .eq("period_end", latestSnapshot.period_end)
-    .limit(1)
-    .maybeSingle();
-
-  vipSnapshot = data;
-}
-
 const isOnCode = !!rouloUsername;
 const isInDiscord = !!link.is_in_discord;
-const isVipSnapshot = !!latestSnapshot && Number(vipSnapshot?.wagered || 0) >= previousVipRequirement(latestSnapshot.period_end) || isCurrentVip;
+const isVipSnapshot = previousVips.has(rouloUsername) || isCurrentVip;
 
 const { role, weight } = getRoleAndWeight({
   isOnCode,

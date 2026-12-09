@@ -1,3 +1,4 @@
+import {previousLeaderboardVipNames} from "@/lib/previous-leaderboard-vip";
 import {giveawayLuckSelect} from "@/lib/giveaway-luck";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -54,7 +55,15 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const rawEntries = entryData || [];
+    let rawEntries = entryData || [];
+    if(giveawayType === "vip" && giveaway.status === "live") {
+      try {
+        const previousVips = await previousLeaderboardVipNames();
+        rawEntries = rawEntries.filter((entry:any)=>previousVips.has(normalize(entry.roulo_username)));
+      } catch {
+        return NextResponse.json({ok:false,error:"Could not verify previous-leaderboard VIP eligibility. Please retry."},{status:503});
+      }
+    }
     const usernames = Array.from(
       new Set(rawEntries.map((entry: any) => normalize(entry.username)).filter(Boolean))
     );

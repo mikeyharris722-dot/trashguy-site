@@ -1,4 +1,5 @@
-import { VIP_WAGER_REQUIREMENT, previousVipRequirement } from "@/lib/vip";
+import {isPreviousLeaderboardVip as previousMonthVip} from "@/lib/previous-leaderboard-vip";
+import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import {profileWagerStats} from "@/lib/profile-wagers";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -39,67 +40,8 @@ function uniqueUsernames(...values: unknown[]) {
   );
 }
 
-async function getPreviousLeaderboardVip(
-  rouloUsername: string
-) {
-  if (!rouloUsername) return false;
-
-  /*
-   * Latest snapshot = VIP qualification earned
-   * from the previous leaderboard.
-   */
-  const { data: latestSnapshot, error } =
-    await supabase
-      .from("vip_snapshots")
-      .select("period_start, period_end")
-      .order("period_end", {
-        ascending: false,
-      })
-      .limit(1)
-      .maybeSingle();
-
-  if (error) {
-    console.error(
-      "VIP snapshot period lookup failed:",
-      error
-    );
-
-    return false;
-  }
-
-  if (!latestSnapshot) {
-    return false;
-  }
-
-  const { data: vipRow, error: vipError } =
-    await supabase
-      .from("vip_snapshots")
-      .select("id, wagered")
-      .eq(
-        "roulo_username",
-        normalize(rouloUsername)
-      )
-      .eq(
-        "period_start",
-        latestSnapshot.period_start
-      )
-      .eq(
-        "period_end",
-        latestSnapshot.period_end
-      )
-      .limit(1)
-      .maybeSingle();
-
-  if (vipError) {
-    console.error(
-      "VIP snapshot lookup failed:",
-      vipError
-    );
-
-    return false;
-  }
-
-  return Number(vipRow?.wagered || 0) >= previousVipRequirement(latestSnapshot.period_end);
+async function getPreviousLeaderboardVip(rouloUsername:string) {
+  return previousMonthVip(rouloUsername);
 }
 
 export async function GET(

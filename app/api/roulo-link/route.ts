@@ -1,4 +1,5 @@
-import { VIP_WAGER_REQUIREMENT, previousVipRequirement } from "@/lib/vip";
+import {isPreviousLeaderboardVip as previousMonthVip} from "@/lib/previous-leaderboard-vip";
+import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import {profileWagerStats} from "@/lib/profile-wagers";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -41,76 +42,8 @@ async function getRouloStats(rouloUsername: string) {
   return stats.found ? {...stats, lifetimeWagered:stats.lifetimeWagered, leaderboardWagered:stats.leaderboardWagered, leaderboardWeightedWagered:stats.leaderboardWeightedWagered} : null;
 }
 
-async function isPreviousLeaderboardVip(
-  rouloUsername: string
-) {
-  const cleanRouloUsername = normalize(
-    rouloUsername
-  );
-
-  if (!cleanRouloUsername) {
-    return false;
-  }
-
-  const {
-    data: latestSnapshot,
-    error: latestSnapshotError,
-  } = await supabase
-    .from("vip_snapshots")
-    .select("period_start, period_end")
-    .order("period_end", {
-      ascending: false,
-    })
-    .limit(1)
-    .maybeSingle();
-
-  if (latestSnapshotError) {
-    console.error(
-      "Latest VIP snapshot lookup failed:",
-      latestSnapshotError
-    );
-
-    return false;
-  }
-
-  if (
-    !latestSnapshot?.period_start ||
-    !latestSnapshot?.period_end
-  ) {
-    return false;
-  }
-
-  const {
-    data: vipSnapshot,
-    error: vipSnapshotError,
-  } = await supabase
-    .from("vip_snapshots")
-    .select("roulo_username, wagered")
-    .eq(
-      "period_start",
-      latestSnapshot.period_start
-    )
-    .eq(
-      "period_end",
-      latestSnapshot.period_end
-    )
-    .ilike(
-      "roulo_username",
-      cleanRouloUsername
-    )
-    .limit(1)
-    .maybeSingle();
-
-  if (vipSnapshotError) {
-    console.error(
-      "Previous VIP snapshot lookup failed:",
-      vipSnapshotError
-    );
-
-    return false;
-  }
-
-  return Number(vipSnapshot?.wagered || 0) >= previousVipRequirement(latestSnapshot.period_end);
+async function isPreviousLeaderboardVip(rouloUsername:string) {
+  return previousMonthVip(rouloUsername);
 }
 
 async function getRoleAndWeight({
