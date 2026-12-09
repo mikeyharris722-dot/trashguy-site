@@ -1,7 +1,5 @@
-import {isPreviousLeaderboardVip as previousMonthVip} from "@/lib/previous-leaderboard-vip";
-import {serverPrizeSettings} from "@/lib/server-prize-settings";
+import {giveawayVipNames} from "@/lib/giveaway-vip-list";
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
-import {providerRows} from "@/lib/leaderboard-provider";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
 
@@ -35,105 +33,12 @@ function usernameOptions(value: unknown) {
   ).filter(Boolean);
 }
 
-function getPlayerName(player: any) {
-  return normalize(
-    player?.username ||
-      player?.name ||
-      player?.display_name ||
-      player?.user_name ||
-      player?.player_name ||
-      player?.affiliate_username ||
-      player?.user?.username ||
-      player?.user?.name ||
-      ""
-  );
-}
-
-function getWeightedWager(player: any) {
-  return Number(
-    player?.weighted_wagered_amount ??
-      player?.weightedWageredAmount ??
-      player?.weighted_wagered ??
-      player?.wagered_amount ??
-      player?.wageredAmount ??
-      player?.wagered ??
-      0
-  );
-}
-
-/* =========================================================
-   CURRENT LEADERBOARD WEIGHTED WAGER
-========================================================= */
-
-async function getCurrentWeightedWager(
-  rouloUsername: string
-) {
-  const cleanRouloUsername = normalize(
-    rouloUsername
-  );
-
-  if (!cleanRouloUsername) {
-    return 0;
-  }
-
-  const key = process.env.ROULO_API_KEY;
-
-  if (!key) {
-    console.error(
-      "Giveaway entry VIP check: Missing ROULO_API_KEY"
-    );
-
-    return 0;
-  }
-
-  try {
-    const settings=await serverPrizeSettings();
-    const affiliates = await providerRows(settings.leaderboardStart,settings.leaderboardEnd,{fresh:true});
-
-    const match =
-      affiliates.find(
-        (player: any) =>
-          getPlayerName(player) ===
-          cleanRouloUsername
-      ) || null;
-
-    if (!match) {
-      return 0;
-    }
-
-    const weightedWager =
-      getWeightedWager(match);
-
-    return Number.isFinite(
-      weightedWager
-    )
-      ? weightedWager
-      : 0;
-  } catch (error) {
-    console.error(
-      "Giveaway entry current weighted wager lookup failed:",
-      error
-    );
-
-    return 0;
-  }
-}
-
-/* =========================================================
-   PREVIOUS LEADERBOARD VIP
-========================================================= */
-
-async function getPreviousLeaderboardVip(rouloUsername:string) {
-  return previousMonthVip(rouloUsername);
-}
-
-/* =========================================================
-   BUILD GIVEAWAY BOOST
-========================================================= */
+/* Saved VIP eligibility and existing account bonuses; no provider reads on chat entry. */
 
 async function getSavedRouloBoost(
   username: string,
-  platform: string
+  platform: string,
+  previousVips: Set<string>
 ) {
   const cleanUsername =
     normalize(username);
@@ -219,47 +124,11 @@ async function getSavedRouloBoost(
         link.discord_username
     );
 
-  /*
-   * FINAL VIP RULE
-   *
-   * VIP if:
-   *
-   * 1. They qualified from the previous leaderboard
-   *
-   * OR
-   *
-   * 2. They currently have $10,000+
-   *    weighted wager during this leaderboard.
-   */
-
-  let previousLeaderboardVip =
-    false;
-
-  let currentWeightedWagered =
-    0;
-
-  if (hasRoulo) {
-    [
-      previousLeaderboardVip,
-      currentWeightedWagered,
-    ] = await Promise.all([
-      getPreviousLeaderboardVip(
-        rouloUsername
-      ),
-
-      getCurrentWeightedWager(
-        rouloUsername
-      ),
-    ]);
-  }
-
-  const currentLeaderboardVip =
-    currentWeightedWagered >=
-    VIP_WAGER_REQUIREMENT;
-
-  const isVip =
-    previousLeaderboardVip ||
-    currentLeaderboardVip;
+  const previousLeaderboardVip=previousVips.has(rouloUsername);
+  // Preserve the saved site VIP status bonus for ALL without querying Roulo during chat bursts.
+  const currentWeightedWagered=null;
+  const currentLeaderboardVip=false;
+  const isVip=previousLeaderboardVip || normalize(link.role)==='vip';
 
   const role = isVip
     ? "vip"
@@ -280,7 +149,7 @@ async function getSavedRouloBoost(
    * Keep roulo_links role + weight fresh.
    *
    * This means someone can become VIP simply
-   * by entering a giveaway after crossing $5K.
+   * from the saved previous-month VIP list.
    */
   if (link.id) {
     const {
@@ -373,7 +242,7 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
     } = await supabase
       .from("chat_giveaways")
       .select(
-        "id, giveaway_type"
+        "id, giveaway_type, vip_eligibility"
       )
       .eq(
         "status",
@@ -410,16 +279,10 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
       return NextResponse.json({ ok: false, error: "No live giveaway" }, { status: 400 });
     }
 
-    /*
-     * Refresh their actual current
-     * Roulo/VIP status BEFORE deciding
-     * which giveaways they can enter.
-     */
-    const boost =
-      await getSavedRouloBoost(
-        username,
-        platform
-      );
+    const vipLists=new Map<string,Set<string>>((liveGiveaways||[])
+      .filter(g=>g.giveaway_type==='vip').map(g=>[g.id,giveawayVipNames(g.vip_eligibility)]));
+    const previousVips=new Set([...vipLists.values()].flatMap(names=>[...names]));
+    const boost=await getSavedRouloBoost(username,platform,previousVips);
 
     /*
      * Everyone may enter regular.
@@ -444,7 +307,7 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
           return (
             giveaway.giveaway_type ===
               "vip" &&
-            boost.previousLeaderboardVip
+            vipLists.get(giveaway.id)?.has(normalize(boost.rouloUsername))
           );
         }
       );

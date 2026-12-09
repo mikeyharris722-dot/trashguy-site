@@ -1,4 +1,4 @@
-import {previousLeaderboardVipNames} from "@/lib/previous-leaderboard-vip";
+import {giveawayVipNames,prepareGiveawayVipList} from "@/lib/giveaway-vip-list";
 import {giveawayLuckSelect} from "@/lib/giveaway-luck";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
     let rawEntries = entryData || [];
     if(giveawayType === "vip" && giveaway.status === "live") {
       try {
-        const previousVips = await previousLeaderboardVipNames();
+        const previousVips = giveawayVipNames(giveaway.vip_eligibility);
         rawEntries = rawEntries.filter((entry:any)=>previousVips.has(normalize(entry.roulo_username)));
       } catch {
         return NextResponse.json({ok:false,error:"Could not verify previous-leaderboard VIP eligibility. Please retry."},{status:503});
@@ -138,46 +138,16 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const giveawayType = getGiveawayType(req);
-  const now = new Date().toISOString();
-
-  const { error: closeError } = await supabase
-    .from("chat_giveaways")
-    .update({
-      status: "finished",
-      finished_at: now,
-    })
-    .eq("giveaway_type", giveawayType)
-    .eq("status", "live");
-
-  if (closeError) {
-    return NextResponse.json(
-      { ok: false, error: closeError.message },
-      { status: 500 }
-    );
+  const giveawayType=getGiveawayType(req);
+  try {
+    // Resolve and validate the fresh/fallback list before touching the existing giveaway.
+    const eligibility=giveawayType==='vip' ? await prepareGiveawayVipList() : null;
+    const {data,error}=await supabase.rpc('start_chat_giveaway',{
+      p_type:giveawayType,p_vip_eligibility:eligibility,
+    });
+    if(error)throw Error(error.message);
+    return NextResponse.json({ok:true,giveawayType,giveaway:data});
+  } catch(error) {
+    return NextResponse.json({ok:false,error:error instanceof Error?error.message:'Could not prepare the giveaway.'},{status:503});
   }
-
-  const { data, error } = await supabase
-    .from("chat_giveaways")
-    .insert({
-      title: giveawayType === "vip" ? "VIP Chat Giveaway" : "Chat Giveaway",
-      keyword: "trash",
-      status: "live",
-      giveaway_type: giveawayType,
-    })
-    .select("*")
-    .single();
-
-  if (error) {
-    return NextResponse.json(
-      { ok: false, error: error.message },
-      { status: 500 }
-    );
-  }
-
-  return NextResponse.json({
-    ok: true,
-    giveawayType,
-    giveaway: data,
-  });
 }

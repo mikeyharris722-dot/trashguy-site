@@ -655,6 +655,13 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
           </SmallButton>
         </div>
 
+        {activeType === "vip" && state.giveaway?.vip_eligibility?.pulledAt && (
+          <p className="text-[9px] text-purple-200/65 sm:text-[10px]">
+            VIP list saved {new Date(state.giveaway.vip_eligibility.pulledAt).toLocaleString()}
+            {state.giveaway.vip_eligibility.usedFallback ? " · Using last successful pull" : ""}
+          </p>
+        )}
+
         {/* CURRENT WINNER */}
 
         <div className="relative w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-purple-300/30 bg-[radial-gradient(circle_at_top,rgba(168,85,247,0.16),rgba(88,28,135,0.08)_35%,rgba(0,0,0,0.94)_75%)] p-2.5 shadow-[0_0_28px_rgba(168,85,247,0.10),inset_0_0_30px_rgba(168,85,247,0.035)] sm:p-4">

@@ -1,4 +1,4 @@
-import {previousLeaderboardVipNames} from "@/lib/previous-leaderboard-vip";
+import {giveawayVipNames} from "@/lib/giveaway-vip-list";
 import {giveawayLuckFields,giveawayLuckSelect} from "@/lib/giveaway-luck";
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
       })
     );
 
-    const previousVips = giveawayType === "vip" ? await previousLeaderboardVipNames() : null;
+    const previousVips = giveawayType === "vip" ? giveawayVipNames(giveaway.vip_eligibility) : null;
     const eligibleEntries = entries.filter((entry: any) => {
       const username = normalizeUsername(entry.username);
       const platform = entry.platform === "kick" ? "kick" : "twitch";
