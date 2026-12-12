@@ -1,4 +1,5 @@
 import "server-only";
+import {saveAffiliatePeriod} from './affiliate-period-cache';
 import {serverPrizeSettings} from "./server-prize-settings";
 import {leaderboardPeriods,affiliateStandings} from "./leaderboard-data";
 type ProviderRows=Record<string,unknown>[];
@@ -50,5 +51,6 @@ export async function leaderboardResults(selected?:string|null){
  if(!period)throw Error('Choose an available leaderboard period.');
  if(!process.env.ROULO_API_KEY)throw Error('The provider leaderboard is not configured.');
  const affiliates=await providerRows(period.start,period.end);
+ if(period.start===settings.leaderboardStart){try{await saveAffiliatePeriod(period.start,period.end,affiliates);}catch{console.error('Affiliate qualification cache refresh delayed');}}
  return {...affiliateStandings(affiliates),affiliates,period,periods,currentStart:settings.leaderboardStart,weighting:settings.leaderboardWeighting||'',updatedAt:new Date().toISOString()};
 }

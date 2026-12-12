@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
-import { createKickSessionToken, KICK_SESSION_COOKIE } from "@/lib/kick-session";
+import { createKickSessionToken, KICK_SESSION_COOKIE, KICK_LINK_COOKIE, verifyKickLinkIntent } from "@/lib/kick-session";
 
 export const runtime = "nodejs";
 
@@ -94,7 +94,7 @@ export async function GET(req: NextRequest) {
 
     const tokenData = await tokenRes.json();
     if (!tokenRes.ok || !tokenData?.access_token) {
-      console.error("Kick token error:", tokenData);
+      console.error("Kick token exchange failed", tokenRes.status);
       return NextResponse.redirect(new URL("/?kick_error=token_failed", req.url));
     }
 
@@ -104,7 +104,7 @@ export async function GET(req: NextRequest) {
     });
     const userData = await userRes.json();
     if (!userRes.ok) {
-      console.error("Kick user error:", userData);
+      console.error("Kick user lookup failed", userRes.status);
       return NextResponse.redirect(new URL("/?kick_error=user_failed", req.url));
     }
 
@@ -114,14 +114,27 @@ export async function GET(req: NextRequest) {
     const displayName = String(user?.name || user?.username || username).trim();
     const avatarUrl = String(user?.profile_picture || user?.profile_pic || user?.avatar || "").trim();
 
-    if (!username || !kickId) {
+    if (!username || !/^\d+$/.test(kickId)) {
       return NextResponse.redirect(new URL("/?kick_error=missing_user", req.url));
     }
 
-    const profileId = await findOrCreateKickProfile(kickId, username);
+    const intentCookie=req.cookies.get(KICK_LINK_COOKIE)?.value;
+    let profileId:string;
+    if(intentCookie){
+      const intent=verifyKickLinkIntent(intentCookie,returnedState);
+      if(!intent)throw Error('The account connection expired. Please start linking Kick again.');
+      const {error}=await supabaseAdmin.rpc('link_verified_kick',{p_twitch:intent.twitchUsername,p_profile:intent.profileId,p_kick_id:kickId,p_kick_username:username,p_display:displayName});
+      if(error)return NextResponse.redirect(new URL('/?kick_error=account_already_linked#profile',req.url));
+      profileId=intent.profileId;
+    }else{
+      const linked=await supabaseAdmin.from('roulo_links').select('id,primary_profile_id').eq('kick_user_id',kickId).maybeSingle();
+      if(linked.error)throw Error('Could not verify linked Kick account.');
+      profileId=linked.data?.primary_profile_id||await findOrCreateKickProfile(kickId,username);
+      if(linked.data){const update=await supabaseAdmin.from('roulo_links').update({kick_username:username,kick_display_name:displayName}).eq('id',linked.data.id);if(update.error)throw Error('Could not refresh connected Kick identity.');}
+    }
     const sessionToken = createKickSessionToken({ profileId, kickId, username, displayName, avatarUrl });
 
-    const response = NextResponse.redirect(new URL("/?platform=kick", req.url));
+    const response = NextResponse.redirect(new URL(intentCookie?"/?kick_linked=1#profile":"/?platform=kick", req.url));
     response.cookies.set(KICK_SESSION_COOKIE, sessionToken, {
       httpOnly: true,
       sameSite: "lax",
@@ -131,6 +144,7 @@ export async function GET(req: NextRequest) {
     });
     response.cookies.set("kick_code_verifier", "", { path: "/", maxAge: 0 });
     response.cookies.set("kick_state", "", { path: "/", maxAge: 0 });
+    response.cookies.set(KICK_LINK_COOKIE,"",{path:"/",maxAge:0});
     return response;
   } catch (error) {
     console.error("Kick callback failed:", error);

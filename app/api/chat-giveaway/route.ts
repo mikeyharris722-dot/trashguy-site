@@ -1,4 +1,5 @@
 import {giveawayVipNames,prepareGiveawayVipList} from "@/lib/giveaway-vip-list";
+import {prepareGiveawayAffiliates} from '@/lib/giveaway-affiliate';
 import {giveawayLuckSelect} from "@/lib/giveaway-luck";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -140,6 +141,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const giveawayType=getGiveawayType(req);
   try {
+    await prepareGiveawayAffiliates();
     // Resolve and validate the fresh/fallback list before touching the existing giveaway.
     const eligibility=giveawayType==='vip' ? await prepareGiveawayVipList() : null;
     const {data,error}=await supabase.rpc('start_chat_giveaway',{

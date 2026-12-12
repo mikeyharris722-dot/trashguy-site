@@ -1,5 +1,6 @@
 import {isPreviousLeaderboardVip as previousMonthVip} from "@/lib/previous-leaderboard-vip";
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
+import {isAffiliateWeighted} from '@/lib/affiliate';
 import {profileWagerStats} from "@/lib/profile-wagers";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -69,7 +70,7 @@ async function getRoleAndWeight({
     currentLeaderboardVip;
 
   const isOnCode = Boolean(
-    normalize(rouloUsername)
+    normalize(rouloUsername) && isAffiliateWeighted(currentWeightedWagered)
   );
 
   const isInDiscord = Boolean(

@@ -1,4 +1,6 @@
 import {previousLeaderboardVipNames} from "./previous-leaderboard-vip";
+import {isAffiliateWeighted} from './affiliate';
+import {saveAffiliatePeriod} from './affiliate-period-cache';
 import {serverPrizeSettings} from "./server-prize-settings";
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import {providerRows} from "./leaderboard-provider";
@@ -106,6 +108,7 @@ export async function syncRouloLinks() {
   ]);
 
   const previousVips = await previousLeaderboardVipNames();
+  await saveAffiliatePeriod(currentRange.start_at,currentRange.end_at,currentAffiliates);
 
   let updated = 0;
   let matched = 0;
@@ -140,7 +143,7 @@ const currentLeaderboardWagered = currentMatch
 
 const isCurrentVip = currentLeaderboardWagered >= VIP_WAGER_REQUIREMENT;
 
-const isOnCode = !!rouloUsername;
+const isOnCode = !!rouloUsername && isAffiliateWeighted(currentLeaderboardWagered);
 const isInDiscord = !!link.is_in_discord;
 const isVipSnapshot = previousVips.has(rouloUsername) || isCurrentVip;
 

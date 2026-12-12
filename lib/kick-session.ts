@@ -1,6 +1,15 @@
 import crypto from "crypto";
 
 export const KICK_SESSION_COOKIE = "trashguy_kick_session";
+export const KICK_LINK_COOKIE='trashguy_kick_link';
+type KickLinkIntent={state:string;profileId:string;twitchUsername:string;exp:number};
+export function createKickLinkIntent(intent:Omit<KickLinkIntent,'exp'>){
+ const body=Buffer.from(JSON.stringify({...intent,exp:Math.floor(Date.now()/1000)+600})).toString('base64url');
+ return body+'.'+crypto.createHmac('sha256',getSecret()).update('kick-link:'+body).digest('base64url');
+}
+export function verifyKickLinkIntent(token:string|undefined,state:string):KickLinkIntent|null {
+ try{if(!token)return null;const [body,signature]=token.split('.');const expected=crypto.createHmac('sha256',getSecret()).update('kick-link:'+body).digest();const actual=Buffer.from(signature||'','base64url');if(actual.length!==expected.length||!crypto.timingSafeEqual(actual,expected))return null;const v=JSON.parse(Buffer.from(body,'base64url').toString());return v.state===state&&v.exp>Math.floor(Date.now()/1000)&&v.profileId&&v.twitchUsername?v:null;}catch{return null;}
+}
 
 export type KickSession = {
   profileId: string;

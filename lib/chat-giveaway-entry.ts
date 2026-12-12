@@ -1,4 +1,6 @@
 import {giveawayVipNames} from "@/lib/giveaway-vip-list";
+import {affiliatePeriodNames} from '@/lib/affiliate-period-cache';
+import {serverPrizeSettings} from '@/lib/server-prize-settings';
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -38,7 +40,8 @@ function usernameOptions(value: unknown) {
 async function getSavedRouloBoost(
   username: string,
   platform: string,
-  previousVips: Set<string>
+  previousVips: Set<string>,
+  kickId?: string
 ) {
   const cleanUsername =
     normalize(username);
@@ -51,37 +54,17 @@ async function getSavedRouloBoost(
   const viewerOptions =
     usernameOptions(cleanUsername);
 
+  let lookup=supabase.from('roulo_links').select('id,twitch_username,kick_username,kick_user_id,roulo_username,wagered,role,weight,is_in_discord,discord_id,discord_username');
+  lookup=platform==='kick'&&kickId?lookup.eq('kick_user_id',kickId):lookup.in(usernameColumn,viewerOptions);
   const {
     data: link,
     error: linkError,
-  } = await supabase
-    .from("roulo_links")
-    .select(
-      `
-        id,
-        twitch_username,
-        kick_username,
-        roulo_username,
-        wagered,
-        role,
-        weight,
-        is_in_discord,
-        discord_id,
-        discord_username
-      `
-    )
-    .in(
-      usernameColumn,
-      viewerOptions
-    )
-    .limit(1)
-    .maybeSingle();
+  } = await lookup.limit(1).maybeSingle();
+
 
   if (linkError) {
-    console.error(
-      "Roulo link lookup failed:",
-      linkError
-    );
+    throw Error('Could not verify linked account. Please try again.');
+
   }
 
   if (!link) {
@@ -116,6 +99,8 @@ async function getSavedRouloBoost(
 
   const hasRoulo =
     Boolean(rouloUsername);
+  const settings=hasRoulo?await serverPrizeSettings():null;
+  const isAffiliate=!!settings&&(await affiliatePeriodNames(settings.leaderboardStart,settings.leaderboardEnd)).has(rouloUsername);
 
   const hasDiscord =
     Boolean(
@@ -132,14 +117,14 @@ async function getSavedRouloBoost(
 
   const role = isVip
     ? "vip"
-    : hasRoulo
+    : isAffiliate
     ? "affiliate"
     : "viewer";
 
   const weight = Number(
     (
       1 +
-      (hasRoulo ? 1 : 0) +
+      (isAffiliate ? 1 : 0) +
       (hasDiscord ? 1 : 0) +
       (isVip ? 1 : 0)
     ).toFixed(2)
@@ -174,11 +159,12 @@ async function getSavedRouloBoost(
   }
 
   return {
+    linkedUsernames: [link.twitch_username,link.kick_username].filter(Boolean).map(normalize),
     weight,
     role,
 
     isRouloAffiliate:
-      hasRoulo,
+      isAffiliate,
 
     rouloWagered:
       Number(link.wagered || 0),
@@ -208,7 +194,7 @@ async function getSavedRouloBoost(
    ENTER GIVEAWAY
 ========================================================= */
 
-export async function enterChatGiveaway(body: {username?: unknown; platform?: unknown; display_name?: string; twitch_id?: string; avatar_url?: string}) {
+export async function enterChatGiveaway(body: {username?: unknown; platform?: unknown; display_name?: string; twitch_id?: string; kick_id?:string; avatar_url?: string; giveaway_ids?:string[]}) {
   try {
 
     const username =
@@ -282,7 +268,7 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
     const vipLists=new Map<string,Set<string>>((liveGiveaways||[])
       .filter(g=>g.giveaway_type==='vip').map(g=>[g.id,giveawayVipNames(g.vip_eligibility)]));
     const previousVips=new Set([...vipLists.values()].flatMap(names=>[...names]));
-    const boost=await getSavedRouloBoost(username,platform,previousVips);
+    const boost=await getSavedRouloBoost(username,platform,previousVips,body.kick_id);
 
     /*
      * Everyone may enter regular.
@@ -297,6 +283,7 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
         liveGiveaways || []
       ).filter(
         (giveaway: any) => {
+          if(body.giveaway_ids&&!body.giveaway_ids.includes(giveaway.id))return false;
           if (
             giveaway.giveaway_type ===
             "regular"
@@ -340,11 +327,8 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
       const {
         data,
         error: entryError,
-      } = await supabase
-        .from(
-          "chat_giveaway_entries"
-        )
-        .upsert(
+      } = await supabase.rpc('save_linked_chat_entry', {p_aliases:[...new Set([username,...(boost.linkedUsernames||[])])],p_entry:
+
           {
             giveaway_id:
               giveaway.id,
@@ -391,14 +375,9 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
 
             discord_username:
               boost.discordUsername,
-          },
-          {
-            onConflict:
-              "giveaway_id,username",
           }
-        )
-        .select("*")
-        .single();
+
+      });
 
       if (entryError) {
         return NextResponse.json(

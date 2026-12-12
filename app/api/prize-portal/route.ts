@@ -1,5 +1,7 @@
 import {isPreviousLeaderboardVip as previousMonthVip} from "@/lib/previous-leaderboard-vip";
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
+import {isAffiliateWeighted,AFFILIATE_WEIGHTED_REQUIREMENT} from '@/lib/affiliate';
+import {currentAffiliateNames} from '@/lib/affiliate-period-cache';
 import {profileWagerStats} from "@/lib/profile-wagers";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -349,6 +351,7 @@ export async function GET(
 
     const currentLeaderboardVip = leaderboardStatsAvailable &&
       leaderboardWeightedWagered >= VIP_WAGER_REQUIREMENT;
+    const isAffiliate=hasRoulo&&(leaderboardStatsAvailable?isAffiliateWeighted(leaderboardWeightedWagered):(await currentAffiliateNames()).has(rouloUsername));
 
     const isVip =
       previousLeaderboardVip || currentLeaderboardVip ||
@@ -366,13 +369,13 @@ export async function GET(
     ) {
       const weight =
         1 +
-        1 +
+        (isAffiliate ? 1 : 0) +
         (hasDiscord ? 1 : 0) +
         (isVip ? 1 : 0);
 
       const role = isVip
         ? "vip"
-        : "affiliate";
+        : isAffiliate ? "affiliate" : "viewer";
 
       const {
         error: updateRoleError,
@@ -454,7 +457,7 @@ export async function GET(
      * Luck         = saved separately
      */
     const rouloBonus =
-      hasRoulo ? 1 : 0;
+      isAffiliate ? 1 : 0;
 
     const discordBonus =
       hasDiscord ? 1 : 0;
@@ -528,7 +531,7 @@ export async function GET(
 
             role: isVip
               ? "vip"
-              : hasRoulo
+              : isAffiliate
               ? "affiliate"
               : "viewer",
           }
@@ -551,6 +554,8 @@ export async function GET(
        * LINK STATUS
        */
       hasRoulo,
+      isAffiliate,
+      affiliateRequirement:AFFILIATE_WEIGHTED_REQUIREMENT,
       hasDiscord,
 
       /*

@@ -1,4 +1,5 @@
 import "server-only";
+import {saveAffiliatePeriod} from './affiliate-period-cache';
 import { providerRows } from "./leaderboard-provider";
 import { serverPrizeSettings } from "./server-prize-settings";
 const login = (value: unknown) => String(value || '').replace(/^@/, '').trim().toLowerCase();
@@ -26,6 +27,7 @@ export async function profileWagerStats(username: string) {
       const settings = await serverPrizeSettings();
       // Same date range, weighted response and shared cache as the public leaderboard.
       const rows = await providerRows(settings.leaderboardStart, settings.leaderboardEnd);
+      try {await saveAffiliatePeriod(settings.leaderboardStart,settings.leaderboardEnd,rows);}catch {console.error('Affiliate qualification cache refresh delayed');}
       const match = player(rows, username);
       return {raw:amount(match), weighted:amount(match,true), found:!!match};
     })(),

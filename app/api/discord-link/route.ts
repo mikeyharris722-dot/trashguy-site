@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import {currentAffiliateNames} from '@/lib/affiliate-period-cache';
 import { createClient } from "@/lib/review-client";
 
 export const runtime = "nodejs";
@@ -202,9 +203,8 @@ export async function DELETE(req: NextRequest) {
       });
     }
 
-    const hasRoulo = Boolean(
-      normalize(existingLink.roulo_username)
-    );
+    const hasRoulo = Boolean(normalize(existingLink.roulo_username)) &&
+      (await currentAffiliateNames()).has(normalize(existingLink.roulo_username));
 
     /*
      * Keep the current VIP role.

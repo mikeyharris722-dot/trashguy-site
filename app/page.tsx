@@ -1,4 +1,6 @@
 "use client";
+import KickChatConnection from "@/components/kick-chat-connection";
+import StreamingAccountLinks from "@/components/streaming-account-links";
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 
 import ClawProductionControls from "@/components/claw-production-controls";
@@ -986,6 +988,7 @@ const [viewerProfileStats, setViewerProfileStats] = useState({
   currentLeaderboardVip: false,
 
   hasRoulo: false,
+  isAffiliate: false,
   hasDiscord: false,
 });
 
@@ -1707,6 +1710,7 @@ const loadViewerRewards = useCallback(async () => {
         previousLeaderboardVip: false,
         currentLeaderboardVip: false,
         hasRoulo: false,
+        isAffiliate: false,
         hasDiscord: false,
       });
 
@@ -1801,6 +1805,7 @@ const loadViewerRewards = useCallback(async () => {
       ),
 
       hasRoulo: Boolean(data.hasRoulo),
+      isAffiliate: Boolean(data.isAffiliate),
       hasDiscord: Boolean(data.hasDiscord),
     });
 
@@ -7466,7 +7471,7 @@ onClick={() => {
                       className={`inline-flex min-w-[86px] items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.07em] sm:min-w-[135px] sm:gap-2 sm:rounded-lg sm:px-4 sm:py-2 sm:text-[16px] ${
                         viewerProfileStats.isVip
                           ? "border-yellow-300/45 bg-[linear-gradient(180deg,rgba(250,204,21,0.14),rgba(168,85,247,0.08))] text-yellow-100 shadow-[0_0_18px_rgba(250,204,21,0.08)]"
-                          : rouloLink?.roulo_username
+                          : viewerProfileStats.isAffiliate
                           ? "border-purple-300/30 bg-purple-400/[0.10] text-purple-100"
                           : "border-white/10 bg-white/[0.04] text-white/60"
                       }`}
@@ -7476,7 +7481,7 @@ onClick={() => {
                           <FaCrown className="text-[10px] text-yellow-200 drop-shadow-[0_0_6px_rgba(253,224,71,0.55)] sm:text-base" />
                           VIP
                         </>
-                      ) : rouloLink?.roulo_username ? (
+                      ) : viewerProfileStats.isAffiliate ? (
                         "Affiliate"
                       ) : (
                         "Viewer"
@@ -7570,7 +7575,7 @@ onClick={() => {
                   </div>
                 </div>
 
-                <div className="giveaway-mode-summary"><span>ALL luck <strong>+{viewerOdds.luckOdds.toFixed(2)}x</strong></span>{viewerProfileStats.isVip&&<span>VIP luck <strong>+{viewerOdds.vipLuckOdds.toFixed(2)}x</strong> · Total {viewerOdds.vipTotalOdds.toFixed(2)}x</span>}<small>Each giveaway has its own luck. Enter and miss to gain +1 in that mode. Status bonuses stay the same.</small></div>
+                <div className="giveaway-mode-summary"><span>ALL luck <strong>+{viewerOdds.luckOdds.toFixed(2)}x</strong></span>{viewerProfileStats.isVip&&<span>VIP luck <strong>+{viewerOdds.vipLuckOdds.toFixed(2)}x</strong> · Total {viewerOdds.vipTotalOdds.toFixed(2)}x</span>}<small>Each giveaway has its own luck. Enter and miss to gain +1 in that mode. The affiliate +1 bonus requires $50 weighted wager each leaderboard.</small></div>
                 {/* TOTAL PAID */}
 
                 <div className="mt-2.5 flex items-center gap-2.5 border-t border-purple-300/[0.10] pt-2.5 sm:mt-3.5 sm:gap-4 sm:pt-3.5">
@@ -7641,6 +7646,7 @@ onClick={() => {
           </div>
 
           <div className="grid gap-2 p-2 sm:grid-cols-2 sm:gap-3 sm:p-3">
+            <StreamingAccountLinks platform={viewerPlatform} viewer={viewerName} onTwitchLogin={handleTwitchLogin} />
             {/* =================================================
                 DISCORD
             ================================================= */}
@@ -8374,7 +8380,7 @@ onClick={() => {
   {activeAdminTab === "xGiveaway" && <XGiveawayAdmin />}
   {/* GIVEAWAY ADMIN */}
   {activeAdminTab === "poker" && <PokerNight admin onVisibilityChange={setPokerEnabled} key={viewerPlatform+":"+viewerName}/>}
-  <AdminGuidance tab={activeAdminTab} actions={activeAdminTab === "giveaway" ? <ClawProductionControls /> : activeAdminTab === "tournament" ? <PublicSectionVisibility section="tournaments" enabled={prizeSettings.navigation?.tournaments!==false} loaded={prizeSettingsLoaded&&!prizeSettingsError} saved={setPrizeSettings}/> : undefined} />
+  <AdminGuidance tab={activeAdminTab} actions={activeAdminTab === "giveaway" ? <><KickChatConnection /><ClawProductionControls /></> : activeAdminTab === "tournament" ? <PublicSectionVisibility section="tournaments" enabled={prizeSettings.navigation?.tournaments!==false} loaded={prizeSettingsLoaded&&!prizeSettingsError} saved={setPrizeSettings}/> : undefined} />
   {activeAdminTab === "prizes" && (prizeSettingsError ? <p className="form-error" role="alert">{prizeSettingsError}</p> : <PrizeSettingsEditor key={JSON.stringify({...prizeSettings,overlayAccent:undefined})} settings={prizeSettings} saved={(settings) => { setPrizeSettings(settings); setSiteNotice("Prize amounts saved locally. The leaderboard total and prediction banner have updated."); }} />)}
   <details
     open={activeAdminTab === "giveaway"}
