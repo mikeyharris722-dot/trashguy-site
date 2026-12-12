@@ -1,3 +1,4 @@
+import {linkedGiveawayLuck} from '@/lib/linked-giveaway-luck';
 import {isPreviousLeaderboardVip as previousMonthVip} from "@/lib/previous-leaderboard-vip";
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import {isAffiliateWeighted,AFFILIATE_WEIGHTED_REQUIREMENT} from '@/lib/affiliate';
@@ -408,15 +409,8 @@ export async function GET(
     /*
      * GIVEAWAY LUCK
      */
-    const luckViewerOptions =
-      uniqueUsernames(
-        identityRow?.twitch_username,
-        identityRow?.twitch_display_name,
-
-        platform === "twitch"
-          ? rawViewer
-          : ""
-      );
+    const [luckAccount]=await linkedGiveawayLuck(supabase,[{username:rawViewer,platform}]);
+    const luckViewerOptions=[luckAccount.luck_username].filter(Boolean);
 
     let luckRow: any = null;
 

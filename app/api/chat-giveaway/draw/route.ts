@@ -1,3 +1,4 @@
+import {linkedGiveawayLuck,uniqueGiveawayLuck,giveawayLuckIdentity} from '@/lib/linked-giveaway-luck';
 import {giveawayVipNames} from "@/lib/giveaway-vip-list";
 import {giveawayLuckFields,giveawayLuckSelect} from "@/lib/giveaway-luck";
 import { NextRequest, NextResponse } from "next/server";
@@ -79,23 +80,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: rewardsError.message });
     }
 
-    const previousWinners = new Set(
-      (existingRewards || []).map((reward: any) => {
-        const platform = reward.platform === "kick" ? "kick" : "twitch";
-        const username = normalizeUsername(
-          platform === "kick" ? reward.kick_username : reward.twitch_username
-        );
-        return `${platform}:${username}`;
-      })
-    );
-
+    const rewardEntrants=(existingRewards||[]).map((reward: any)=>({platform:reward.platform==='kick'?'kick':'twitch',username:reward.platform==='kick'?reward.kick_username:reward.twitch_username}));
+    const resolved=await linkedGiveawayLuck(supabase,[...entries,...rewardEntrants]).catch(()=>null);
+    if(!resolved)return NextResponse.json({ok:false,error:'Could not verify linked giveaway luck. No winner was drawn; no balances were changed.'},{status:503});
+    const previousWinners=new Set(resolved.slice(entries.length).map(giveawayLuckIdentity));
     const previousVips = giveawayType === "vip" ? giveawayVipNames(giveaway.vip_eligibility) : null;
-    const eligibleEntries = entries.filter((entry: any) => {
-      const username = normalizeUsername(entry.username);
-      const platform = entry.platform === "kick" ? "kick" : "twitch";
-      return username && !previousWinners.has(`${platform}:${username}`) &&
-        (!previousVips || previousVips.has(normalizeUsername(entry.roulo_username)));
-    });
+    const eligibleEntries=uniqueGiveawayLuck(resolved.slice(0,entries.length).filter((entry: any)=>normalizeUsername(entry.username)&&!previousWinners.has(giveawayLuckIdentity(entry))&&(!previousVips||previousVips.has(normalizeUsername(entry.roulo_username)))));
 
     if (eligibleEntries.length === 0) {
       return NextResponse.json({
@@ -106,12 +96,12 @@ export async function POST(req: NextRequest) {
 
     // Read every eligible entrant's luck before choosing or settling a draw.
     // A missing row is a new entrant; a failed query is not zero luck.
-    const usernames = [...new Set(eligibleEntries.map((entry: any) => normalizeUsername(entry.username)))];
+    const usernames = [...new Set(eligibleEntries.map((entry: any) => entry.luck_username))];
     // Insert only missing accounts; a simultaneous draw in the other mode
     // cannot overwrite an existing balance or create a duplicate account.
     const {error:ensureError}=await supabase.from('giveaway_luck').upsert(usernames.map(username=>({
       twitch_username:username,
-      platform:eligibleEntries.find((entry:any)=>normalizeUsername(entry.username)===username)?.platform==='kick'?'kick':'twitch',
+      platform:eligibleEntries.find((entry:any)=>entry.luck_username===username)?.luck_platform==='kick'?'kick':'twitch',
       luck:0,loss_count:0,win_count:0,vip_luck:0,vip_loss_count:0,vip_win_count:0,luck_modes_split:true,
     })),{onConflict:'twitch_username',ignoreDuplicates:true});
     if(ensureError)return NextResponse.json({ok:false,error:'Could not prepare entrant luck. No winner was drawn.'},{status:503});
@@ -133,7 +123,7 @@ export async function POST(req: NextRequest) {
     }
     const entriesWithLuck = eligibleEntries.map((entry: any) => {
       const baseWeight = Math.max(1, Number(entry.weight || 1));
-      const luckOdds = luckByUsername.get(normalizeUsername(entry.username)) ?? 0;
+      const luckOdds = luckByUsername.get(entry.luck_username) ?? 0;
       const totalWeight = Number((baseWeight + luckOdds).toFixed(2));
       if (!Number.isFinite(totalWeight)) throw new Error("Invalid entrant weight. No winner was drawn.");
       return { ...entry, base_weight: baseWeight, luck_odds: luckOdds, weight: totalWeight, total_weight: totalWeight };
@@ -141,13 +131,14 @@ export async function POST(req: NextRequest) {
 
     const winner = pickWeightedWinner(entriesWithLuck);
     const winnerUsername = normalizeUsername(winner.username);
+    const winnerLuckUsername=winner.luck_username;
     const winnerPlatform = winner.platform === "kick" ? "kick" : "twitch";
     const winnerDisplayName = winner.display_name || winnerUsername;
 
     const { data: existingWinner, error: winnerLookupError } = await supabase
       .from("giveaway_luck")
       .select("*")
-      .eq("twitch_username", winnerUsername)
+      .eq("twitch_username", winnerLuckUsername)
       .order("updated_at", { ascending: false })
       .limit(1)
       .maybeSingle();
@@ -164,21 +155,21 @@ export async function POST(req: NextRequest) {
         .from("giveaway_luck")
         .update({
           luck_modes_split:true,
-          platform: winnerPlatform,
+          platform: winner.luck_platform,
           [luckFields.luck]: 0,
           [luckFields.wins]: Number(existingWinner[luckFields.wins] || 0) + 1,
           updated_at: new Date().toISOString(),
         })
-        .eq("twitch_username", winnerUsername);
+        .eq("twitch_username", winnerLuckUsername);
 
       if (error) {
         return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
       }
     } else {
       const { error } = await supabase.from("giveaway_luck").insert({
-        twitch_username: winnerUsername,
+        twitch_username: winnerLuckUsername,
         luck_modes_split:true,
-        platform: winnerPlatform,
+        platform: winner.luck_platform,
         [luckFields.luck]: 0,
         [luckFields.losses]: 0,
         [luckFields.wins]: 1,
@@ -193,14 +184,14 @@ export async function POST(req: NextRequest) {
     const uniqueLosers = Array.from(
       new Map(
         eligibleEntries
-          .filter((entry: any) => normalizeUsername(entry.username) !== winnerUsername)
-          .map((entry: any) => [normalizeUsername(entry.username), entry])
+          .filter((entry: any) => entry.luck_username !== winnerLuckUsername)
+          .map((entry: any) => [entry.luck_username, entry])
       ).values()
     ) as any[];
 
     for (const loser of uniqueLosers) {
-      const username = normalizeUsername(loser.username);
-      const platform = loser.platform === "kick" ? "kick" : "twitch";
+      const username = loser.luck_username;
+      const platform = loser.luck_platform;
 
       const { data: existingLoser, error: lookupError } = await supabase
         .from("giveaway_luck")

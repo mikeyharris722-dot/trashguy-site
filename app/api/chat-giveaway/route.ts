@@ -1,3 +1,4 @@
+import {linkedGiveawayLuck,uniqueGiveawayLuck} from '@/lib/linked-giveaway-luck';
 import {giveawayVipNames,prepareGiveawayVipList} from "@/lib/giveaway-vip-list";
 import {prepareGiveawayAffiliates} from '@/lib/giveaway-affiliate';
 import {giveawayLuckSelect} from "@/lib/giveaway-luck";
@@ -65,8 +66,9 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ok:false,error:"Could not verify previous-leaderboard VIP eligibility. Please retry."},{status:503});
       }
     }
+    try { rawEntries=uniqueGiveawayLuck(await linkedGiveawayLuck(supabase,rawEntries)); } catch { return NextResponse.json({ok:false,error:"Could not verify linked giveaway luck. Please retry."},{status:503}); }
     const usernames = Array.from(
-      new Set(rawEntries.map((entry: any) => normalize(entry.username)).filter(Boolean))
+      new Set(rawEntries.map((entry: any) => entry.luck_username).filter(Boolean))
     );
 
     let luckRows: any[] = [];
@@ -89,7 +91,7 @@ export async function GET(req: NextRequest) {
     );
 
     entries = rawEntries.map((entry: any) => {
-      const username = normalize(entry.username);
+      const username = entry.luck_username;
       const luckRow = luckMap.get(username);
       const baseOdds = Number(entry.weight || 1);
       const luckOdds = Number(luckRow?.luck || 0);
