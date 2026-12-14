@@ -3,6 +3,7 @@ import { startPolling } from "@/lib/polling";
 
 
 import { siteFetch } from "@/lib/site-fetch";
+import { giveawayWinnerSnapshot } from "@/lib/giveaway-winner-snapshot";
 
 import React, {
   useCallback,
@@ -443,6 +444,7 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
 
       updateState(activeType, {
         winnerUsername,
+        giveaway: { ...statesRef.current[activeType].giveaway, winner_snapshot: giveawayWinnerSnapshot(data.winner) },
 
         winnerMessages: [],
 
@@ -556,7 +558,7 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
   };
 
   const winnerWeight = Number(
-    winnerEntry?.total_odds || winnerEntry?.weight || 1,
+    state.giveaway?.winner_snapshot?.total_odds,
   );
 
   const winnerRole = String(winnerEntry?.role || "viewer").toLowerCase();
@@ -693,9 +695,11 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
                     </span>
                   )}
 
-                  <span className="rounded-full border border-green-300/20 bg-green-400/10 px-2 py-1 text-[9px] font-black text-green-200">
-                    {winnerWeight.toFixed(1)}x Weight
-                  </span>
+                  {Number.isFinite(winnerWeight) && winnerWeight > 0 && (
+                    <span className="rounded-full border border-green-300/20 bg-green-400/10 px-2 py-1 text-[9px] font-black text-green-200">
+                      {winnerWeight.toFixed(1)}x Weight at draw
+                    </span>
+                  )}
 
                   {state.followAge && (
                     <span className="rounded-full border border-purple-300/20 bg-purple-400/10 px-2 py-1 text-[9px] font-black text-purple-200">

@@ -3,6 +3,7 @@ import {giveawayVipNames} from "@/lib/giveaway-vip-list";
 import {giveawayLuckFields,giveawayLuckSelect} from "@/lib/giveaway-luck";
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
+import { giveawayWinnerSnapshot } from '@/lib/giveaway-winner-snapshot';
 import { retryLuckRead } from "@/lib/giveaway-luck-retry";
 import { createClient } from "@/lib/review-client";
 
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
 
     const { data: giveaway, error: giveawayError } = await supabase
       .from("chat_giveaways")
-      .select("*")
+      .select("*, winner_snapshot")
       .eq("status", "live")
       .eq("giveaway_type", giveawayType)
       .order("created_at", { ascending: false })
@@ -247,6 +248,7 @@ export async function POST(req: NextRequest) {
       .from("chat_giveaways")
       .update({
         winner_username: winnerUsername,
+        winner_snapshot: giveawayWinnerSnapshot(winner),
         finished_at: new Date().toISOString(),
       })
       .eq("id", giveaway.id);
