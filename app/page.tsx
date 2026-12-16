@@ -5,6 +5,7 @@ import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 
 import ClawProductionControls from "@/components/claw-production-controls";
 import {huntMoney} from "@/lib/hunt-currency";
+import {mergeHuntRefresh} from '@/lib/hunt-refresh';
 import WeeklyWager from "@/components/weekly-wager";
 import { useRememberedBet } from "@/lib/use-remembered-bet";
 
@@ -1601,11 +1602,12 @@ useEffect(() => {
   }, []);
 
   const huntsRequestPending = useRef(false);
-  const loadHunts = useCallback(async () => {
+  const loadHunts = useCallback(async (refreshHuntId?:string) => {
   if (huntsRequestPending.current) return;
   huntsRequestPending.current = true;
   try {
-    const res = await siteFetch("/api/hunts", { cache: "no-store", signal: AbortSignal.timeout(45_000) });
+    const res = await siteFetch(refreshHuntId?"/api/site-tracker?huntId="+encodeURIComponent(refreshHuntId):"/api/hunts", { cache: "no-store", signal: AbortSignal.timeout(45_000) });
+    if(!res.ok)throw Error('Hunts could not refresh.');
     const data = await res.json();
 
     const rawHunts = Array.isArray(data?.hunts) ? data.hunts : [];
@@ -1650,7 +1652,8 @@ useEffect(() => {
     }));
 
 if (normalized.length > 0) {
-      setHuntsData(normalized.sort((a, b) => {
+      if(refreshHuntId)mergeHuntRefresh([],normalized,refreshHuntId);
+      setHuntsData(current=>mergeHuntRefresh(current,normalized,refreshHuntId).sort((a, b) => {
         const sourceOrder = Number(b.source === "site") - Number(a.source === "site");
         if (sourceOrder) return sourceOrder;
         const dateA = Date.parse(a.createdAt || "") || 0;
@@ -9414,7 +9417,7 @@ onClick={() => {
         {activeAdminTab === "bonusTracker" && <section className="rounded-xl border border-purple-300/20 bg-black/80 p-4">
           <h2 className="text-xl font-black text-purple-100">Bonus Hunt Tracker</h2>
 
-          <TrackerAdmin manual huntId={trackerHuntId} onHunt={selectTrackerHunt} onChange={()=>{void loadSlotCalls();void loadHunts();}} />
+          <TrackerAdmin manual huntId={trackerHuntId} onHunt={selectTrackerHunt} onChange={(action)=>{if(action!=='payout')void loadSlotCalls();void loadHunts(action==='payout'?trackerHuntId:undefined);}} />
         </section>}
         {/* =====================================================
             SLOT CALL WHEEL
@@ -9817,7 +9820,7 @@ onClick={() => {
             <summary className="cursor-pointer text-sm font-bold text-purple-200">Hunt and catalogue controls</summary>
             <label className="mt-3 block text-xs text-white/60">Default bet for wheel bonuses<input aria-label="Default wheel bet" className="ml-3 w-28 rounded border border-white/15 bg-black p-2 text-white" value={trackerBet} onChange={e=>setTrackerBet(e.target.value)} inputMode="decimal" /></label>
             <p className="mt-2 text-xs text-white/40">Set the usual bet once. Edit individual bets and payouts in Bonus Hunt Tracker.</p>
-            {activeAdminTab === "slotWheel" && <TrackerAdmin huntId={trackerHuntId} onHunt={selectTrackerHunt} onChange={()=>{void loadSlotCalls();void loadHunts();void refreshCatalogue();}} />}
+            {activeAdminTab === "slotWheel" && <TrackerAdmin huntId={trackerHuntId} onHunt={selectTrackerHunt} onChange={(action)=>{if(action!=='payout'){void loadSlotCalls();void refreshCatalogue();}void loadHunts(action==='payout'?trackerHuntId:undefined);}} />}
           </details>
         </details>
       </div>

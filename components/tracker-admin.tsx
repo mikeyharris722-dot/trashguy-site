@@ -7,6 +7,7 @@ import { useRememberedBet } from "@/lib/use-remembered-bet";
 import UserBadges from "@/components/user-badges";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import {mergeHuntRefresh,optimizeTrackerArtwork} from '@/lib/hunt-refresh';
 import OpeningSession from "./tracker-opening";
 import TrackerCallerSearch from "./tracker-caller-search";
 import SlotSearch, { type SlotOption } from "./slot-search";
@@ -58,7 +59,7 @@ export default function TrackerAdmin({
 }: {
   huntId: string;
   onHunt: (id: string) => void;
-  onChange: () => void;
+  onChange: (action?:string) => void;
   manual?: boolean;
   community?: boolean;
 }) {
@@ -81,11 +82,13 @@ export default function TrackerAdmin({
     ? "/api/community/tracker"
     : "/api/admin/site-tracker";
   const catalogueApi = communityMode ? "/api/community?huntId="+encodeURIComponent(huntId) : "/api/catalogue";
-  const load = useCallback(async (signal?: AbortSignal) => {
+  const loadVersion=useRef(0);
+  const load = useCallback(async (signal?: AbortSignal,refreshHuntId?:string) => {
+    const version=++loadVersion.current;
     try {
       const { data: session } = await supabaseBrowser.auth.getSession();
       const response = await fetch(
-        community ? "/api/community/tracker" : "/api/site-tracker",
+        community ? "/api/community/tracker" : "/api/site-tracker"+(refreshHuntId?'?huntId='+encodeURIComponent(refreshHuntId):''),
         {
           cache: "no-store",
           signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000),
@@ -97,7 +100,11 @@ export default function TrackerAdmin({
       const data = await response.json();
       if (!response.ok)
         throw Error(data.error || "The tracker could not load. Try again.");
-      setHunts((data.hunts || []).filter((hunt:Hunt)=>community ? hunt.source === "community" : hunt.source !== "community"));
+      if(version!==loadVersion.current)return;
+      const incoming=(data.hunts || []).filter((hunt:Hunt)=>community ? hunt.source === "community" : hunt.source !== "community");
+      // Validate before scheduling the state update so a refresh failure is reported normally.
+      if(refreshHuntId&&!community)mergeHuntRefresh([],incoming,refreshHuntId);
+      setHunts(current=>mergeHuntRefresh(current,incoming,community?undefined:refreshHuntId));
       setLoaded(true);
     } catch (e) {
       setMessage(
@@ -164,14 +171,14 @@ export default function TrackerAdmin({
           "Hunt deleted from the website. Its saved records are retained for recovery.",
         );
       }
-      await load();
+      await load(undefined,body.action==='payout'&&!communityMode?huntId:undefined);
       if (body.action === "override") {
         const refreshed = await fetch(
           "/api/catalogue?q=" + encodeURIComponent(query),
         ).then((r) => r.json());
         setGames(refreshed.games || []);
       }
-      onChange();
+      onChange(String(body.action||''));
       return true;
     } catch (e) {
       setMessage(e instanceof Error ? e.message : "Request failed");
@@ -722,7 +729,8 @@ function BonusRow({
         </div>
         {entry.artwork_url && (
           <Image
-            unoptimized
+            unoptimized={!optimizeTrackerArtwork(entry.artwork_url)}
+            sizes="36px"
             width={56}
             height={56}
             src={entry.artwork_url}

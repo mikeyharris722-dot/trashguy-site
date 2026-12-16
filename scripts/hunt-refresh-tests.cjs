@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),ts=require('typescript'),assert=require('node:assert/strict');
+const m={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/hunt-refresh.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{module:m,exports:m.exports,URL});
+const {mergeHuntRefresh:merge,optimizeTrackerArtwork:optimize}=m.exports;
+const a={id:'a',payout:10},b={id:'b',payout:20},external={id:'external',payout:30},saved={id:'a',payout:55};
+let result=merge([a,b,external],[saved],'a');assert.equal(result.length,3);assert.equal(result[0],saved);assert.equal(result[1],b);assert.equal(result[2],external);assert.equal(a.payout,10,'no mutation of previous state');
+assert.throws(()=>merge([a,b],[],'a'),/could not be refreshed/);
+assert.throws(()=>merge([a,b],[b],'a'),/could not be refreshed/);
+assert.throws(()=>merge([a,b],[saved,b],'a'),/could not be refreshed/);
+assert.equal(merge([b],[saved],'a')[0],saved,'a newly created hunt can be merged without losing history');
+assert.equal(merge([a,b],[saved]).length,1,'full refresh still replaces the list');
+for(const src of ['/slot-artwork/a.webp','https://trashguy.me/slot-artwork/a.webp'])assert.equal(optimize(src),true);
+for(const src of ['https://studio.engine.io/api/asset/image/a','https://other.example/a.png','https://trashguy.me.evil.example/slot-artwork/a.webp','http://trashguy.me/slot-artwork/a.webp'])assert.equal(optimize(src),false);
+console.log('PASS targeted refresh preserves unrelated and external hunts, rejects missing/wrong hunt data, and only optimizes site-hosted artwork.');

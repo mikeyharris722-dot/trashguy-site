@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [{protocol:'https',hostname:'trashguy.me',pathname:'/slot-artwork/**'}],
+  },
 };
 
 export default nextConfig;

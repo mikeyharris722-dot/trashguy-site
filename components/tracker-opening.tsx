@@ -3,6 +3,7 @@ import {huntMoney} from '@/lib/hunt-currency';
 import {trackerCaller} from "@/lib/tracker-caller";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import {optimizeTrackerArtwork} from '@/lib/hunt-refresh';
 import { supabaseBrowser } from "@/lib/supabase/client";
 import type { Entry } from "./tracker-admin";
 
@@ -147,7 +148,8 @@ export default function OpeningSession({
             <div className="flex items-center gap-4">
               {entry.artwork_url && (
                 <Image
-                  unoptimized
+                  unoptimized={!optimizeTrackerArtwork(entry.artwork_url)}
+                  sizes="80px"
                   src={entry.artwork_url}
                   width={80}
                   height={80}
