@@ -23,7 +23,6 @@ import GiveawayAdmin from "./components/admin/giveaways/GiveawayAdmin";
 import {
   FaTwitch,
   FaDiscord,
-  FaInstagram,
   FaXTwitter,
   FaCrown,
   FaGift,
@@ -76,11 +75,6 @@ const socials = [
     name: "Discord",
     href: "https://discord.gg/FYW4sRZ62e",
     icon: FaDiscord,
-  },
-  {
-    name: "Instagram",
-    href: "https://instagram.com/trashguy__",
-    icon: FaInstagram,
   },
   {
     name: "Twitter",
@@ -3973,7 +3967,7 @@ return (
         HERO LEFT / GIVEAWAYS RIGHT
     ========================================================= */}
 
-<div className="grid gap-4 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
+
 
   {/* =========================
       HERO
@@ -3993,7 +3987,6 @@ return (
       sm:px-8
       sm:py-8
       lg:flex
-      lg:min-h-[470px]
       lg:flex-col
       lg:items-center
       lg:justify-center
@@ -4077,7 +4070,7 @@ return (
           sm:leading-7
         "
       >
-        Join RouloBets under code{" "}
+        Join RouloBets under guild{" "}
         <span className="font-black text-purple-200">
           trashguy
         </span>{" "}
@@ -4129,11 +4122,263 @@ return (
         />
 
         <span className="relative z-10">
-          JOIN ON CODE TRASHGUY
+          JOIN ON GUILD TRASHGUY
         </span>
       </a>
     </div>
   </div>
+
+      {/* =========================
+          COMMUNITY
+      ========================= */}
+
+      <div
+        className="
+          rounded-2xl
+          border border-purple-300/20
+          bg-[linear-gradient(180deg,rgba(12,5,18,0.68),rgba(3,2,6,0.50))]
+          p-3
+          shadow-[0_18px_50px_rgba(0,0,0,0.25)]
+          backdrop-blur-[8px]
+          sm:p-4
+        "
+      >
+        <SectionLabel>Community</SectionLabel>
+
+        <h2
+          className="
+            mt-1
+            text-[13px] font-black
+            text-white
+            sm:text-[19px]
+          "
+        >
+          FOLLOW TRASHGUY
+        </h2>
+
+        <div
+          className="
+            mt-3
+            grid grid-cols-4
+            gap-1.5
+            lg:gap-2
+          "
+        >
+          {socials.map((social) => {
+            const Icon = social.icon;
+
+            return (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.name}
+                className="
+                  group
+                  flex min-w-0
+                  flex-col items-center justify-center
+                  rounded-xl
+                  border border-white/[0.07]
+                  bg-black/25
+                  p-2
+                  transition-all
+                  hover:border-purple-300/25
+                  hover:bg-purple-400/[0.06]
+                  lg:min-h-[62px]
+                  lg:flex-row
+                  lg:justify-center
+                  lg:gap-3
+                  lg:px-4
+                  lg:py-2
+                "
+              >
+                <Icon
+                  className={`text-lg transition-transform group-hover:scale-110 sm:text-2xl ${
+                    social.name === "Twitch"
+                      ? "text-[#9146FF]"
+                      : social.name === "Kick"
+                        ? "text-[#53FC18]"
+                        : social.name === "Discord"
+                          ? "text-[#5865F2]"
+                          : social.name === "Twitter"
+                              ? "text-white"
+                              : "text-purple-200"
+                  }`}
+                />
+
+                <div
+                  className="
+                    mt-1
+                    max-w-full truncate
+                    text-[6px] font-black uppercase
+                    tracking-[0.04em]
+                    text-white/50
+                    sm:text-[8px]
+                    lg:mt-0
+                    lg:text-[11px]
+                    lg:tracking-[0.10em]
+                  "
+                >
+                  {social.name}
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+    {/* =========================================================
+        REWARDS
+    ========================================================= */}
+
+    <div className="grid grid-cols-2 gap-3 sm:gap-4">
+
+      {/* VIP REWARDS */}
+
+      <div
+        className="
+          rounded-2xl
+          border border-yellow-300/20
+          bg-[linear-gradient(145deg,rgba(20,13,4,0.62),rgba(6,3,8,0.52))]
+          p-3
+          text-center
+          shadow-[0_15px_45px_rgba(0,0,0,0.22)]
+          backdrop-blur-[8px]
+          sm:p-5
+        "
+      >
+        <div className="flex flex-col items-center justify-center">
+
+          <div
+            className="
+              flex h-9 w-9
+              items-center justify-center
+              rounded-lg
+              border border-yellow-300/20
+              bg-yellow-300/[0.07]
+              text-lg
+              sm:h-12 sm:w-12
+              sm:text-2xl
+            "
+          >
+            <img src="/vip-rewards-badge.svg" alt="10K VIP rewards" width={48} height={48} />
+          </div>
+
+          <h3
+            className="
+              mt-2
+              text-[11px] font-black
+              text-yellow-100
+              sm:text-[18px]
+            "
+          >
+            VIP REWARDS
+          </h3>
+
+<div
+            className="
+              mt-2
+              max-w-md
+              text-[8px] font-semibold
+              leading-[1.5]
+              text-white/55
+              sm:mt-3
+              sm:text-[12px]
+            "
+          >
+            $10,000+ weighted wager on the previous or current leaderboard
+          </div>
+
+          <div
+            className="
+              mt-2 grid gap-1
+              text-[8px] font-bold
+              text-white/75
+              sm:mt-3
+              sm:gap-1.5
+              sm:text-[12px]
+            "
+          >
+            <div>⭐ Daily $50 bonus buy (100% equity)</div>
+            <div>⭐ Double predictions winner</div>
+            <div>⭐ Random Discord giveaways</div>
+          </div>
+        </div>
+      </div>
+
+      {/* AFFILIATE REWARDS */}
+
+      <div
+        className="
+          rounded-2xl
+          border border-purple-300/20
+          bg-[linear-gradient(145deg,rgba(18,7,27,0.64),rgba(5,2,9,0.50))]
+          p-3
+          text-center
+          shadow-[0_15px_45px_rgba(0,0,0,0.22)]
+          backdrop-blur-[8px]
+          sm:p-5
+        "
+      >
+        <div className="flex flex-col items-center justify-center">
+
+          <div
+            className="
+              flex h-9 w-9
+              items-center justify-center
+              rounded-lg
+              border border-purple-300/20
+              bg-purple-400/[0.08]
+              text-lg
+              sm:h-12 sm:w-12
+              sm:text-2xl
+            "
+          >
+            🎁
+          </div>
+
+          <h3
+            className="
+              mt-2
+              text-[11px] font-black
+              text-purple-100
+              sm:text-[18px]
+            "
+          >
+            AFFILIATE REWARDS
+          </h3>
+
+<div
+            className="
+              mt-2
+              text-[8px] font-semibold
+              leading-[1.5]
+              text-white/55
+              sm:mt-3
+              sm:text-[12px]
+            "
+          >
+            $50 weighted wager on the previous or current leaderboard
+          </div>
+
+          <div
+            className="
+              mt-2 grid gap-1
+              text-[8px] font-bold
+              text-white/75
+              sm:mt-3
+              sm:gap-1.5
+              sm:text-[12px]
+            "
+          >
+            <div>⭐ Daily $25 bonus buy (100% equity)</div>
+            <div>⭐ Predictions winner</div>
+            <div>⭐ Slot call rewards</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
       {/* =========================
           GIVEAWAY SIDE
@@ -4434,197 +4679,12 @@ return (
           {giveaways.length>20&&!giveawayLoading&&<div className="winner-pagination"><span>Showing {Math.min(visibleWinnerCount,giveaways.length)} of {giveaways.length} winners</span>{visibleWinnerCount<giveaways.length?<button type="button" onClick={()=>setVisibleWinnerCount(n=>n+20)}>Show 20 more</button>:<button type="button" onClick={()=>setVisibleWinnerCount(20)}>Show recent winners</button>}</div>}
         </div>
       </div>
-    </div>
-
-    {/* =========================================================
-        REWARDS
-    ========================================================= */}
-
-    <div className="grid grid-cols-2 gap-3 sm:gap-4">
-
-      {/* VIP REWARDS */}
-
-      <div
-        className="
-          rounded-2xl
-          border border-yellow-300/20
-          bg-[linear-gradient(145deg,rgba(20,13,4,0.62),rgba(6,3,8,0.52))]
-          p-3
-          text-center
-          shadow-[0_15px_45px_rgba(0,0,0,0.22)]
-          backdrop-blur-[8px]
-          sm:p-5
-        "
-      >
-        <div className="flex flex-col items-center justify-center">
-
-          <div
-            className="
-              flex h-9 w-9
-              items-center justify-center
-              rounded-lg
-              border border-yellow-300/20
-              bg-yellow-300/[0.07]
-              text-lg
-              sm:h-12 sm:w-12
-              sm:text-2xl
-            "
-          >
-            <img src="/vip-rewards-badge.svg" alt="10K VIP rewards" width={48} height={48} />
-          </div>
-
-          <h3
-            className="
-              mt-2
-              text-[11px] font-black
-              text-yellow-100
-              sm:text-[18px]
-            "
-          >
-            VIP REWARDS
-          </h3>
-
-          <div
-            className="
-              mt-0.5
-              text-[6px] font-black uppercase
-              tracking-[0.08em]
-              text-yellow-200/50
-              sm:text-[10px]
-            "
-          >
-            $10K+ QUALIFICATION
-          </div>
-
-          <div
-            className="
-              mt-2
-              max-w-md
-              text-[8px] font-semibold
-              leading-[1.5]
-              text-white/55
-              sm:mt-3
-              sm:text-[12px]
-            "
-          >
-            $10k+ weighted wagered on previous or current leaderboard
-          </div>
-
-          <div
-            className="
-              mt-2 grid gap-1
-              text-[8px] font-bold
-              text-white/75
-              sm:mt-3
-              sm:gap-1.5
-              sm:text-[12px]
-            "
-          >
-            <div>⭐ Daily VIP giveaways</div>
-            <div>⭐ Exclusive tournaments</div>
-            <div>⭐ Community hunt equity</div>
-          </div>
-        </div>
-      </div>
-
-      {/* AFFILIATE REWARDS */}
-
-      <div
-        className="
-          rounded-2xl
-          border border-purple-300/20
-          bg-[linear-gradient(145deg,rgba(18,7,27,0.64),rgba(5,2,9,0.50))]
-          p-3
-          text-center
-          shadow-[0_15px_45px_rgba(0,0,0,0.22)]
-          backdrop-blur-[8px]
-          sm:p-5
-        "
-      >
-        <div className="flex flex-col items-center justify-center">
-
-          <div
-            className="
-              flex h-9 w-9
-              items-center justify-center
-              rounded-lg
-              border border-purple-300/20
-              bg-purple-400/[0.08]
-              text-lg
-              sm:h-12 sm:w-12
-              sm:text-2xl
-            "
-          >
-            🎁
-          </div>
-
-          <h3
-            className="
-              mt-2
-              text-[11px] font-black
-              text-purple-100
-              sm:text-[18px]
-            "
-          >
-            AFFILIATE REWARDS
-          </h3>
-
-          <div
-            className="
-              mt-0.5
-              text-[6px] font-black uppercase
-              tracking-[0.08em]
-              text-purple-200/50
-              sm:text-[10px]
-            "
-          >
-            CODE TRASHGUY
-          </div>
-
-          <div
-            className="
-              mt-2
-              text-[8px] font-semibold
-              leading-[1.5]
-              text-white/55
-              sm:mt-3
-              sm:text-[12px]
-            "
-          >
-            Simply join on code{" "}
-            <span className="font-black text-purple-200">
-              trashguy
-            </span>
-          </div>
-
-          <div
-            className="
-              mt-2 grid gap-1
-              text-[8px] font-bold
-              text-white/75
-              sm:mt-3
-              sm:gap-1.5
-              sm:text-[12px]
-            "
-          >
-            <div>⭐ Stream giveaways</div>
-            <div>⭐ Slot call of the day</div>
-            <div>⭐ Bonus hunt predictions</div>
-          </div>
-        </div>
-      </div>
-    </div>
 
     {/* =========================================================
         LIVE + COMMUNITY
     ========================================================= */}
 
-    <div
-      className="
-        grid gap-4
-        lg:grid-cols-[minmax(0,1fr)_270px]
-      "
-    >
+
 
       {/* LIVE STREAM */}
 
@@ -4749,109 +4809,6 @@ return (
         </div>
       </div>
 
-      {/* =========================
-          COMMUNITY
-      ========================= */}
-
-      <div
-        className="
-          rounded-2xl
-          border border-purple-300/20
-          bg-[linear-gradient(180deg,rgba(12,5,18,0.68),rgba(3,2,6,0.50))]
-          p-3
-          shadow-[0_18px_50px_rgba(0,0,0,0.25)]
-          backdrop-blur-[8px]
-          sm:p-4
-        "
-      >
-        <SectionLabel>Community</SectionLabel>
-
-        <h2
-          className="
-            mt-1
-            text-[13px] font-black
-            text-white
-            sm:text-[19px]
-          "
-        >
-          FOLLOW TRASHGUY
-        </h2>
-
-        <div
-          className="
-            mt-3
-            grid grid-cols-5
-            gap-1.5
-            lg:grid-cols-1
-            lg:gap-2
-          "
-        >
-          {socials.map((social) => {
-            const Icon = social.icon;
-
-            return (
-              <a
-                key={social.name}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.name}
-                className="
-                  group
-                  flex min-w-0
-                  flex-col items-center justify-center
-                  rounded-xl
-                  border border-white/[0.07]
-                  bg-black/25
-                  p-2
-                  transition-all
-                  hover:border-purple-300/25
-                  hover:bg-purple-400/[0.06]
-                  lg:min-h-[62px]
-                  lg:flex-row
-                  lg:justify-start
-                  lg:gap-3
-                  lg:px-4
-                  lg:py-2
-                "
-              >
-                <Icon
-                  className={`text-lg transition-transform group-hover:scale-110 sm:text-2xl ${
-                    social.name === "Twitch"
-                      ? "text-[#9146FF]"
-                      : social.name === "Kick"
-                        ? "text-[#53FC18]"
-                        : social.name === "Discord"
-                          ? "text-[#5865F2]"
-                          : social.name === "Instagram"
-                            ? "text-[#E1306C]"
-                            : social.name === "Twitter"
-                              ? "text-white"
-                              : "text-purple-200"
-                  }`}
-                />
-
-                <div
-                  className="
-                    mt-1
-                    max-w-full truncate
-                    text-[6px] font-black uppercase
-                    tracking-[0.04em]
-                    text-white/50
-                    sm:text-[8px]
-                    lg:mt-0
-                    lg:text-[11px]
-                    lg:tracking-[0.10em]
-                  "
-                >
-                  {social.name}
-                </div>
-              </a>
-            );
-          })}
-        </div>
-      </div>
-    </div>
   </section>
 )}
 
@@ -8328,11 +8285,11 @@ onClick={() => {
         <div className="admin-workspaces">
           {[
             { id: "giveaway", label: "Giveaways", description: "Chat entries, draws & winners", icon: "🎟" },
+            { id: "prizePortal", label: "Prize Portal", description: "Claims, rewards & payments", icon: "💳" },
+            { id: "bonusTracker", label: "Bonus Hunt Tracker", description: "Collect, open & track bonuses", icon: "📋" },
+            { id: "slotWheel", label: "Slot Call Wheel", description: "Viewer calls & live rolls", icon: "🎡" },
             { id: "xGiveaway", label: "Twitter/X Giveaway", description: "Import replies & spin usernames", icon: "𝕏" },
             { id: "trashClaw", label: "Trash Claw", description: "On-stream prize reveal", icon: "🎁" },
-            { id: "prizePortal", label: "Prize Portal", description: "Claims, rewards & payments", icon: "💳" },
-            { id: "slotWheel", label: "Slot Call Wheel", description: "Viewer calls & live rolls", icon: "🎡" },
-            { id: "bonusTracker", label: "Bonus Hunt Tracker", description: "Collect, open & track bonuses", icon: "📋" },
             { id: "tournament", label: "Tournaments", description: "Brackets, players & results", icon: "🏆" },
             { id: "poker", label: "Poker Night", description: "Sign-ups, tables & live play", icon: "♠" },
             { id: "snakeDraft", label: "Snake Drafts", description: "Teams & draft order", icon: "↔" },
@@ -9995,17 +9952,7 @@ onClick={() => {
         <FaDiscord className="text-xl text-[#5865F2] sm:text-2xl md:text-3xl" />
       </a>
 
-      <a
-        href="https://instagram.com/trashguy__"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Instagram"
-        className="transition duration-200 hover:scale-110"
-      >
-        <FaInstagram className="text-xl text-[#E1306C] sm:text-2xl md:text-3xl" />
-      </a>
-
-      <a
+<a
         href="https://x.com/trashguy__"
         target="_blank"
         rel="noreferrer"
