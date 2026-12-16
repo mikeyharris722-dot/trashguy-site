@@ -1,6 +1,6 @@
 import {linkedGiveawayLuck,uniqueGiveawayLuck} from '@/lib/linked-giveaway-luck';
 import {giveawayVipNames,prepareGiveawayVipList} from "@/lib/giveaway-vip-list";
-import {prepareGiveawayAffiliates} from '@/lib/giveaway-affiliate';
+import {prepareGiveawayAffiliates,giveawayAffiliateLists,giveawayAffiliateStatus} from '@/lib/giveaway-affiliate';
 import {giveawayLuckSelect} from "@/lib/giveaway-luck";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -90,6 +90,7 @@ export async function GET(req: NextRequest) {
       luckRows.map((row: any) => [normalize(row.twitch_username), row])
     );
 
+    const affiliateLists=giveawayType==='regular' ? await giveawayAffiliateLists().catch(()=>({currentNames:null,previousNames:null})) : null;
     entries = rawEntries.map((entry: any) => {
       const username = entry.luck_username;
       const luckRow = luckMap.get(username);
@@ -98,6 +99,7 @@ export async function GET(req: NextRequest) {
 
       return {
         ...entry,
+        affiliate_qualification:affiliateLists?giveawayAffiliateStatus(entry.roulo_username,affiliateLists):null,
         base_odds: baseOdds,
         luck_odds: luckOdds,
         total_odds: Number((baseOdds + luckOdds).toFixed(2)),

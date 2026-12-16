@@ -76,6 +76,14 @@ function normalize(value: unknown) {
     .toLowerCase();
 }
 
+function AffiliateMarker({entry}:{entry:any}) {
+  const status=entry?.affiliate_qualification;
+  if(!status||status==='qualified')return null;
+  return <span className="rounded-md border border-amber-300/40 bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold leading-snug text-amber-100 sm:text-xs" title="$50+ weighted wager on either the previous or current leaderboard">
+    {status==='below'?'⚠ Under $50 in both leaderboards':status==='unlinked'?'⚠ Roulo account not linked':'⚠ Wager check unavailable'}
+  </span>;
+}
+
 function SmallButton({
   children,
 
@@ -614,7 +622,7 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
               }`}
             >
               <span className="block truncate">
-                {type === "vip" ? "VIP Giveaway" : "Regular Giveaway"}
+                {type === "vip" ? "VIP Giveaway" : "Affiliate Giveaway"}
               </span>
 
               <span
@@ -700,6 +708,7 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
                       {winnerWeight.toFixed(1)}x Weight at draw
                     </span>
                   )}
+                  {activeType==='regular' && <AffiliateMarker entry={winnerEntry} />}
 
                   {state.followAge && (
                     <span className="rounded-full border border-purple-300/20 bg-purple-400/10 px-2 py-1 text-[9px] font-black text-purple-200">
