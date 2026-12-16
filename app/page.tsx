@@ -4016,33 +4016,10 @@ return (
 
     <div className="relative z-10 flex w-full flex-col items-center text-center">
 
-      {/* SMALL ROULO LABEL */}
-
-      <div
-        className="
-          mb-2 flex items-center justify-center gap-2
-          text-[9px] font-black uppercase
-          tracking-[0.26em]
-          text-purple-300/75
-          sm:mb-3
-          sm:text-[12px]
-        "
-      >
-        <span
-          className="
-            h-2 w-2 rounded-full
-            bg-purple-300
-            shadow-[0_0_8px_rgba(192,132,252,0.9)]
-          "
-        />
-
-        TRASHGUY × ROULOBETS
-      </div>
-
       {/* NEW TRASHGUY LOGO */}
 
       <img
-        src="/trashguy-new-logo.png"
+        src="/trashguy-home-logo-transparent.png"
         alt="TrashGuy"
         className="
           mx-auto
@@ -4078,52 +4055,19 @@ return (
         and more.
       </p>
 
-      {/* ROULO BUTTON */}
-
+      {/* GUILD INVITE */}
       <a
         href="https://roulobets.com/?r=trashguy"
         target="_blank"
         rel="noreferrer"
-        className="
-          group relative
-          mt-4
-          inline-flex
-          min-h-[42px]
-          items-center justify-center
-          overflow-hidden
-          rounded-xl
-          border border-purple-300/35
-          bg-[linear-gradient(180deg,rgba(168,85,247,0.32),rgba(88,28,135,0.22))]
-          px-5 py-2.5
-          text-[9px] font-black uppercase
-          tracking-[0.16em]
-          text-purple-50
-          shadow-[0_0_24px_rgba(168,85,247,0.16)]
-          transition-all duration-300
-          hover:border-purple-200/65
-          hover:bg-purple-400/25
-          hover:shadow-[0_0_38px_rgba(168,85,247,0.30)]
-          sm:mt-5
-          sm:min-h-[56px]
-          sm:px-8
-          sm:py-3
-          sm:text-[13px]
-          sm:tracking-[0.18em]
-        "
+        className="guild-invite"
+        aria-label="Join guild trashguy on RouloBets"
       >
-        <span
-          className="
-            absolute inset-0
-            translate-x-[-120%]
-            bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)]
-            transition-transform duration-700
-            group-hover:translate-x-[120%]
-          "
-        />
-
-        <span className="relative z-10">
-          JOIN ON GUILD TRASHGUY
+        <span className="guild-invite-copy">
+          <span className="guild-invite-kicker">JOIN THE GUILD</span>
+          <span className="guild-invite-name">TRASHGUY</span>
         </span>
+        <span className="guild-invite-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
   </div>
@@ -4359,7 +4303,7 @@ return (
               sm:text-[12px]
             "
           >
-            $50 weighted wager on the previous or current leaderboard
+            $50+ weighted wager on the previous or current leaderboard
           </div>
 
           <div
