@@ -3959,7 +3959,7 @@ return (
 <SiteNotice message={siteNotice} close={()=>setSiteNotice("")} />
 <PageGuidance section={activeSection} />
 {activeSection === "home" && (
-  <section className="space-y-4 sm:space-y-5">
+  <section className="home-dashboard space-y-4 sm:space-y-5">
 
 
     {/* =========================================================
@@ -3975,7 +3975,7 @@ return (
 
   <div
     className="
-      relative overflow-hidden
+      home-hero relative overflow-hidden
       rounded-2xl
       border border-purple-300/20
       bg-[linear-gradient(145deg,rgba(18,7,28,0.60),rgba(4,2,8,0.38))]
@@ -4014,7 +4014,7 @@ return (
       "
     />
 
-    <div className="relative z-10 flex w-full flex-col items-center text-center">
+    <div className="home-hero-content relative z-10 flex w-full flex-col items-center text-center">
 
       {/* NEW TRASHGUY LOGO */}
 
@@ -4078,7 +4078,7 @@ return (
 
       <div
         className="
-          rounded-2xl
+          home-socials rounded-2xl
           border border-purple-300/20
           bg-[linear-gradient(180deg,rgba(12,5,18,0.68),rgba(3,2,6,0.50))]
           p-3
