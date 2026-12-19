@@ -124,12 +124,12 @@ export default function SiteHeader(props: Props) {
           className="header-brand"
           onClick={() => choose("home")}
         >
-          <Image src="/trashguy-new-logo.png" alt="" width={48} height={48} />
+          <Image src="/trashguy-home-logo-transparent.png" alt="" width={48} height={48} />
           <span>
             <strong>
               TRASH<span>GUY</span>
             </strong>
-            <small>Code trashguy</small>
+            <small className="header-guild-label">Guild <span>Trashguy</span></small>
           </span>
         </button>
         <div className="header-actions">

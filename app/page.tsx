@@ -1,4 +1,6 @@
 "use client";
+import HomeEntrance from '@/components/home-entrance';
+import HomeGiveawayTotal from '@/components/home-giveaway-total';
 import KickChatConnection from "@/components/kick-chat-connection";
 import StreamingAccountLinks from "@/components/streaming-account-links";
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
@@ -3962,7 +3964,7 @@ return (
 <SiteNotice message={siteNotice} close={()=>setSiteNotice("")} />
 <PageGuidance section={activeSection} />
 {activeSection === "home" && (
-  <section className="home-dashboard space-y-4 sm:space-y-5">
+  <HomeEntrance>
 
 
     {/* =========================================================
@@ -3976,7 +3978,7 @@ return (
       HERO
   ========================= */}
 
-  <div
+  <div data-home-reveal
     className="
       home-hero relative overflow-hidden
       rounded-2xl
@@ -4019,22 +4021,11 @@ return (
 
     <div className="home-hero-content relative z-10 flex w-full flex-col items-center text-center">
 
-      {/* NEW TRASHGUY LOGO */}
-
-      <img
-        src="/trashguy-home-logo-transparent.png"
-        alt="TrashGuy"
-        className="
-          mx-auto
-          h-auto
-          w-full
-          max-w-[270px]
-          object-contain
-          drop-shadow-[0_0_22px_rgba(168,85,247,0.28)]
-          sm:max-w-[390px]
-          lg:max-w-[420px]
-        "
-      />
+      {/* Animated brand mark; the source artwork stays full resolution. */}
+      <div className="home-logo mx-auto w-full max-w-[270px] sm:max-w-[390px] lg:max-w-[420px]">
+        <img src="/trashguy-home-logo-transparent.png" alt="TrashGuy" width={1254} height={1254} className="home-logo-art h-auto w-full object-contain" />
+        <span className="home-logo-shine" aria-hidden="true" />
+      </div>
 
       {/* DESCRIPTION */}
 
@@ -4059,18 +4050,11 @@ return (
       </p>
 
       {/* GUILD INVITE */}
-      <a
-        href="https://roulobets.com/?r=trashguy"
-        target="_blank"
-        rel="noreferrer"
-        className="guild-invite"
-        aria-label="Join guild trashguy on RouloBets"
-      >
-        <span className="guild-invite-copy">
-          <span className="guild-invite-kicker">JOIN THE GUILD</span>
-          <span className="guild-invite-name">TRASHGUY</span>
-        </span>
-        <span className="guild-invite-arrow" aria-hidden="true">↗</span>
+      <a href="https://roulobets.com/?r=trashguy" target="_blank" rel="noreferrer"
+        className="guild-invite home-cta" aria-label="Join guild trashguy on RouloBets">
+        <FaCrown aria-hidden="true" />
+        <span>Join guild <strong>Trashguy</strong></span>
+        <span className="home-cta-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
   </div>
@@ -4079,7 +4063,7 @@ return (
           COMMUNITY
       ========================= */}
 
-      <div
+      <div data-home-reveal
         className="
           home-socials rounded-2xl
           border border-purple-300/20
@@ -4113,64 +4097,11 @@ return (
         >
           {socials.map((social) => {
             const Icon = social.icon;
-
-            return (
-              <a
-                key={social.name}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.name}
-                className="
-                  group
-                  flex min-w-0
-                  flex-col items-center justify-center
-                  rounded-xl
-                  border border-white/[0.07]
-                  bg-black/25
-                  p-2
-                  transition-all
-                  hover:border-purple-300/25
-                  hover:bg-purple-400/[0.06]
-                  lg:min-h-[62px]
-                  lg:flex-row
-                  lg:justify-center
-                  lg:gap-3
-                  lg:px-4
-                  lg:py-2
-                "
-              >
-                <Icon
-                  className={`text-lg transition-transform group-hover:scale-110 sm:text-2xl ${
-                    social.name === "Twitch"
-                      ? "text-[#9146FF]"
-                      : social.name === "Kick"
-                        ? "text-[#53FC18]"
-                        : social.name === "Discord"
-                          ? "text-[#5865F2]"
-                          : social.name === "Twitter"
-                              ? "text-white"
-                              : "text-purple-200"
-                  }`}
-                />
-
-                <div
-                  className="
-                    mt-1
-                    max-w-full truncate
-                    text-[6px] font-black uppercase
-                    tracking-[0.04em]
-                    text-white/50
-                    sm:text-[8px]
-                    lg:mt-0
-                    lg:text-[11px]
-                    lg:tracking-[0.10em]
-                  "
-                >
-                  {social.name}
-                </div>
-              </a>
-            );
+            const label = { Twitch: 'Watch on Twitch', Kick: 'Watch on Kick', Discord: 'Join Discord', Twitter: 'Follow on X' }[social.name] || social.name;
+            return <a key={social.name} href={social.href} target="_blank" rel="noreferrer"
+              aria-label={label} className={'home-social-button home-social-'+social.name.toLowerCase()}>
+              <Icon aria-hidden="true" /><span>{label}</span>
+            </a>;
           })}
         </div>
       </div>
@@ -4179,11 +4110,11 @@ return (
         REWARDS
     ========================================================= */}
 
-    <div className="grid grid-cols-2 gap-3 sm:gap-4">
+    <div className="home-rewards grid grid-cols-2 gap-3 sm:gap-4">
 
       {/* VIP REWARDS */}
 
-      <div
+      <div data-home-reveal
         className="
           rounded-2xl
           border border-yellow-300/20
@@ -4333,88 +4264,13 @@ return (
 
       <div className="grid min-w-0 gap-4">
 
-        {/* TOTAL GIVEN AWAY */}
-
-        <div
-          className="
-            relative overflow-hidden
-            rounded-2xl
-            border border-purple-300/20
-            bg-[linear-gradient(135deg,rgba(16,6,24,0.66),rgba(4,2,8,0.48))]
-            px-4 py-4
-            shadow-[0_15px_45px_rgba(0,0,0,0.24),0_0_26px_rgba(168,85,247,0.06)]
-            backdrop-blur-[8px]
-            sm:px-6
-            sm:py-5
-          "
-        >
-          <div
-            className="
-              pointer-events-none
-              absolute right-0 top-0
-              h-32 w-32
-              rounded-full
-              bg-emerald-400/[0.06]
-              blur-3xl
-            "
-          />
-
-          <div
-            className="
-              relative z-10
-              flex items-center justify-between gap-4
-            "
-          >
-            <div>
-              <div
-                className="
-                  text-[9px] font-black uppercase
-                  tracking-[0.22em]
-                  text-purple-200/65
-                  sm:text-[12px]
-                "
-              >
-                💰 Total Given Away
-              </div>
-
-              <div
-                className="
-                  mt-1
-                  text-[36px] font-black
-                  leading-none
-                  text-emerald-300
-                  drop-shadow-[0_0_18px_rgba(52,211,153,0.30)]
-                  sm:text-[58px]
-                "
-              >
-                ${giveawayTotal.toLocaleString()}
-              </div>
-            </div>
-
-            <div
-              className="
-                rounded-full
-                border border-purple-300/15
-                bg-purple-400/[0.06]
-                px-3 py-1
-                text-[8px] font-black
-                uppercase tracking-[0.10em]
-                text-purple-100/70
-                sm:px-4
-                sm:py-1.5
-                sm:text-[11px]
-              "
-            >
-              {giveaways.length} Winners
-            </div>
-          </div>
-        </div>
+        <HomeGiveawayTotal total={giveawayTotal} winners={giveaways.length} loading={giveawayLoading} />
 
         {/* =========================
             PAST WINNERS
         ========================= */}
 
-        <div
+        <div data-home-reveal
           className="
             min-w-0
             rounded-2xl
@@ -4756,7 +4612,7 @@ return (
         </div>
       </div>
 
-  </section>
+  </HomeEntrance>
 )}
 
 {activeSection === "leaderboard" && (
