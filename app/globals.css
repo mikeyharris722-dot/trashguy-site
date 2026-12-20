@@ -2327,4 +2327,3 @@ textarea::placeholder {
 /* Isolate changing counter text from the translucent panel behind it. */
 .home-giveaway-amount>span{display:inline-block;min-width:7ch;contain:layout paint;filter:none;padding:.04em .08em}
 @media(prefers-reduced-motion:no-preference){.home-total-ready{animation:home-total-settle .3s ease-out both}}
-@keyframes home-total-settle{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}

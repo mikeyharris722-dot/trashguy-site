@@ -1060,7 +1060,6 @@ useEffect(() => {
   const predictionClockRef = useRef<NodeJS.Timeout | null>(null);
   const predictionRequestRef = useRef(0);
   const predictionRealtimeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [countdownTick, setCountdownTick] = useState(Date.now());
 
   const normalizedViewer = viewerName.trim().toLowerCase();
   const adminAllowed = ADMIN_USERS.includes(normalizedViewer);
@@ -1562,13 +1561,6 @@ useEffect(() => {
   authLoaded,
 ]);
 
-useEffect(() => {
-  const timer = setInterval(() => {
-    setCountdownTick(Date.now());
-  }, 1000);
-
-  return () => clearInterval(timer);
-}, []);
 
 useEffect(() => {
   const timer = setInterval(() => {

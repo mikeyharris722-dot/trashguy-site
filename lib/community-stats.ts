@@ -82,24 +82,30 @@ export type ParticipationHunt = {
         amount?: string | number | null;
     }[];
 };
+const londonDateFormatter=new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' });
 export function londonWeek(date: string) {
     const d = new Date(date);
     if (Number.isNaN(d.getTime()))
         return '';
-    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+    const parts = londonDateFormatter.formatToParts(d);
     const get = (key: string) => Number(parts.find(p => p.type === key)?.value);
     const day = new Date(Date.UTC(get('year'), get('month') - 1, get('day')));
     day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
     return day.toISOString().slice(0, 10);
 }
-export function achievementBadges(name: string, hunts: ParticipationHunt[], rows: RecordedCall[], now: string) {
+export function achievementBadgeContext(rows:RecordedCall[],now:string){
+    const opened=rows.filter(r=>r.amount!==null&&r.amount>0&&r.username?.trim());
+    const currentWeek=londonWeek(now);
+    const week=opened.filter(r=>londonWeek(r.payoutDate)===currentWeek);
+    const highest=(list:RecordedCall[])=>list.reduce((n,r)=>Math.max(n,r.amount||0),0);
+    return {opened,week,weekMax:highest(week),allMax:highest(opened)};
+}
+export function achievementBadges(name: string, hunts: ParticipationHunt[], rows: RecordedCall[], now: string, context?:ReturnType<typeof achievementBadgeContext>) {
     const key = viewerKey(name);
     const count = new Set(hunts.filter(h => h.phase === 'finished' && h.members.some(m => m.status === 'accepted' && viewerKey(m.name) === key)).map(h => h.id)).size;
     const tiers = [{ at: 1, name: 'Community newcomer', icon: '👻' }, { at: 3, name: 'Community regular', icon: '🎃' }, { at: 5, name: 'Community devoted', icon: '✨' }, { at: 10, name: 'Community veteran', icon: '💜' }, { at: 25, name: 'Community legend', icon: '👑' }];
     const tier = [...tiers].reverse().find(t => count >= t.at), next = tiers.find(t => count < t.at);
-    const opened = rows.filter(r => r.amount !== null && r.amount > 0 && r.username?.trim());
-    const highest = (list: RecordedCall[]) => list.reduce((n, r) => Math.max(n, r.amount || 0), 0);
-    const week = opened.filter(r => londonWeek(r.payoutDate) === londonWeek(now)), weekMax = highest(week), allMax = highest(opened);
+    const {opened,week,weekMax,allMax}=context??achievementBadgeContext(rows,now);
     const wins = (list: RecordedCall[], max: number) => max > 0 && list.some(r => viewerKey(r.username) === key && r.amount === max);
     return [{ id: 'community', icon: tier?.icon || '👻', name: tier?.name || 'Community participant', description: count + ' completed Community Hunt' + (count === 1 ? '' : 's'), earned: count > 0, progress: next ? 'Next level at ' + next.at + (next.at === 1 ? ' hunt' : ' hunts') : 'Highest level reached' }, { id: 'weekly-call', icon: '🏆', name: 'Top call this week', description: 'Highest recorded payout this week · ties share the award', earned: wins(week, weekMax), progress: weekMax ? 'Leading payout: $' + weekMax.toFixed(2) : 'No payouts recorded this week' }, { id: 'all-time-call', icon: '⭐', name: 'All-time top call', description: 'Highest payout across recorded site hunts · ties share the award', earned: wins(opened, allMax), progress: allMax ? 'Leading payout: $' + allMax.toFixed(2) : 'No payouts recorded yet' }];
 }
