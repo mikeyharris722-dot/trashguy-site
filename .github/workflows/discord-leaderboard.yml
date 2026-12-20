@@ -1,17 +1,12 @@
-name: Discord leaderboard
+name: Preview weekly Discord leaderboard
 on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: discord-leaderboard
 jobs:
-  refresh:
+  preview:
     runs-on: ubuntu-latest
     timeout-minutes: 2
-    env:
-      DISCORD_LEADERBOARD_WEBHOOK: ${{ secrets.DISCORD_LEADERBOARD_WEBHOOK }}
-      DISCORD_LEADERBOARD_MESSAGE_ID: ${{ vars.DISCORD_LEADERBOARD_MESSAGE_ID }}
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/discord-leaderboard.mjs
+      - run: node scripts/discord-leaderboard.mjs --preview-weeks
