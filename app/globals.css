@@ -2324,3 +2324,5 @@ textarea::placeholder {
  .home-giveaway-total{padding:8px 12px}
  .home-giveaway-amount{font-size:30px;margin:4px auto}
 }
+/* Isolate changing counter text from the translucent panel behind it. */
+.home-giveaway-amount>span{display:inline-block;min-width:7ch;contain:layout paint;filter:none;padding:.04em .08em}
