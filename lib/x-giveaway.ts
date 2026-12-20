@@ -23,6 +23,8 @@ export type XSnapshot = {
 };
 export type XState = {
     snapshots: XSnapshot[];
+    /** Temporary local review fixture, never collected from X. */
+    reviewTestEntries?: XEntry[];
     collections?: import("./x-collection").XCollection[];
 };
 export function username(value: string): string {

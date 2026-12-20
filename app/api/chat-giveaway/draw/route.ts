@@ -4,6 +4,7 @@ import {giveawayLuckFields,giveawayLuckSelect} from "@/lib/giveaway-luck";
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
 import { giveawayWinnerSnapshot } from '@/lib/giveaway-winner-snapshot';
+import {giveawayAffiliateLists,giveawayAffiliateStatus} from '@/lib/giveaway-affiliate';
 import { retryLuckRead } from "@/lib/giveaway-luck-retry";
 import { createClient } from "@/lib/review-client";
 
@@ -41,6 +42,7 @@ function pickWeightedWinner(entries: any[]) {
 }
 
 export async function POST(req: NextRequest) {
+  if(req.nextUrl.searchParams.get('type')==='vip')return NextResponse.json({ok:false,error:'VIP giveaways have been retired. Use the affiliate giveaway.'},{status:410});
   try {
     const giveawayType = getGiveawayType(req);
     const luckFields = giveawayLuckFields(giveawayType);
@@ -131,6 +133,8 @@ export async function POST(req: NextRequest) {
     });
 
     const winner = pickWeightedWinner(entriesWithLuck);
+    winner.affiliate_qualification = await giveawayAffiliateLists()
+      .then(lists=>giveawayAffiliateStatus(winner.roulo_username,lists)).catch(()=>'unavailable');
     const winnerUsername = normalizeUsername(winner.username);
     const winnerLuckUsername=winner.luck_username;
     const winnerPlatform = winner.platform === "kick" ? "kick" : "twitch";

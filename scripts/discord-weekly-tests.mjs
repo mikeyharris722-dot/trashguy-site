@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {discordWeeklyLeaderboards} from '../lib/discord-weekly-leaderboards.mjs';
+const periods=Array.from({length:4},(_,i)=>({start:new Date(Date.UTC(2026,11,5+i*7)).toISOString().slice(0,10),end:i===3?'2027-01-05':new Date(Date.UTC(2026,11,12+i*7)).toISOString().slice(0,10),weekNumber:i+1,cycleStart:'2026-12-05',cycleEnd:'2027-01-05',prizes:[350,175,75,0,0,0,0,0,0,0]}));
+const now=Date.parse('2026-12-20T00:00:00Z');
+const result=p=>({success:true,period:p,periods:[...periods].reverse(),currentStart:periods[2].start,players:[{username:'@everyone_test',wagered:1234.5}]});
+const requested=[];const output=await discordWeeklyLeaderboards(result(periods[2]),async start=>{requested.push(start);return result(periods.find(p=>p.start===start));},now);
+assert.deepEqual(output.boards.map(b=>b.weekNumber),[1,2,3,4]);assert.equal(requested.length,3);
+assert(output.boards.every(b=>b.payload.allowed_mentions.parse.length===0&&b.payload.embeds[0].description.includes('$600.00')));
+assert(output.boards[0].payload.embeds[0].description.includes('COMPLETED'));
+assert(output.boards[2].payload.embeds[0].description.includes('ACTIVE · CURRENT WEEK'));
+assert(output.boards[2].payload.embeds[0].description.includes('**Time left**'));
+assert(output.boards[3].payload.embeds[0].description.includes('UPCOMING'));
+assert(output.boards[3].payload.embeds[0].description.includes('Jan 4, 2027, 7:00 PM EST'));
+assert(output.boards[0].payload.embeds[0].description.includes('Dec 4, 2026, 7:00 PM EST'));
+assert(output.boards.every((b,i)=>b.payload.embeds[0].title.includes('WEEK '+(i+1))));
+await assert.rejects(discordWeeklyLeaderboards(result(periods[2]),async()=>{throw Error('Provider down');},now),/Provider down/);
+await assert.rejects(discordWeeklyLeaderboards(result(periods[2]),async()=>result(periods[0]),now),/period changed/);
+console.log('PASS four labelled weeks per month, extended week four, exact EST times, completed/active/upcoming states, active countdown, chronological order and failure safety.');

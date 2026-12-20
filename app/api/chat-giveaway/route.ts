@@ -143,6 +143,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if(req.nextUrl.searchParams.get('type')==='vip')return NextResponse.json({ok:false,error:'VIP giveaways have been retired. Use the affiliate giveaway.'},{status:410});
   const giveawayType=getGiveawayType(req);
   try {
     await prepareGiveawayAffiliates();

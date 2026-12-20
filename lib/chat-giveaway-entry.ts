@@ -1,6 +1,4 @@
-import {giveawayVipNames} from "@/lib/giveaway-vip-list";
-import {affiliatePeriodNames} from '@/lib/affiliate-period-cache';
-import {serverPrizeSettings} from '@/lib/server-prize-settings';
+import {giveawayAffiliateLists,giveawayAffiliateStatus} from '@/lib/giveaway-affiliate';
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -35,12 +33,11 @@ function usernameOptions(value: unknown) {
   ).filter(Boolean);
 }
 
-/* Saved VIP eligibility and existing account bonuses; no provider reads on chat entry. */
+/* Cached weekly affiliate qualification; no provider reads on chat entry. */
 
 async function getSavedRouloBoost(
   username: string,
   platform: string,
-  previousVips: Set<string>,
   kickId?: string
 ) {
   const cleanUsername =
@@ -99,8 +96,7 @@ async function getSavedRouloBoost(
 
   const hasRoulo =
     Boolean(rouloUsername);
-  const settings=hasRoulo?await serverPrizeSettings():null;
-  const isAffiliate=!!settings&&(await affiliatePeriodNames(settings.leaderboardStart,settings.leaderboardEnd)).has(rouloUsername);
+  const isAffiliate=hasRoulo&&giveawayAffiliateStatus(rouloUsername,await giveawayAffiliateLists())==='qualified';
 
   const hasDiscord =
     Boolean(
@@ -109,11 +105,11 @@ async function getSavedRouloBoost(
         link.discord_username
     );
 
-  const previousLeaderboardVip=previousVips.has(rouloUsername);
-  // Preserve the saved site VIP status bonus for ALL without querying Roulo during chat bursts.
+  const previousLeaderboardVip=false;
+  // Retired VIP fields remain false for older clients. Stored luck is untouched.
   const currentWeightedWagered=null;
   const currentLeaderboardVip=false;
-  const isVip=previousLeaderboardVip || normalize(link.role)==='vip';
+  const isVip=false;
 
   const role = isVip
     ? "vip"
@@ -130,12 +126,7 @@ async function getSavedRouloBoost(
     ).toFixed(2)
   );
 
-  /*
-   * Keep roulo_links role + weight fresh.
-   *
-   * This means someone can become VIP simply
-   * from the saved previous-month VIP list.
-   */
+  // Refresh base status only; this never writes to the luck wallet.
   if (link.id) {
     const {
       error: updateError,
@@ -238,7 +229,6 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
         "giveaway_type",
         [
           "regular",
-          "vip",
         ]
       )
       .order(
@@ -265,39 +255,9 @@ export async function enterChatGiveaway(body: {username?: unknown; platform?: un
       return NextResponse.json({ ok: false, error: "No live giveaway" }, { status: 400 });
     }
 
-    const vipLists=new Map<string,Set<string>>((liveGiveaways||[])
-      .filter(g=>g.giveaway_type==='vip').map(g=>[g.id,giveawayVipNames(g.vip_eligibility)]));
-    const previousVips=new Set([...vipLists.values()].flatMap(names=>[...names]));
-    const boost=await getSavedRouloBoost(username,platform,previousVips,body.kick_id);
-
-    /*
-     * Everyone may enter regular.
-     *
-     * VIP giveaway eligibility now uses:
-     *
-     * At least $10K weighted wager in the previous completed leaderboard.
-     * Current-month qualification does not admit someone to this VIP draw.
-     */
-    const eligibleGiveaways =
-      (
-        liveGiveaways || []
-      ).filter(
-        (giveaway: any) => {
-          if(body.giveaway_ids&&!body.giveaway_ids.includes(giveaway.id))return false;
-          if (
-            giveaway.giveaway_type ===
-            "regular"
-          ) {
-            return true;
-          }
-
-          return (
-            giveaway.giveaway_type ===
-              "vip" &&
-            vipLists.get(giveaway.id)?.has(normalize(boost.rouloUsername))
-          );
-        }
-      );
+    const boost=await getSavedRouloBoost(username,platform,body.kick_id);
+    // Entry stays open; a winner below $50 in both weeks is flagged in admin.
+    const eligibleGiveaways=(liveGiveaways||[]).filter((giveaway:any)=>giveaway.giveaway_type==='regular'&&(!body.giveaway_ids||body.giveaway_ids.includes(giveaway.id)));
 
     if (
       eligibleGiveaways.length === 0

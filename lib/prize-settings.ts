@@ -2,6 +2,7 @@ import {leaderboardRewards,defaultWeeklyWager,validateWeeklyWager,type WeeklyWag
 import {defaultBossTargets,type BossTarget} from "./trash-bosses";
 import {overlayAccent, DEFAULT_OVERLAY_ACCENT} from './overlay-theme';
 import { leaderboardPeriod } from "./leaderboard-period";
+import {weeklyPeriod} from './weekly-program';
 const additionalClawPrizes = ["+25%", "-25%"];
 const legacyClawPrizeCount = 10;
 export function expandTrashClawPrizes(prizes: string[]) {
@@ -23,6 +24,7 @@ export const DEFAULT_TRASH_CLAW_PRIZES = [
 ];
 
 export type PrizeSettings = {
+  leaderboardSchedule?: {cadence:'weekly';anchor:string};
   overlayAccent?: string;
   navigation?: {tournaments:boolean;community:boolean};
   trashClaw?: {prizes:string[];cashEntries:number[]};
@@ -78,6 +80,8 @@ export function validatePrizeSettings(value: unknown): PrizeSettings {
     new Date(value).toISOString().slice(0, 10) === value;
   if (!validDate(start) || !validDate(end) || end <= start)
     throw Error("Choose a valid leaderboard end date after its start date.");
+  const schedule=input.leaderboardSchedule;
+  if(schedule&&(schedule.cadence!=='weekly'||!validDate(schedule.anchor)||weeklyPeriod(schedule.anchor,Date.parse(start)).start!==start||weeklyPeriod(schedule.anchor,Date.parse(start)).end!==end))throw Error('Weekly leaderboard dates must follow the saved monthly four-week schedule.');
   if(input.trashBossesEnabled!==undefined&&typeof input.trashBossesEnabled!=="boolean")throw Error("Trash Bosses activation must be on or off.");
   const bosses=input.trashBosses??defaultBossTargets;
   if(!Array.isArray(bosses)||bosses.length!==3)throw Error("Configure exactly three Trash Bosses.");
@@ -92,6 +96,7 @@ export function validatePrizeSettings(value: unknown): PrizeSettings {
   const claw=input.trashClaw;
   if(claw&&(!Array.isArray(claw.prizes)||![legacyClawPrizeCount, DEFAULT_TRASH_CLAW_PRIZES.length].includes(claw.prizes.length)||claw.prizes.some(p=>typeof p!=='string'||p.length>60)||!Array.isArray(claw.cashEntries)||claw.cashEntries.length<2||claw.cashEntries.length>100||claw.cashEntries.some(n=>typeof n!=='number'||!Number.isFinite(n)||n<=0||n>1000000||Math.abs(n*100-Math.round(n*100))>0.00001)))throw Error('Enter 12 prize names and 2–100 positive wheel amounts with up to two decimal places.');
   return {
+    ...(schedule?{leaderboardSchedule:{cadence:'weekly',anchor:schedule.anchor}}:{}),
     navigation:{tournaments:navigation.tournaments,community:navigation.community},
     overlayAccent: input.overlayAccent ? overlayAccent(input.overlayAccent) : DEFAULT_OVERLAY_ACCENT,
     ...(claw?{trashClaw:{prizes:expandTrashClawPrizes(claw.prizes.map(p=>p.trim())),cashEntries:claw.cashEntries}}:{}),
@@ -112,8 +117,9 @@ export const prizeTotal = (settings: PrizeSettings) =>
     0,
   ) / 100;
 
-export function resolvedPrizeSettings(settings?: PrizeSettings): PrizeSettings {
+export function resolvedPrizeSettings(settings?: PrizeSettings, now=Date.now()): PrizeSettings {
   const resolved={ ...defaultPrizeSettings, ...settings };
+  if(resolved.leaderboardSchedule){const period=weeklyPeriod(resolved.leaderboardSchedule.anchor,now);resolved.leaderboardStart=period.start;resolved.leaderboardEnd=period.end;}
   const claw = resolved.trashClaw;
   return {
     ...resolved,

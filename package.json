@@ -13,7 +13,8 @@
     "test:review": "node scripts/site-review-tests.cjs",
     "review:demo": "node scripts/seed-review-demo.cjs",
     "test:poker": "node scripts/poker-tests.cjs && node scripts/poker-api-tests.cjs",
-    "test:x-giveaway": "node scripts/x-giveaway-tests.cjs",
+    "test:x-giveaway": "node scripts/x-giveaway-tests.cjs && node scripts/x-giveaway-ui-tests.cjs",
+    "test:weekly-program": "node scripts/weekly-program-tests.cjs && node scripts/affiliate-entry-tests.cjs && node scripts/giveaway-mode-tests.cjs && node scripts/giveaway-mode-tests.cjs --linked && node scripts/giveaway-winner-snapshot-tests.cjs && node scripts/discord-weekly-tests.mjs",
     "test:x-collection": "node scripts/x-collection-tests.cjs && node scripts/x-collector-config-tests.cjs"
   },
   "dependencies": {

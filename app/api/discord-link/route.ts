@@ -212,8 +212,7 @@ export async function DELETE(req: NextRequest) {
      * The Prize Portal / Roulo refresh now handles
      * current-LB + previous-LB VIP qualification.
      */
-    const isVip =
-      normalize(existingLink.role) === "vip";
+    const isVip = false;
 
     /*
      * Recalculate base giveaway weight after removing

@@ -1,8 +1,9 @@
+import {leaderboardPeriods} from './leaderboard-data';
 import 'server-only';
 import {siteDb} from './site-db';
 import {isAffiliateWeighted} from './affiliate';
 import {serverPrizeSettings} from './server-prize-settings';
-export async function currentAffiliateNames(){const s=await serverPrizeSettings();return affiliatePeriodNames(s.leaderboardStart,s.leaderboardEnd);}
+export async function currentAffiliateNames(){const s=await serverPrizeSettings(),previous=leaderboardPeriods(s).find(p=>p.end<=s.leaderboardStart);const [current,prior]=await Promise.all([affiliatePeriodNames(s.leaderboardStart,s.leaderboardEnd).catch(()=>null),previous?affiliatePeriodNames(previous.start,previous.end).catch(()=>null):Promise.resolve(new Set<string>())]);if(!current&&!prior)throw Error('Affiliate qualification is refreshing.');return new Set([...(current||[]),...(prior||[])]);}
 export async function saveAffiliatePeriod(start:string,end:string,rows:Record<string,unknown>[]) {
   const names=new Set<string>();
   for(const row of rows){const wager=row.weighted_wagered_amount??row.weightedWageredAmount??row.weighted_wagered;

@@ -1,4 +1,4 @@
-import {isPreviousLeaderboardVip as previousMonthVip} from "@/lib/previous-leaderboard-vip";
+import {giveawayAffiliateLists,giveawayAffiliateStatus} from '@/lib/giveaway-affiliate';
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import {isAffiliateWeighted} from '@/lib/affiliate';
 import {profileWagerStats} from "@/lib/profile-wagers";
@@ -43,9 +43,6 @@ async function getRouloStats(rouloUsername: string) {
   return stats.found ? {...stats, lifetimeWagered:stats.lifetimeWagered, leaderboardWagered:stats.leaderboardWagered, leaderboardWeightedWagered:stats.leaderboardWeightedWagered} : null;
 }
 
-async function isPreviousLeaderboardVip(rouloUsername:string) {
-  return previousMonthVip(rouloUsername);
-}
 
 async function getRoleAndWeight({
   rouloUsername,
@@ -56,22 +53,8 @@ async function getRoleAndWeight({
   currentWeightedWagered: number;
   existingLink?: any;
 }) {
-  const previousLeaderboardVip =
-    await isPreviousLeaderboardVip(
-      rouloUsername
-    );
-
-  const currentLeaderboardVip =
-    Number(currentWeightedWagered || 0) >=
-    VIP_WAGER_REQUIREMENT;
-
-  const isVip =
-    previousLeaderboardVip ||
-    currentLeaderboardVip;
-
-  const isOnCode = Boolean(
-    normalize(rouloUsername) && isAffiliateWeighted(currentWeightedWagered)
-  );
+  const previousLeaderboardVip=false,currentLeaderboardVip=false,isVip=false;
+  const isOnCode=isAffiliateWeighted(currentWeightedWagered)||giveawayAffiliateStatus(rouloUsername,await giveawayAffiliateLists())==='qualified';
 
   const isInDiscord = Boolean(
     existingLink?.is_in_discord ||

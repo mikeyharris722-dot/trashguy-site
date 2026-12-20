@@ -1,8 +1,7 @@
+import {giveawayAffiliateLists,giveawayAffiliateStatus} from '@/lib/giveaway-affiliate';
 import {linkedGiveawayLuck} from '@/lib/linked-giveaway-luck';
-import {isPreviousLeaderboardVip as previousMonthVip} from "@/lib/previous-leaderboard-vip";
 import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import {isAffiliateWeighted,AFFILIATE_WEIGHTED_REQUIREMENT} from '@/lib/affiliate';
-import {currentAffiliateNames} from '@/lib/affiliate-period-cache';
 import {profileWagerStats} from "@/lib/profile-wagers";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/review-client";
@@ -43,9 +42,6 @@ function uniqueUsernames(...values: unknown[]) {
   );
 }
 
-async function getPreviousLeaderboardVip(rouloUsername:string) {
-  return previousMonthVip(rouloUsername);
-}
 
 export async function GET(
   req: NextRequest
@@ -336,27 +332,9 @@ export async function GET(
       }
     }
 
-    /*
-     * VIP QUALIFICATION
-     *
-     * Previous LB VIP
-     * OR
-     * current weighted wager >= $10,000
-     */
-    const previousLeaderboardVip =
-      hasRoulo
-        ? await getPreviousLeaderboardVip(
-            rouloUsername
-          )
-        : false;
-
-    const currentLeaderboardVip = leaderboardStatsAvailable &&
-      leaderboardWeightedWagered >= VIP_WAGER_REQUIREMENT;
-    const isAffiliate=hasRoulo&&(leaderboardStatsAvailable?isAffiliateWeighted(leaderboardWeightedWagered):(await currentAffiliateNames()).has(rouloUsername));
-
-    const isVip =
-      previousLeaderboardVip || currentLeaderboardVip ||
-      (!leaderboardStatsAvailable && identityRow?.role === 'vip');
+    // Compatibility fields stay false; only weekly affiliate qualification is active.
+    const previousLeaderboardVip=false,currentLeaderboardVip=false,isVip=false;
+    const isAffiliate=hasRoulo&&((leaderboardStatsAvailable&&isAffiliateWeighted(leaderboardWeightedWagered))||giveawayAffiliateStatus(rouloUsername,await giveawayAffiliateLists())==='qualified');
 
     /*
      * Keep roulo_links updated too.

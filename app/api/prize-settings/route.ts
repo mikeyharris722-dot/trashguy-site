@@ -1,4 +1,3 @@
-import { readPokerVisibility } from "@/lib/poker-store";
 import { serverPrizeSettings } from "@/lib/server-prize-settings";
 import { ensureWeeklySetup } from "@/lib/weekly-wager-server";
 import { communityState, communityCommand } from "@/lib/community-local";
@@ -11,14 +10,11 @@ import { requireTrackerAdmin, apiError } from "@/lib/site-db";
 import { communityJson } from "@/lib/community-request";
 export async function GET() {
   try {
-    const [settings, pokerEnabled] = await Promise.all([
-      serverPrizeSettings(),
-      readPokerVisibility().catch(() => false),
-    ]);
+    const settings = await serverPrizeSettings();
     return Response.json(
       {
         settings,
-        pokerEnabled,
+        pokerEnabled:false,
       },
       { headers: { "Cache-Control": "no-store" } },
     );
@@ -37,6 +33,7 @@ export async function POST(request: Request) {
         : {};
     const requested = validatePrizeSettings({
       ...submitted,
+      leaderboardSchedule: submitted.leaderboardSchedule ?? previous?.leaderboardSchedule,
       trashClaw: submitted.trashClaw ?? previous?.trashClaw,
       weeklyWager: submitted.weeklyWager ?? previous?.weeklyWager,
     });

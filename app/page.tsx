@@ -1,4 +1,5 @@
 "use client";
+import AffiliateRewards from '@/components/affiliate-rewards';
 import HomeEntrance from '@/components/home-entrance';
 import HomeGiveawayTotal from '@/components/home-giveaway-total';
 import KickChatConnection from "@/components/kick-chat-connection";
@@ -43,9 +44,7 @@ import ClawRevealEffects from "@/components/claw-reveal-effects";
 import WheelEntry, {type WheelCall} from "@/components/wheel-entry";
 import type {SlotOption} from "@/components/slot-search";
 import TrackerResults from "@/components/tracker-results";
-import CommunityHunt from "@/components/community-hunt";
 import dynamic from "next/dynamic";
-import "@/components/poker-night.module.css";
 import HuntPredictionSelector from "@/components/hunt-prediction-selector";
 import Leaderboard from "@/components/leaderboard";
 import PredictionList from "@/components/prediction-list";
@@ -56,7 +55,6 @@ import TrackerAdmin from "@/components/tracker-admin";
 import { slotData as originalSlotData, providerLogos, type SlotItem } from "./slotData";
 import { Russo_One } from "next/font/google";
 
-const PokerNight = dynamic(() => import("@/components/poker-night"));
 
 const russo = Russo_One({
   subsets: ["latin"],
@@ -1027,9 +1025,8 @@ const [activeAdminTab, setActiveAdminTab] = useState<
     saved === "trashClaw" ||
     saved === "prizePortal" ||
     saved === "tournament" ||
-    saved === "snakeDraft" ||
     saved === "slotWheel" ||
-    saved === "bonusTracker" || saved === "community" || saved === "prizes" || saved === "poker"
+    saved === "bonusTracker" || saved === "prizes"
   ) {
     return saved;
   }
@@ -2013,7 +2010,7 @@ const handleLinkRoulo = async () => {
 
     setRouloLinkMessage(
       data?.stats?.isVip
-        ? "Roulo linked — VIP active ✓"
+        ? "Roulo linked — Affiliate active ✓"
         : "Roulo account linked."
     );
 
@@ -2551,9 +2548,6 @@ useEffect(() => {
   };
 }, [currentGiveawayWinner]);
 
-useEffect(() => {
-  loadSnakeDraft();
-}, []);
 
 async function slotFetch(url:string,options:RequestInit={}){const headers=new Headers(options.headers);if(options.method&&options.method!=="GET")headers.set("Authorization","Bearer "+await getAccessToken());return siteFetch(url,{...options,headers});}
 const refreshCatalogue=useCallback(async()=>{const r=await siteFetch("/api/catalogue?all=true");const d=await r.json();if(Array.isArray(d.games)&&d.games.length){const unique=new Map<string,SlotItem>();for(const g of d.games){if(g.enabled===false)continue;const studioProvider=providerName(g.provider,g.producer);const displayProvider=g.identifier?.startsWith("engine:")?"Engine":studioProvider;const key=g.identifier?.startsWith("engine:")?g.identifier:g.name.toLowerCase()+"|"+studioProvider.toLowerCase();if(!unique.has(key))unique.set(key,{name:g.name,provider:displayProvider,image:g.artwork_url||undefined});}setCatalogueSlots([...unique.values()]);}},[]);
@@ -3978,6 +3972,8 @@ return (
       HERO
   ========================= */}
 
+  <div className="home-intro-compact">
+    <div className="home-intro-left">
   <div data-home-reveal
     className="
       home-hero relative overflow-hidden
@@ -4045,8 +4041,7 @@ return (
         <span className="font-black text-purple-200">
           trashguy
         </span>{" "}
-        for giveaways, VIP rewards, tournaments, bonus hunts,
-        and more.
+        for giveaways and weekly rewards.
       </p>
 
       {/* GUILD INVITE */}
@@ -4100,7 +4095,7 @@ return (
             const label = { Twitch: 'Watch on Twitch', Kick: 'Watch on Kick', Discord: 'Join Discord', Twitter: 'Follow on X' }[social.name] || social.name;
             return <a key={social.name} href={social.href} target="_blank" rel="noreferrer"
               aria-label={label} className={'home-social-button home-social-'+social.name.toLowerCase()}>
-              <Icon aria-hidden="true" /><span>{label}</span>
+              <Icon aria-hidden="true" /><span className="home-social-label-full">{label}</span><span className="home-social-label-short" aria-hidden="true">{social.name==='Twitter'?'X':social.name}</span>
             </a>;
           })}
         </div>
@@ -4110,159 +4105,15 @@ return (
         REWARDS
     ========================================================= */}
 
-    <div className="home-rewards grid grid-cols-2 gap-3 sm:gap-4">
-
-      {/* VIP REWARDS */}
-
-      <div data-home-reveal
-        className="
-          rounded-2xl
-          border border-yellow-300/20
-          bg-[linear-gradient(145deg,rgba(20,13,4,0.62),rgba(6,3,8,0.52))]
-          p-3
-          text-center
-          shadow-[0_15px_45px_rgba(0,0,0,0.22)]
-          backdrop-blur-[8px]
-          sm:p-5
-        "
-      >
-        <div className="flex flex-col items-center justify-center">
-
-          <div
-            className="
-              flex h-9 w-9
-              items-center justify-center
-              rounded-lg
-              border border-yellow-300/20
-              bg-yellow-300/[0.07]
-              text-lg
-              sm:h-12 sm:w-12
-              sm:text-2xl
-            "
-          >
-            <img src="/vip-rewards-badge.svg" alt="10K VIP rewards" width={48} height={48} />
-          </div>
-
-          <h3
-            className="
-              mt-2
-              text-[11px] font-black
-              text-yellow-100
-              sm:text-[18px]
-            "
-          >
-            VIP REWARDS
-          </h3>
-
-<div
-            className="
-              mt-2
-              max-w-md
-              text-[8px] font-semibold
-              leading-[1.5]
-              text-white/55
-              sm:mt-3
-              sm:text-[12px]
-            "
-          >
-            $10,000+ weighted wager on the previous or current leaderboard
-          </div>
-
-          <div
-            className="
-              mt-2 grid gap-1
-              text-[8px] font-bold
-              text-white/75
-              sm:mt-3
-              sm:gap-1.5
-              sm:text-[12px]
-            "
-          >
-            <div>⭐ Daily $50 bonus buy (100% equity)</div>
-            <div>⭐ Double predictions winner</div>
-            <div>⭐ Random Discord giveaways</div>
-          </div>
-        </div>
-      </div>
-
-      {/* AFFILIATE REWARDS */}
-
-      <div
-        className="
-          rounded-2xl
-          border border-purple-300/20
-          bg-[linear-gradient(145deg,rgba(18,7,27,0.64),rgba(5,2,9,0.50))]
-          p-3
-          text-center
-          shadow-[0_15px_45px_rgba(0,0,0,0.22)]
-          backdrop-blur-[8px]
-          sm:p-5
-        "
-      >
-        <div className="flex flex-col items-center justify-center">
-
-          <div
-            className="
-              flex h-9 w-9
-              items-center justify-center
-              rounded-lg
-              border border-purple-300/20
-              bg-purple-400/[0.08]
-              text-lg
-              sm:h-12 sm:w-12
-              sm:text-2xl
-            "
-          >
-            🎁
-          </div>
-
-          <h3
-            className="
-              mt-2
-              text-[11px] font-black
-              text-purple-100
-              sm:text-[18px]
-            "
-          >
-            AFFILIATE REWARDS
-          </h3>
-
-<div
-            className="
-              mt-2
-              text-[8px] font-semibold
-              leading-[1.5]
-              text-white/55
-              sm:mt-3
-              sm:text-[12px]
-            "
-          >
-            $50+ weighted wager on the previous or current leaderboard
-          </div>
-
-          <div
-            className="
-              mt-2 grid gap-1
-              text-[8px] font-bold
-              text-white/75
-              sm:mt-3
-              sm:gap-1.5
-              sm:text-[12px]
-            "
-          >
-            <div>⭐ Daily $25 bonus buy (100% equity)</div>
-            <div>⭐ Predictions winner</div>
-            <div>⭐ Slot call rewards</div>
-          </div>
-        </div>
-      </div>
     </div>
+    <AffiliateRewards settings={prizeSettingsLoaded?prizeSettings:undefined} />
+  </div>
 
       {/* =========================
           GIVEAWAY SIDE
       ========================= */}
 
-      <div className="grid min-w-0 gap-4">
+      <div className="home-giveaway-grid grid min-w-0 gap-4">
 
         <HomeGiveawayTotal total={giveawayTotal} winners={giveaways.length} loading={giveawayLoading} />
 
@@ -4272,6 +4123,7 @@ return (
 
         <div data-home-reveal
           className="
+            home-past-winners
             min-w-0
             rounded-2xl
             border border-purple-300/20
@@ -4481,7 +4333,6 @@ return (
           )}
           {giveaways.length>20&&!giveawayLoading&&<div className="winner-pagination"><span>Showing {Math.min(visibleWinnerCount,giveaways.length)} of {giveaways.length} winners</span>{visibleWinnerCount<giveaways.length?<button type="button" onClick={()=>setVisibleWinnerCount(n=>n+20)}>Show 20 more</button>:<button type="button" onClick={()=>setVisibleWinnerCount(20)}>Show recent winners</button>}</div>}
         </div>
-      </div>
 
     {/* =========================================================
         LIVE + COMMUNITY
@@ -4493,6 +4344,7 @@ return (
 
       <div
         className="
+          home-live-stream
           min-w-0
           rounded-2xl
           border border-purple-300/20
@@ -4611,6 +4463,7 @@ return (
           )}
         </div>
       </div>
+      </div>
 
   </HomeEntrance>
 )}
@@ -4624,69 +4477,7 @@ return (
           ADMIN VIP SNAPSHOT
       ========================================================= */}
 
-      {adminAllowed && (
-        <div
-          className="
-            mx-auto
-            mt-4
-            w-full
-            max-w-2xl
-            rounded-xl
-            border border-yellow-300/20
-            bg-yellow-400/[0.06]
-            px-3
-            py-3
-            shadow-[0_0_18px_rgba(250,204,21,0.05)]
-            backdrop-blur-md
-            sm:mt-5
-            sm:px-4
-            sm:py-4
-          "
-        >
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div
-                className="
-                  text-[9px] font-black uppercase
-                  tracking-[0.16em]
-                  text-yellow-200
-                  sm:text-[13px]
-                "
-              >
-                👑 VIP Snapshot
-              </div>
 
-              <div
-                className="
-                  mt-1
-                  text-[8px]
-                  leading-tight
-                  text-white/45
-                  sm:text-[11px]
-                "
-              >
-                {adminMessage ||
-                  "Save $10,000+ wagered players as VIPs for the next leaderboard."}
-              </div>
-            </div>
-
-            <ActionButton
-              onClick={handleGenerateVipSnapshot}
-              variant="gold"
-              className="
-                shrink-0
-                px-2.5 py-1.5
-                text-[7px]
-                sm:px-4
-                sm:py-2
-                sm:text-[10px]
-              "
-            >
-              Generate Snapshot
-            </ActionButton>
-          </div>
-        </div>
-      )}
     </div>
   </section>
 )}
@@ -5373,8 +5164,6 @@ return (
 )}
 
 {((activeSection === "community" && prizeSettings.navigation?.community===false)||(activeSection === "tournaments" && prizeSettings.navigation?.tournaments===false)) && <section className="rounded-xl border border-purple-300/15 bg-black/80 p-4 text-sm text-white/60">This section isn’t open at the moment.</section>}
-{activeSection === "poker" && <PokerNight key={viewerPlatform+":"+viewerName}/>}
-<Activity mode={activeSection === "community" && prizeSettings.navigation?.community!==false ? "visible" : "hidden"}><CommunityHunt key={viewerPlatform+":"+viewerName}/></Activity>
 
 {activeSection === "tournaments" && prizeSettings.navigation?.tournaments!==false && (
   <section className="space-y-3 sm:space-y-4">
@@ -5454,77 +5243,7 @@ return (
         {tournamentView === "bracket" && <p className="bracket-hint">Swipe across the bracket on smaller screens. Empty places are waiting for players; results appear as matches are recorded.</p>}
         {/* VIEW SWITCHER */}
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <button
-            onClick={() => setTournamentView("bracket")}
-            className={`
-              rounded-lg
-              border
-              px-3 py-2
-              text-[9px]
-              font-black
-              uppercase
-              tracking-[0.12em]
-              transition
-              sm:rounded-xl
-              sm:py-2.5
-              sm:text-[11px]
-              ${
-                tournamentView === "bracket"
-                  ? `
-                    border-purple-300/35
-                    bg-purple-400/[0.12]
-                    text-purple-100
-                    shadow-[0_0_16px_rgba(168,85,247,0.08)]
-                  `
-                  : `
-                    border-purple-300/[0.08]
-                    bg-black/25
-                    text-white/40
-                    hover:border-purple-300/18
-                    hover:text-white
-                  `
-              }
-            `}
-          >
-            Bracket
-          </button>
 
-          <button
-            onClick={() => setTournamentView("snake")}
-            className={`
-              rounded-lg
-              border
-              px-3 py-2
-              text-[9px]
-              font-black
-              uppercase
-              tracking-[0.12em]
-              transition
-              sm:rounded-xl
-              sm:py-2.5
-              sm:text-[11px]
-              ${
-                tournamentView === "snake"
-                  ? `
-                    border-purple-300/35
-                    bg-purple-400/[0.12]
-                    text-purple-100
-                    shadow-[0_0_16px_rgba(168,85,247,0.08)]
-                  `
-                  : `
-                    border-purple-300/[0.08]
-                    bg-black/25
-                    text-white/40
-                    hover:border-purple-300/18
-                    hover:text-white
-                  `
-              }
-            `}
-          >
-            Snake Draft
-          </button>
-        </div>
       </div>
 
       {/* =========================================================
@@ -5791,281 +5510,7 @@ return (
             SNAKE DRAFT VIEW
         ===================================================== */}
 
-        {tournamentView === "snake" && (
-          <>
-            {snakeCaptains.length === 0 ? (
-              <div
-                className="
-                  flex min-h-[360px]
-                  items-center justify-center
-                  rounded-xl
-                  border border-purple-300/[0.10]
-                  bg-black/25
-                  p-6
-                  text-center
-                  text-[11px]
-                  text-white/40
-                  sm:text-sm
-                "
-              >
-                No snake draft has been created yet.
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {/* =================================================
-                    TEAMS
-                ================================================= */}
 
-                <div
-                  className="
-                    grid
-                    grid-cols-2
-                    gap-3
-                    md:grid-cols-3
-                    xl:grid-cols-4
-                  "
-                >
-                  {snakeCaptains.map((captain) => (
-                    <div
-                      key={captain}
-                      className={`
-                        rounded-xl
-                        border
-                        p-3
-                        sm:p-4
-                        ${getSnakeTeamStyle(captain)}
-                      `}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="truncate text-[13px] font-black text-white sm:text-[16px]">
-                            {captain}<UserBadges name={captain} />
-                          </div>
-
-                          <div className="mt-0.5 text-[11px] font-black text-yellow-300 sm:text-[13px]">
-                            $
-                            {getSnakeTeamTotal(
-                              captain
-                            ).toLocaleString()}
-                          </div>
-                        </div>
-
-                        <div
-                          className="
-                            shrink-0
-                            rounded-full
-                            border border-white/[0.10]
-                            bg-black/30
-                            px-2.5 py-1
-                            text-[8px]
-                            font-black
-                            text-white/50
-                            sm:text-[9px]
-                          "
-                        >
-                          {(snakeTeams[captain] || []).length}
-                        </div>
-                      </div>
-
-                      <div className="mt-2.5 border-t border-white/[0.08] pt-2">
-                        <div className="text-[7px] font-black uppercase tracking-[0.12em] text-white/35 sm:text-[8px]">
-                          Players
-                        </div>
-
-                        <div className="mt-1.5 space-y-1">
-                          {(snakeTeams[captain] || []).length === 0 ? (
-                            <div className="text-[9px] text-white/30 sm:text-[10px]">
-                              Waiting for picks...
-                            </div>
-                          ) : (
-                            snakeTeams[captain].map(
-                              (player, index) => (
-                                <div
-                                  key={player}
-                                  className="
-                                    truncate
-                                    text-[10px]
-                                    font-semibold
-                                    text-white/70
-                                    sm:text-[12px]
-                                  "
-                                >
-                                  {index + 1}. {player}
-                                </div>
-                              )
-                            )
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* =================================================
-                    SLOT CALL BOARD
-                ================================================= */}
-
-                {snakeSlotOrder.length > 0 && (
-                  <div>
-                    <div className="mb-2.5 flex items-center justify-between gap-2">
-                      <div className="text-[10px] font-black uppercase tracking-[0.16em] text-purple-200 sm:text-[12px]">
-                        Slot Call Board
-                      </div>
-
-                      <div
-                        className="
-                          rounded-full
-                          border border-purple-300/20
-                          bg-purple-400/[0.07]
-                          px-2.5 py-1
-                          text-[8px] font-black
-                          text-purple-100
-                          sm:text-[10px]
-                        "
-                      >
-                        {snakeSlotOrder.length} Slots
-                      </div>
-                    </div>
-
-                    <div
-                      className="
-                        grid
-                        grid-cols-2
-                        gap-2
-                        md:grid-cols-3
-                        lg:grid-cols-4
-                        xl:grid-cols-5
-                      "
-                    >
-                      {snakeSlotOrder.map((name, index) => {
-                        const key = `${name}-${index}`;
-                        const teamCaptain =
-                          getSnakeTeamForName(name);
-
-                        const hit = snakeSlotHit[key];
-
-                        return (
-                          <div
-                            key={key}
-                            className={`
-                              rounded-xl
-                              border
-                              p-2.5
-                              transition
-                              sm:p-3
-                              ${getSnakeTeamStyle(teamCaptain)}
-                              ${
-                                hit
-                                  ? `
-                                    ring-1
-                                    ring-purple-300/60
-                                    shadow-[0_0_18px_rgba(168,85,247,0.12)]
-                                  `
-                                  : ""
-                              }
-                            `}
-                          >
-                            {/* SLOT HEADER */}
-
-                            <div className="flex items-center gap-2">
-                              <div className="shrink-0 text-[9px] font-black text-purple-300 sm:text-[10px]">
-                                #{index + 1}
-                              </div>
-
-                              <div className="truncate text-[11px] font-black text-white sm:text-[13px]">
-                                {name}<UserBadges name={name} />
-                              </div>
-                            </div>
-
-                            <div className="mt-1 truncate text-[7px] font-bold uppercase tracking-[0.10em] text-white/35 sm:text-[8px]">
-                              Team {teamCaptain}
-                            </div>
-
-                            {/* CALL */}
-
-                            <div
-                              className="
-                                mt-2
-                                min-h-[32px]
-                                truncate
-                                rounded-lg
-                                border border-white/[0.08]
-                                bg-black/35
-                                px-2.5 py-2
-                                text-[10px]
-                                font-black
-                                text-white
-                                sm:text-[12px]
-                              "
-                            >
-                              {snakeSlotCalls[key] || "Waiting..."}
-                            </div>
-
-                            {/* PAYOUT */}
-
-                            <div
-                              className="
-                                mt-1.5
-                                rounded-lg
-                                border border-yellow-300/[0.12]
-                                bg-black/30
-                                px-2.5 py-1.5
-                                text-[10px]
-                                font-black
-                                text-yellow-300
-                                sm:text-[12px]
-                              "
-                            >
-                              {snakeSlotAmounts[key]
-                                ? `$${Number(
-                                    snakeSlotAmounts[key]
-                                  ).toLocaleString()}`
-                                : "$0"}
-                            </div>
-
-                            {/* STATUS */}
-
-                            <div
-                              className={`
-                                mt-1.5
-                                rounded-lg
-                                border
-                                px-2 py-1.5
-                                text-center
-                                text-[7px]
-                                font-black
-                                uppercase
-                                tracking-[0.08em]
-                                sm:text-[8px]
-                                ${
-                                  hit
-                                    ? `
-                                      border-purple-300/30
-                                      bg-purple-400/[0.10]
-                                      text-purple-100
-                                    `
-                                    : `
-                                      border-white/[0.08]
-                                      bg-black/25
-                                      text-white/35
-                                    `
-                                }
-                              `}
-                            >
-                              {hit
-                                ? "Spun Into ✓"
-                                : "Not Spun Yet"}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </>
-        )}
       </div>
     </div>
   </section>
@@ -7229,23 +6674,16 @@ onClick={() => {
                   <div className="mt-2 sm:mt-3">
                     <div
                       className={`inline-flex min-w-[86px] items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.07em] sm:min-w-[135px] sm:gap-2 sm:rounded-lg sm:px-4 sm:py-2 sm:text-[16px] ${
-                        viewerProfileStats.isVip
-                          ? "border-yellow-300/45 bg-[linear-gradient(180deg,rgba(250,204,21,0.14),rgba(168,85,247,0.08))] text-yellow-100 shadow-[0_0_18px_rgba(250,204,21,0.08)]"
-                          : viewerProfileStats.isAffiliate
+                        (viewerProfileStats.isAffiliate
                           ? "border-purple-300/30 bg-purple-400/[0.10] text-purple-100"
-                          : "border-white/10 bg-white/[0.04] text-white/60"
+                          : "border-white/10 bg-white/[0.04] text-white/60")
                       }`}
                     >
-                      {viewerProfileStats.isVip ? (
-                        <>
-                          <FaCrown className="text-[10px] text-yellow-200 drop-shadow-[0_0_6px_rgba(253,224,71,0.55)] sm:text-base" />
-                          VIP
-                        </>
-                      ) : viewerProfileStats.isAffiliate ? (
+                      {(viewerProfileStats.isAffiliate ? (
                         "Affiliate"
                       ) : (
                         "Viewer"
-                      )}
+                      ))}
                     </div>
                   </div>
 
@@ -7335,7 +6773,7 @@ onClick={() => {
                   </div>
                 </div>
 
-                <div className="giveaway-mode-summary"><span>ALL luck <strong>+{viewerOdds.luckOdds.toFixed(2)}x</strong></span>{viewerProfileStats.isVip&&<span>VIP luck <strong>+{viewerOdds.vipLuckOdds.toFixed(2)}x</strong> · Total {viewerOdds.vipTotalOdds.toFixed(2)}x</span>}<small>Each giveaway has its own luck. Enter and miss to gain +1 in that mode. The affiliate +1 bonus requires $50 weighted wager each leaderboard.</small></div>
+                <div className="giveaway-mode-summary"><span>Affiliate luck <strong>+{viewerOdds.luckOdds.toFixed(2)}x</strong></span><small>Enter the affiliate giveaway and miss to gain +1 luck. The affiliate +1 bonus requires $50 weighted wager in the current or previous weekly leaderboard.</small></div>
                 {/* TOTAL PAID */}
 
                 <div className="mt-2.5 flex items-center gap-2.5 border-t border-purple-300/[0.10] pt-2.5 sm:mt-3.5 sm:gap-4 sm:pt-3.5">
@@ -7801,11 +7239,7 @@ onClick={() => {
                 sm:py-4
               "
             >
-              {viewerProfileStats.isVip && (
-                <div className="absolute right-1 top-1 rounded-full border border-yellow-300/25 bg-yellow-400/10 px-1 py-0.5 text-[5px] font-black text-yellow-200 sm:right-2 sm:top-2 sm:px-2 sm:text-[7px]">
-                  VIP ✓
-                </div>
-              )}
+
 
               <div className="pr-3 text-[6px] font-black uppercase leading-tight tracking-[0.08em] text-yellow-200/60 sm:pr-0 sm:text-[8px]">
                 LB Weighted
@@ -7815,10 +7249,7 @@ onClick={() => {
                 {formatProfileWager(viewerProfileStats.leaderboardWeightedWagered, profileWagerStatus.currentAvailable)}
               </div>
 
-              <div className="mt-1 hidden text-[8px] text-white/30 sm:block">
-                VIP requirement: $
-                {viewerProfileStats.vipRequirement.toLocaleString()}
-              </div>
+
             </div>
           </div>
 
@@ -7826,57 +7257,7 @@ onClick={() => {
               VIP PROGRESS
           ===================================================== */}
 
-          {rouloLink?.roulo_username && (
-            <div className="border-t border-purple-300/[0.08] px-3 py-2 sm:px-4 sm:py-3">
-              <div className="mx-auto max-w-4xl">
-                <div className="mb-1 flex items-center justify-between text-[6px] font-black uppercase tracking-[0.10em] sm:mb-1.5 sm:text-[8px]">
-                  <span className="text-white/35">
-                    VIP Progress
-                  </span>
 
-                  <span
-                    className={
-                      viewerProfileStats.isVip
-                        ? "text-green-300"
-                        : "text-yellow-200"
-                    }
-                  >
-                    {!profileWagerStatus.currentAvailable
-                      ? "REFRESH DELAYED"
-                      : viewerProfileStats.isVip
-                      ? "QUALIFIED ✓"
-                      : `$${viewerProfileStats.amountUntilVip.toLocaleString()} TO GO`}
-                  </span>
-                </div>
-
-                <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06] sm:h-2">
-                  <div
-                    className="
-                      h-full
-                      rounded-full
-                      bg-[linear-gradient(90deg,rgba(168,85,247,0.95),rgba(250,204,21,0.95))]
-                      shadow-[0_0_10px_rgba(168,85,247,0.16)]
-                      transition-all
-                    "
-                    style={{
-                      width: `${profileWagerStatus.currentAvailable ? Math.min(
-                        100,
-                        Math.max(
-                          0,
-                          (viewerProfileStats.leaderboardWeightedWagered /
-                            Math.max(
-                              1,
-                              viewerProfileStats.vipRequirement
-                            )) *
-                            100
-                        )
-                      ) : 0}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* =====================================================
@@ -8094,9 +7475,6 @@ onClick={() => {
             { id: "xGiveaway", label: "Twitter/X Giveaway", description: "Import replies & spin usernames", icon: "𝕏" },
             { id: "trashClaw", label: "Trash Claw", description: "On-stream prize reveal", icon: "🎁" },
             { id: "tournament", label: "Tournaments", description: "Brackets, players & results", icon: "🏆" },
-            { id: "poker", label: "Poker Night", description: "Sign-ups, tables & live play", icon: "♠" },
-            { id: "snakeDraft", label: "Snake Drafts", description: "Teams & draft order", icon: "↔" },
-            {id:"community",label:"Community Hunt",description:"Contributions, calls & bonuses",icon:"👥"},
             {id:"prizes",label:"Prize Settings",description:"Schedule & prize amounts",icon:"$"},
           ].map((tab) => {
             const active = activeAdminTab === tab.id;
@@ -8139,7 +7517,6 @@ onClick={() => {
 <div className="mt-2 grid w-full min-w-0 max-w-full gap-2 overflow-x-hidden sm:mt-3 sm:gap-3">
   {activeAdminTab === "xGiveaway" && <XGiveawayAdmin />}
   {/* GIVEAWAY ADMIN */}
-  {activeAdminTab === "poker" && <PokerNight admin onVisibilityChange={setPokerEnabled} key={viewerPlatform+":"+viewerName}/>}
   <AdminGuidance tab={activeAdminTab} actions={activeAdminTab === "giveaway" ? <ClawProductionControls /> : activeAdminTab === "tournament" ? <PublicSectionVisibility section="tournaments" enabled={prizeSettings.navigation?.tournaments!==false} loaded={prizeSettingsLoaded&&!prizeSettingsError} saved={setPrizeSettings}/> : undefined} />
   {activeAdminTab === "prizes" && (prizeSettingsError ? <p className="form-error" role="alert">{prizeSettingsError}</p> : <PrizeSettingsEditor key={JSON.stringify({...prizeSettings,overlayAccent:undefined})} settings={prizeSettings} saved={(settings) => { setPrizeSettings(settings); setSiteNotice("Prize amounts saved locally. The leaderboard total and prediction banner have updated."); }} />)}
   {activeAdminTab === "prizes" && <div className="mt-3"><KickChatConnection /></div>}
@@ -8380,9 +7757,7 @@ onClick={() => {
                     🎯 Predictions Winner
                   </option>
 
-                  <option value="vip_tournament">
-                    👑 VIP Tournament
-                  </option>
+
                 </select>
 
                 <ActionButton
@@ -8938,338 +8313,8 @@ onClick={() => {
           </div>
         </details>
 
-        <details
-          open={activeAdminTab === "snakeDraft"}
-          className={`${
-            activeAdminTab === "snakeDraft" ? "block" : "hidden"
-          } min-w-0 max-w-full overflow-hidden rounded-xl border border-purple-300/15 bg-black/85 p-3 shadow-[0_0_20px_rgba(168,85,247,0.07)] backdrop-blur-sm sm:p-4`}
-        >
-          <summary className="hidden">Snake Draft</summary>
 
-          <div className="mt-4 grid gap-4">
-            <div className="grid gap-3 sm:grid-cols-[180px_1fr_1fr]">
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.18em] text-white/45">
-                  Captains
-                </div>
 
-                <input aria-label="Number of draft captains"
-                  value={snakeCaptainCount}
-                  onChange={(e) =>
-                    setSnakeCaptainCount(
-                      e.target.value.replace(/[^0-9]/g, "")
-                    )
-                  }
-                  className="mt-2 w-full rounded-xl border border-purple-300/15 bg-black/60 px-3 py-2 text-white outline-none transition focus:border-purple-300/40"
-                />
-              </div>
-
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.18em] text-white/45">
-                  Captain Names
-                </div>
-
-                <textarea aria-label="Draft captain names, one per line"
-                  value={snakeCaptainsText}
-                  onChange={(e) =>
-                    setSnakeCaptainsText(e.target.value)
-                  }
-                  rows={5}
-                  className="mt-2 w-full rounded-xl border border-purple-300/15 bg-black/60 px-3 py-2 text-white outline-none transition focus:border-purple-300/40"
-                />
-              </div>
-
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.18em] text-white/45">
-                  Player Pool
-                </div>
-
-                <textarea aria-label="Draft player pool, one name per line"
-                  value={snakePlayersText}
-                  onChange={(e) =>
-                    setSnakePlayersText(e.target.value)
-                  }
-                  rows={5}
-                  className="mt-2 w-full rounded-xl border border-purple-300/15 bg-black/60 px-3 py-2 text-white outline-none transition focus:border-purple-300/40"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <ActionButton
-                onClick={handleSetupSnakeDraft}
-                variant="green"
-              >
-                Start Snake Draft
-              </ActionButton>
-
-              <ActionButton
-                onClick={saveSnakeDraft}
-                variant="purple"
-              >
-                Save Draft
-              </ActionButton>
-
-              <ActionButton
-                onClick={loadSnakeDraft}
-                variant="dark"
-              >
-                Load Draft
-              </ActionButton>
-
-              <ActionButton
-                onClick={handleResetSnakeDraft}
-                variant="red"
-              >
-                Reset
-              </ActionButton>
-            </div>
-
-            {snakeMessage && (
-              <div className="rounded-xl border border-purple-300/15 bg-purple-400/10 p-3 text-sm text-purple-100">
-                {snakeMessage}
-              </div>
-            )}
-
-            {snakePickOrder.length > 0 && (
-              <div className="rounded-2xl border border-purple-300/15 bg-black/70 p-4 shadow-[0_0_20px_rgba(168,85,247,0.05)]">
-                <div className="text-[10px] uppercase tracking-[0.22em] text-purple-300/80">
-                  Current Pick
-                </div>
-
-                <div className="mt-2 text-2xl font-black text-white">
-                  {snakePickOrder[snakeCurrentPickIndex] ||
-                    "Draft Complete"}
-                </div>
-
-                <div className="mt-1 text-sm text-white/45">
-                  Pick{" "}
-                  {Math.min(
-                    snakeCurrentPickIndex + 1,
-                    snakePickOrder.length
-                  )}{" "}
-                  of {snakePickOrder.length}
-                </div>
-              </div>
-            )}
-
-            <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
-              {/* AVAILABLE PLAYERS */}
-
-              <div className="rounded-2xl border border-purple-300/15 bg-black/70 p-4">
-                <div className="text-[10px] uppercase tracking-[0.22em] text-white/45">
-                  Available Players
-                </div>
-
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  {snakePlayers.length === 0 ? (
-                    <div className="col-span-full text-sm text-white/35">
-                      No players available.
-                    </div>
-                  ) : (
-                    snakePlayers.map((player) => (
-                      <button
-                        key={player}
-                        onClick={() =>
-                          handleSnakePickPlayer(player)
-                        }
-                        className="rounded-xl border border-purple-300/10 bg-white/[0.04] p-3 text-left text-sm font-black text-white transition hover:border-purple-300/30 hover:bg-purple-400/10"
-                      >
-                        {player}
-                      </button>
-                    ))
-                  )}
-                </div>
-              </div>
-
-              {/* TEAMS */}
-
-              <div className="rounded-2xl border border-purple-300/15 bg-black/70 p-4">
-                <div className="text-[10px] uppercase tracking-[0.22em] text-white/45">
-                  Teams
-                </div>
-
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  {snakeCaptains.map((captain) => (
-                    <div
-                      key={captain}
-                      className="rounded-xl border border-purple-300/15 bg-black/60 p-3"
-                    >
-                      <div className="text-base font-black text-purple-200">
-                        {captain}<UserBadges name={captain} />
-                      </div>
-
-                      <div className="mt-1 text-sm font-black text-[#f5c451]">
-                        Total: $
-                        {getSnakeTeamTotal(
-                          captain
-                        ).toLocaleString()}
-                      </div>
-
-                      <div className="mt-2 space-y-1">
-                        {(snakeTeams[captain] || []).length ===
-                        0 ? (
-                          <div className="text-xs text-white/35">
-                            No picks yet.
-                          </div>
-                        ) : (
-                          snakeTeams[captain].map(
-                            (player, index) => (
-                              <div
-                                key={player}
-                                className="text-sm text-white/80"
-                              >
-                                {index + 1}. {player}
-                              </div>
-                            )
-                          )
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* SLOT CALL DRAFT */}
-
-              <div className="col-span-full rounded-2xl border border-purple-300/15 bg-black/70 p-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.22em] text-white/45">
-                      Slot Call Draft
-                    </div>
-
-                    <div className="mt-1 text-sm text-white/45">
-                      Builds a snake order from captains and
-                      drafted players.
-                    </div>
-                  </div>
-
-                  <div className="flex items-end gap-3">
-                    <div>
-                      <div className="text-[10px] uppercase tracking-[0.18em] text-white/45">
-                        Slot Rounds
-                      </div>
-
-                      <input aria-label="Number of slot rounds" value={snakeSlotRounds}
-                        onChange={(e) =>
-                          setSnakeSlotRounds(
-                            e.target.value.replace(
-                              /[^0-9]/g,
-                              ""
-                            )
-                          )
-                        }
-                        className="mt-2 w-24 rounded-xl border border-purple-300/15 bg-black/60 px-3 py-2 text-white outline-none transition focus:border-purple-300/40"
-                      />
-                    </div>
-
-                    <ActionButton
-                      onClick={buildSnakeSlotOrder}
-                      variant="purple"
-                    >
-                      Build Slot Order
-                    </ActionButton>
-                  </div>
-                </div>
-
-                {snakeSlotOrder.length > 0 && (
-                  <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                    {snakeSlotOrder.map((name, index) => {
-                      const key = `${name}-${index}`;
-                      const teamCaptain =
-                        getSnakeTeamForName(name);
-                      const hit = snakeSlotHit[key];
-
-                      return (
-                        <div
-                          key={key}
-                          className={`rounded-xl border p-3 transition ${
-                            getSnakeTeamStyle(teamCaptain)
-                          } ${
-                            hit
-                              ? "ring-2 ring-purple-300 shadow-[0_0_24px_rgba(168,85,247,0.20)]"
-                              : ""
-                          }`}
-                        >
-                          <div className="flex items-center gap-2">
-                            <div className="text-xs font-black text-purple-300">
-                              #{index + 1}
-                            </div>
-
-                            <div className="truncate text-base font-black text-white">
-                              {name}<UserBadges name={name} />
-                            </div>
-                          </div>
-
-                          <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/35">
-                            Team {teamCaptain}
-                          </div>
-
-                          <input aria-label="Slot call name"
-                            value={snakeSlotCalls[key] || ""}
-                            onChange={(e) =>
-                              setSnakeSlotCalls(
-                                (current) => ({
-                                  ...current,
-                                  [key]: e.target.value,
-                                })
-                              )
-                            }
-                            placeholder="Slot call"
-                            className="mt-3 w-full rounded-lg border border-purple-300/15 bg-black/70 px-3 py-2 text-sm text-white outline-none transition focus:border-purple-300/35"
-                          />
-
-                          <input aria-label="Bonus winnings"
-                            value={
-                              snakeSlotAmounts[key] || ""
-                            }
-                            onChange={(e) =>
-                              setSnakeSlotAmounts(
-                                (current) => ({
-                                  ...current,
-                                  [key]: e.target.value.replace(
-                                    /[^0-9.]/g,
-                                    ""
-                                  ),
-                                })
-                              )
-                            }
-                            placeholder="Paid amount"
-                            className="mt-2 w-full rounded-lg border border-purple-300/15 bg-black/70 px-3 py-2 text-sm text-white outline-none transition focus:border-purple-300/35"
-                          />
-
-                          <button
-                            onClick={() =>
-                              setSnakeSlotHit(
-                                (current) => ({
-                                  ...current,
-                                  [key]: !current[key],
-                                })
-                              )
-                            }
-                            className={`mt-2 w-full rounded-lg border px-3 py-2 text-xs font-black uppercase tracking-[0.14em] transition ${
-                              hit
-                                ? "border-purple-300/40 bg-purple-400/20 text-purple-100"
-                                : "border-white/10 bg-black/60 text-white/45 hover:border-purple-300/20 hover:text-white"
-                            }`}
-                          >
-                            {hit
-                              ? "Spun Into ✅"
-                              : "Mark Spun Into"}
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </details>
-
-        {activeAdminTab === "community" && <div className="rounded-xl border border-purple-300/15 bg-black/80 p-3"><PublicSectionVisibility section="community" enabled={prizeSettings.navigation?.community!==false} loaded={prizeSettingsLoaded&&!prizeSettingsError} saved={setPrizeSettings}/></div>}
-        <Activity mode={activeAdminTab === "community" ? "visible" : "hidden"}><CommunityHunt admin key={viewerPlatform+":"+viewerName}/></Activity>
         {activeAdminTab === "bonusTracker" && <section className="rounded-xl border border-purple-300/20 bg-black/80 p-4">
           <h2 className="text-xl font-black text-purple-100">Bonus Hunt Tracker</h2>
 

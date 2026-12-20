@@ -1,0 +1,42 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {PGlite}=require(process.env.PGLITE_MODULE_PATH||'@electric-sql/pglite');
+(async()=>{const db=new PGlite();try{
+ await db.exec(`CREATE ROLE anon;CREATE ROLE authenticated;CREATE ROLE service_role;
+ CREATE SCHEMA extensions;CREATE SCHEMA vault;
+ CREATE TABLE vault.decrypted_secrets(name text,decrypted_secret text);
+ INSERT INTO vault.decrypted_secrets VALUES('discord_leaderboard_webhook','https://discord.com/api/webhooks/123/test_only');
+ CREATE TYPE extensions.http_request AS(method text,uri text,headers text[],content_type text,content text);
+ CREATE TYPE extensions.http_response AS(status integer,content_type text,headers text[],content text);
+ CREATE TABLE mock_state(body jsonb,status integer DEFAULT 200,fail_post boolean DEFAULT false);
+ CREATE TABLE mock_calls(method text,uri text,payload jsonb);
+ CREATE FUNCTION extensions.http_get(uri text) RETURNS extensions.http_response LANGUAGE sql AS $$SELECT ROW(status,'application/json',NULL,body::text)::extensions.http_response FROM public.mock_state$$;
+ CREATE FUNCTION extensions.http(req extensions.http_request) RETURNS extensions.http_response LANGUAGE plpgsql AS $$
+ DECLARE id text; BEGIN
+ IF req.method='POST' AND (SELECT fail_post FROM public.mock_state) THEN RAISE EXCEPTION 'Simulated uncertain POST'; END IF;
+ INSERT INTO public.mock_calls VALUES(req.method,req.uri,req.content::jsonb);
+ id:=(1570066488717607003+(SELECT count(*) FROM public.mock_calls))::text;
+ RETURN ROW(200,'application/json',NULL,jsonb_build_object('id',id)::text)::extensions.http_response;END;$$;`);
+ const board=(start,i)=>({start,end:i===3?new Date(Date.UTC(new Date(start).getUTCFullYear(),new Date(start).getUTCMonth()+1,5)).toISOString().slice(0,10):new Date(Date.parse(start)+7*86400000).toISOString().slice(0,10),weekNumber:i+1,cycleStart:start.slice(0,8)+'05',payload:{allowed_mentions:{parse:[]},embeds:[{title:start}]}});
+ const boards=['2026-12-05','2026-12-12','2026-12-19','2026-12-26'].map(board);
+ await db.query('INSERT INTO mock_state(body) VALUES($1)',[{boards}]);
+ await db.exec(fs.readFileSync('supabase/migrations/20261220174829_weekly_discord_leaderboard_posts.sql','utf8'));
+ const run=()=>db.query('SELECT refresh_discord_leaderboard()');
+ await run();await run();
+ const calls=(await db.query('select method,uri from mock_calls')).rows;
+ assert.equal(calls.filter(c=>c.method==='POST').length,3);assert.equal(calls.filter(c=>c.method==='PATCH').length,5);
+ let slots=(await db.query('select slot,message_id,period_start::text from discord_leaderboard_messages order by slot')).rows;
+ assert.deepEqual(slots.map(s=>s.period_start),boards.map(b=>b.start));
+ const ids=slots.map(s=>s.message_id);
+ const shifted=['2027-01-05','2027-01-12','2027-01-19','2027-01-26'].map(board);
+ await db.query('update mock_state set body=$1',[{boards:shifted}]);await run();
+ slots=(await db.query('select message_id,period_start::text from discord_leaderboard_messages order by slot')).rows;
+ assert.deepEqual(slots.map(s=>s.message_id),ids);assert.equal(slots.at(-1).period_start,'2027-01-26');
+ await db.exec('update mock_state set status=503');await assert.rejects(run(),/HTTP 503/);
+ await db.exec('update mock_state set status=200,fail_post=true;delete from discord_leaderboard_messages where slot>1');
+ await run();await run();
+ const uncertain=(await db.query('select creation_pending,last_error from discord_leaderboard_messages where slot=2')).rows[0];
+ assert.equal(uncertain.creation_pending,true);assert(uncertain.last_error.includes('uncertain'));
+ assert.equal(Number((await db.query("select count(*) as count from mock_calls where method='POST'")).rows[0].count),3);
+ assert.equal((await db.query("select has_table_privilege('anon','discord_leaderboard_messages','select') as allowed")).rows[0].allowed,false);
+ console.log('PASS PostgreSQL same-channel slot reuse, chronological order, repeated refresh without duplicate posts, rollover without deletes, provider failure safety, uncertain POST lock and private message state. No external requests.');
+ }finally{await db.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

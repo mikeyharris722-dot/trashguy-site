@@ -10,6 +10,6 @@ export async function withLeaderboardBadges<T extends Record<string,unknown>>(pl
  if(links.error)throw links.error;
  const community=state.hunts.filter(h=>!h.deleted),rows=recordedCalls([...native,...community.map(communityTracker)] as StatsHunt[]);
  const participation=community.map(h=>({id:h.id,phase:h.phase,members:h.members.map(m=>({name:m.name,status:m.status}))}));
- return players.map(p=>{const link=(links.data||[]).find(l=>viewerKey(l.roulo_username||'')===viewerKey(name(p)));const badges=link?.twitch_username?achievementBadges(link.twitch_username,participation,rows,new Date().toISOString()).filter(b=>b.earned).map(({id,icon,name,description})=>({id,icon,name,description})):[];if(link?.role==='vip')badges.unshift({id:'vip',icon:'👑',name:'VIP',description:'Stored site VIP status'});return {...p,badges};});
+ return players.map(p=>{const link=(links.data||[]).find(l=>viewerKey(l.roulo_username||'')===viewerKey(name(p)));const badges=link?.twitch_username?achievementBadges(link.twitch_username,participation,rows,new Date().toISOString()).filter(b=>b.earned).map(({id,icon,name,description})=>({id,icon,name,description})):[];return {...p,badges};});
  // Only add badge labels to already-public leaderboard players; never return account mappings.
 }

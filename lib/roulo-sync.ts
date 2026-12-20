@@ -1,8 +1,6 @@
-import {previousLeaderboardVipNames} from "./previous-leaderboard-vip";
-import {isAffiliateWeighted} from './affiliate';
+import {giveawayAffiliateLists,giveawayAffiliateStatus,prepareGiveawayAffiliates} from './giveaway-affiliate';
 import {saveAffiliatePeriod} from './affiliate-period-cache';
 import {serverPrizeSettings} from "./server-prize-settings";
-import { VIP_WAGER_REQUIREMENT } from "@/lib/vip";
 import {providerRows} from "./leaderboard-provider";
 import { createClient } from "@/lib/review-client";
 
@@ -27,20 +25,17 @@ function getDateRange() {
 
 function getRoleAndWeight({
   isOnCode,
-  isVipSnapshot,
   isInDiscord,
 }: {
   isOnCode: boolean;
-  isVipSnapshot: boolean;
   isInDiscord: boolean;
 }) {
   const weight =
     1 +
     (isInDiscord ? 1 : 0) +
-    (isOnCode ? 1 : 0) +
-    (isVipSnapshot ? 1 : 0);
+    (isOnCode ? 1 : 0);
 
-  const role = isVipSnapshot ? "vip" : isOnCode ? "affiliate" : "viewer";
+  const role = isOnCode ? "affiliate" : "viewer";
 
   return {
     role,
@@ -107,7 +102,8 @@ export async function syncRouloLinks() {
     providerRows(currentRange.start_at,currentRange.end_at,{fresh:true}),
   ]);
 
-  const previousVips = await previousLeaderboardVipNames();
+  await prepareGiveawayAffiliates();
+  const qualification=await giveawayAffiliateLists();
   await saveAffiliatePeriod(currentRange.start_at,currentRange.end_at,currentAffiliates);
 
   let updated = 0;
@@ -132,24 +128,11 @@ export async function syncRouloLinks() {
 
 const wagered = getPlayerWagered(match);
 
-const currentMatch = currentAffiliates.find((player: any) => {
-  const apiRouloName = getPlayerName(player);
-  return apiRouloName === rouloUsername;
-});
-
-const currentLeaderboardWagered = currentMatch
-  ? Number(currentMatch.weighted_wagered_amount ?? currentMatch.weightedWageredAmount ?? currentMatch.weighted_wagered ?? 0)
-  : 0;
-
-const isCurrentVip = currentLeaderboardWagered >= VIP_WAGER_REQUIREMENT;
-
-const isOnCode = !!rouloUsername && isAffiliateWeighted(currentLeaderboardWagered);
+const isOnCode = !!rouloUsername && giveawayAffiliateStatus(rouloUsername,qualification)==='qualified';
 const isInDiscord = !!link.is_in_discord;
-const isVipSnapshot = previousVips.has(rouloUsername) || isCurrentVip;
 
 const { role, weight } = getRoleAndWeight({
   isOnCode,
-  isVipSnapshot,
   isInDiscord,
 });
 

@@ -79,8 +79,8 @@ function normalize(value: unknown) {
 function AffiliateMarker({entry}:{entry:any}) {
   const status=entry?.affiliate_qualification;
   if(!status||status==='qualified')return null;
-  return <span className="rounded-md border border-amber-300/40 bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold leading-snug text-amber-100 sm:text-xs" title="$50+ weighted wager on either the previous or current leaderboard">
-    {status==='below'?'⚠ Under $50 in both leaderboards':status==='unlinked'?'⚠ Roulo account not linked':'⚠ Wager check unavailable'}
+  return <span className="rounded-md border border-amber-300/40 bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold leading-snug text-amber-100 sm:text-xs" title="$50+ weighted wager on either the previous or current weekly leaderboard">
+    {status==='below'?'⚠ Under $50 in both weekly leaderboards':status==='unlinked'?'⚠ Roulo account not linked':'⚠ Wager check unavailable'}
   </span>;
 }
 
@@ -131,7 +131,7 @@ function SmallButton({
 }
 
 export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
-  const [activeType, setActiveType] = useState<GiveawayType>("vip");
+  const [activeType, setActiveType] = useState<GiveawayType>("regular");
 
   const [tick, setTick] = useState(Date.now());
 
@@ -308,7 +308,7 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
 
   useEffect(() => {
     const giveawayTimer = startPolling(async () => {
-      const results = await Promise.all([loadGiveaway("regular"), loadGiveaway("vip")]);
+      const results = await Promise.all([loadGiveaway("regular")]);
       return results.every(result => result !== false);
     }, 2000);
 
@@ -571,7 +571,7 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
 
   const winnerRole = String(winnerEntry?.role || "viewer").toLowerCase();
 
-  const isWinnerVip = winnerRole === "vip";
+  const isWinnerVip = false;
 
   const isWinnerOnCode = Boolean(
     winnerEntry?.roulo_username || winnerEntry?.is_roulo_affiliate,
@@ -601,8 +601,8 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
 
       {/* GIVEAWAY TYPE */}
 
-      <div className="grid w-full min-w-0 grid-cols-2 gap-1.5 rounded-xl border border-purple-300/15 bg-black/55 p-1 shadow-[inset_0_0_18px_rgba(168,85,247,0.04)] sm:gap-2 sm:p-1.5">
-        {(["vip", "regular"] as GiveawayType[]).map((type) => {
+      <div className="grid w-full min-w-0 grid-cols-1 gap-1.5 rounded-xl border border-purple-300/15 bg-black/55 p-1 shadow-[inset_0_0_18px_rgba(168,85,247,0.04)] sm:gap-2 sm:p-1.5">
+        {(["regular"] as GiveawayType[]).map((type) => {
           const active = activeType === type;
 
           const live = states[type].giveaway?.status === "live";
@@ -693,7 +693,7 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
                     {isWinnerVip
                       ? "👑 VIP"
                       : isWinnerOnCode
-                        ? "💎 Code"
+                        ? "💎 Affiliate"
                         : "👤 Viewer"}
                   </span>
 
@@ -708,7 +708,7 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
                       {winnerWeight.toFixed(1)}x Weight at draw
                     </span>
                   )}
-                  {activeType==='regular' && <AffiliateMarker entry={winnerEntry} />}
+                  {activeType==='regular' && <AffiliateMarker entry={state.giveaway?.winner_snapshot?.affiliate_qualification ? state.giveaway.winner_snapshot : winnerEntry} />}
 
                   {state.followAge && (
                     <span className="rounded-full border border-purple-300/20 bg-purple-400/10 px-2 py-1 text-[9px] font-black text-purple-200">
@@ -831,7 +831,7 @@ export default function GiveawayAdmin({ isAdmin }: { isAdmin: boolean }) {
               }
             >
               {state.entries.map((entry, index) => {
-                const isVip = String(entry.role || "").toLowerCase() === "vip";
+                const isVip = false;
 
                 const isOnCode = Boolean(
                   entry.roulo_username || entry.is_roulo_affiliate,

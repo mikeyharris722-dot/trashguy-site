@@ -8,12 +8,19 @@ async function request(url, options = {}) {
 }
 
 async function main() {
+  if(process.argv.includes('--preview-weeks')){
+    console.log(JSON.stringify(await request(leaderboardUrl+'?format=discord-weeks'),null,2));
+    return;
+  }
   const result = await request(leaderboardUrl);
   const payload = discordLeaderboardPayload(result);
 
   if (process.argv.includes('--preview')) {
     console.log(JSON.stringify(payload, null, 2));
     return;
+  }
+  if(result.period.weekNumber||Date.parse(result.period.end)-Date.parse(result.period.start)===7*86400000){
+    throw new Error('Weekly leaderboards use the four-post database updater. Use --preview-weeks to inspect without posting.');
   }
   const webhook = process.env.DISCORD_LEADERBOARD_WEBHOOK;
   const message = process.env.DISCORD_LEADERBOARD_MESSAGE_ID;

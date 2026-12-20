@@ -50,7 +50,7 @@ export async function leaderboardResults(selected?:string|null){
  const settings=await serverPrizeSettings(),periods=leaderboardPeriods(settings),period=periods.find(p=>p.start===(selected||settings.leaderboardStart));
  if(!period)throw Error('Choose an available leaderboard period.');
  if(!process.env.ROULO_API_KEY)throw Error('The provider leaderboard is not configured.');
- const affiliates=await providerRows(period.start,period.end);
+ const affiliates=Date.parse(period.start+'T00:00:00Z')>Date.now()?[]:await providerRows(period.start,period.end);
  if(period.start===settings.leaderboardStart){try{await saveAffiliatePeriod(period.start,period.end,affiliates);}catch{console.error('Affiliate qualification cache refresh delayed');}}
  return {...affiliateStandings(affiliates),affiliates,period,periods,currentStart:settings.leaderboardStart,weighting:settings.leaderboardWeighting||'',updatedAt:new Date().toISOString()};
 }

@@ -3,7 +3,7 @@ export const FEATURED_PROVIDERS = [
   "Backseat Gaming",
   "Bullshark Games",
   "Hacksaw Gaming",
-  "NetEnt",
+  "Engine",
   "NoLimit City",
   "Peter & Sons",
   "Popiplay",
@@ -11,6 +11,7 @@ export const FEATURED_PROVIDERS = [
   "Shady Lady",
 ];
 const labels: Record<string, string> = {
+  engine: "Engine",
   "1spin4win": "1spin4win",
   "3oaks": "3 Oaks Gaming",
   amigo: "Amigo Gaming",

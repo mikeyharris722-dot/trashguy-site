@@ -42,18 +42,11 @@ const navigation = [
     detail: "Follow the hunt and predict the finish",
   },
   {
-    id: "community",
-    label: "Community Hunts",
-    icon: "👻",
-    detail: "Join a hunt and submit Rainbet calls",
-  },
-  {
     id: "tournaments",label:"Tournaments",icon:"🏅",detail:"Brackets, teams and match results",
   },
-  {id:"poker",label:"Poker Night",icon:"♠",detail:"Community poker, sign-ups and live tables"},
   {id:"slotpicker",label:"Slot picker",icon:"🎰",detail:"Browse the RouloBets collection"},
-  {id:"weeklywager",label:"Monthly Wager Rewards",icon:"📅",detail:"Your monthly weighted wager unlocks rewards"},
-  {id:"trashbosses",label:"Slot Call Rewards",icon:"👹",detail:"Your slot-call winnings unlock three monsters"},
+  {id:"weeklywager",label:"Weekly Wager Rewards",icon:"📅",detail:"Your weekly weighted wager unlocks rewards"},
+  {id:"trashbosses",label:"Weekly Trash Monsters",icon:"👹",detail:"Your slot-call winnings unlock three monsters"},
   {
     id: "profile",
     label: "Your profile",
