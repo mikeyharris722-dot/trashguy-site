@@ -8,35 +8,22 @@ async function request(url, options = {}) {
 }
 
 async function main() {
-  if(process.argv.includes('--preview-weeks')){
-    console.log(JSON.stringify(await request(leaderboardUrl+'?format=discord-weeks'),null,2));
+  if (process.argv.includes('--preview-weeks')) {
+    const result = await request(leaderboardUrl + '?format=discord-weeks');
+    if (!Array.isArray(result.boards) || result.boards.length === 0) {
+      throw new Error('The weekly Discord leaderboard feed is unavailable.');
+    }
+    console.log(JSON.stringify(result, null, 2));
     return;
+  }
+  if (!process.argv.includes('--preview')) {
+    throw new Error('The production Discord board is managed by the scheduled database updater. Use --preview-weeks for a dry run.');
   }
   const result = await request(leaderboardUrl);
-  const payload = discordLeaderboardPayload(result);
-
-  if (process.argv.includes('--preview')) {
-    console.log(JSON.stringify(payload, null, 2));
-    return;
-  }
-  if(result.period.weekNumber||Date.parse(result.period.end)-Date.parse(result.period.start)===7*86400000){
-    throw new Error('Weekly leaderboards use the four-post database updater. Use --preview-weeks to inspect without posting.');
-  }
-  const webhook = process.env.DISCORD_LEADERBOARD_WEBHOOK;
-  const message = process.env.DISCORD_LEADERBOARD_MESSAGE_ID;
-  const create = process.argv.includes('--create');
-  if (!/^https:\/\/discord\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(webhook || '') ||
-      (!create && !/^\d+$/.test(message || ''))) throw new Error('Missing Discord leaderboard configuration');
-  const updated = await request(create ? webhook + '?wait=true' : webhook + '/messages/' + message, {
-    method: create ? 'POST' : 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!/^\d+$/.test(updated?.id || '')) throw new Error('Discord did not return a message ID');
-  console.log(updated.id);
+  console.log(JSON.stringify(discordLeaderboardPayload(result), null, 2));
 }
 
-main().catch(error => {
+main().catch((error) => {
   console.error(error.message);
   process.exitCode = 1;
 });

@@ -20,6 +20,7 @@ const {PGlite}=require(process.env.PGLITE_MODULE_PATH||'@electric-sql/pglite');
  const boards=['2026-12-05','2026-12-12','2026-12-19','2026-12-26'].map(board);
  await db.query('INSERT INTO mock_state(body) VALUES($1)',[{boards}]);
  await db.exec(fs.readFileSync('supabase/migrations/20261220174829_weekly_discord_leaderboard_posts.sql','utf8'));
+ await db.exec(fs.readFileSync('supabase/migrations/20261220212432_monthly_weekly_discord_boundaries.sql','utf8'));
  const run=()=>db.query('SELECT refresh_discord_leaderboard()');
  await run();await run();
  const calls=(await db.query('select method,uri from mock_calls')).rows;

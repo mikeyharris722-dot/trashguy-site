@@ -25,14 +25,11 @@ BEGIN
  SELECT * INTO source FROM extensions.http_get('https://trashguy.me/api/leaderboard?format=discord-weeks');
  IF source.status<>200 THEN RAISE EXCEPTION 'Weekly leaderboard API returned HTTP %',source.status; END IF;
  boards:=source.content::jsonb->'boards';
- IF jsonb_typeof(boards) IS DISTINCT FROM 'array' OR jsonb_array_length(boards)<>4 THEN RAISE EXCEPTION 'Invalid weekly leaderboard response'; END IF;
+ IF jsonb_typeof(boards) IS DISTINCT FROM 'array' OR jsonb_array_length(boards) NOT BETWEEN 1 AND 4 THEN RAISE EXCEPTION 'Invalid weekly leaderboard response'; END IF;
  -- Validate the complete batch before changing any post.
- IF EXISTS(SELECT 1 FROM (SELECT value,ordinality,lag(value->>'end') OVER(ORDER BY ordinality) AS previous_end FROM jsonb_array_elements(boards) WITH ORDINALITY) b
+ IF EXISTS(SELECT 1 FROM (SELECT value,lag(value->>'end') OVER(ORDER BY ordinality) AS previous_end FROM jsonb_array_elements(boards) WITH ORDINALITY) b
   WHERE jsonb_typeof(value->'payload'->'embeds') IS DISTINCT FROM 'array'
-   OR (value->>'weekNumber')::integer IS DISTINCT FROM ordinality::integer
-   OR extract(day FROM (value->>'cycleStart')::date)<>5
-   OR (value->>'start')::date IS DISTINCT FROM (value->>'cycleStart')::date+((value->>'weekNumber')::integer-1)*7
-   OR (value->>'end')::date IS DISTINCT FROM CASE WHEN (value->>'weekNumber')::integer=4 THEN (date_trunc('month',(value->>'cycleStart')::date)+interval '1 month')::date+4 ELSE (value->>'start')::date+7 END
+   OR (value->>'start')::date+7 IS DISTINCT FROM (value->>'end')::date
    OR (previous_end IS NOT NULL AND previous_end<>value->>'start')) THEN RAISE EXCEPTION 'Weekly leaderboard ordering is invalid'; END IF;
  IF EXISTS(SELECT 1 FROM (SELECT slot,message_id,lag(message_id::numeric) OVER(ORDER BY slot) AS previous_id FROM public.discord_leaderboard_messages WHERE message_id IS NOT NULL) m WHERE message_id::numeric<=previous_id) THEN RAISE EXCEPTION 'Discord message order needs review'; END IF;
  FOR board IN SELECT value FROM jsonb_array_elements(boards) LOOP
