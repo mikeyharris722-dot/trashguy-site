@@ -10,6 +10,11 @@ const completedDiscordPlayers=unstable_cache(async(start:string,end:string)=>{
 },['discord-weekly-completed-players-v1'],{revalidate:3600});
 export async function GET(request:Request){try{
  const params=new URL(request.url).searchParams;
+ if(params.get('format')==='discord-current'){
+  const current=await leaderboardResults();
+  const period=current.period;
+  return Response.json({boards:[{start:period.start,end:period.end,weekNumber:period.weekNumber,cycleStart:period.cycleStart,payload:discordLeaderboardPayload({...current,success:true})}],updatedAt:new Date().toISOString()},{headers:{'Cache-Control':'no-store'}});
+ }
  if(params.get('format')==='discord-weeks'){
   const current=await leaderboardResults();
   return Response.json(await discordWeeklyLeaderboards({...current,success:true},async(start:string)=>{

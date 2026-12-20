@@ -2278,3 +2278,49 @@ textarea::placeholder {
  .home-intro-compact .home-affiliate-card{grid-row:2}
  .home-intro-compact .home-reward-card{grid-row:3}
 }
+/* Narrow screens: short date strips and a denser homepage overview. */
+@media(max-width:680px){
+ .lb-header-main .lb-exact-times{grid-column:1/-1;gap:6px;margin:0}
+ .lb-exact-times>div{padding:6px 8px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .lb-exact-times dt{font-size:8px;letter-spacing:.03em}
+ .lb-exact-times dd{margin:0;font-size:10px;line-height:1.3;text-align:right}
+ .lb-exact-times time span{display:inline;margin:0 0 0 4px;font-size:9px;white-space:nowrap}
+ .lb-header-main h1{font-size:15px!important;line-height:1.2;max-width:180px}
+ .home-dashboard>.home-intro-compact{gap:8px}
+ .home-intro-compact .home-hero,.home-intro-compact .home-socials{padding:9px 8px}
+ .home-intro-compact .home-hero-content{gap:6px}
+ .home-intro-compact .home-hero-content>.home-logo{width:54px}
+ .home-intro-compact .home-hero-content>p{font-size:10px;line-height:1.4}
+ .home-intro-compact .home-socials h2{font-size:9px}
+ .home-intro-compact .home-socials>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+ .home-intro-compact .home-socials .home-social-button{flex-direction:column;gap:3px;min-height:51px;padding:6px 3px;font-size:10px}
+ .home-intro-compact .home-affiliate-card{padding:11px 12px}
+ .home-intro-compact .home-affiliate-card h3{font-size:12px}
+ .home-intro-compact .home-affiliate-card>p{font-size:11px;margin-top:5px;line-height:1.4}
+ .home-intro-compact .home-affiliate-benefits{font-size:10px;line-height:1.4;gap:7px 10px;margin-top:9px}
+ .home-intro-compact .home-affiliate-benefits span{font-size:9px;margin-top:2px}
+ .home-intro-compact .home-reward-card{padding:9px 8px}
+ .home-intro-compact .home-reward-card h3{font-size:10px;min-height:28px;line-height:1.4}
+ .home-intro-compact .home-reward-card table{font-size:10px;line-height:1.4;margin-top:4px}
+ .home-intro-compact .home-reward-card thead th{font-size:8px;padding-bottom:4px}
+ .home-intro-compact .home-reward-card tbody th,.home-intro-compact .home-reward-card tbody td{padding-block:5px}
+ .home-giveaway-total{padding:10px 12px}
+ .home-giveaway-amount{font-size:32px;margin:5px auto}
+ .home-giveaway-total h2{font-size:9px}
+ .home-giveaway-grid{gap:8px}
+}
+/* Reduce mobile card height while retaining every benefit and reward tier. */
+@media(max-width:680px){
+ .home-intro-compact .home-hero,.home-intro-compact .home-socials{padding:8px}
+ .home-intro-compact .home-hero-content{gap:5px}
+ .home-intro-compact .home-hero-content>.home-logo{width:44px}
+ .home-intro-compact .home-hero-content>p{font-size:10px;line-height:1.35}
+ .home-intro-compact .home-affiliate-card{padding:9px 11px}
+ .home-intro-compact .home-affiliate-card>p{margin-top:4px;line-height:1.35}
+ .home-intro-compact .home-affiliate-benefits{margin-top:7px;gap:5px 9px;line-height:1.35}
+ .home-intro-compact .home-reward-card{padding:8px}
+ .home-intro-compact .home-reward-card h3{min-height:26px}
+ .home-intro-compact .home-reward-card tbody th,.home-intro-compact .home-reward-card tbody td{padding-block:4px}
+ .home-giveaway-total{padding:8px 12px}
+ .home-giveaway-amount{font-size:30px;margin:4px auto}
+}

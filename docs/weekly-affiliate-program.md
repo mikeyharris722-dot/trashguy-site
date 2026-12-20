@@ -1,6 +1,6 @@
-# Weekly affiliate program — local review
+# Weekly affiliate program
 
-Not released. Do not apply migrations, push the branch or trigger Discord updates until the user approves production release.
+Released on 20 December 2026 after approval. Follow-up: Discord now displays only the active week; the mobile homepage and leaderboard date strips are more compact.
 
 ## Schedule and history
 
@@ -32,11 +32,9 @@ Twitter giveaways start clean, reveal the URL and wheel/list only during an acti
 
 ## Discord
 
-The existing five-minute database job calls the same `refresh_discord_leaderboard()` function. The prepared replacement reads `/api/leaderboard?format=discord-weeks` and edits four fixed message positions, WEEK 1 through WEEK 4, oldest first and newest last. These are the four weeks of the current monthly cycle, including upcoming weeks. Each embed shows exact EST start/end times, COMPLETED/ACTIVE/UPCOMING status and a live Discord relative countdown for time left or time until start. Week 4 can be longer than seven days.
+The existing five-minute database job calls refresh_discord_leaderboard(). The current-week publisher reads /api/leaderboard?format=discord-current and edits the original webhook-owned message (1570066488717607003). The embed shows the WEEK number, exact EST dates, active status and relative countdown. It rolls to the next week automatically, including the extended Week 4.
 
-The first position reuses the message ID in the existing checked-in updater (`1570066488717607003`); verify that this is still the live webhook-owned message before release. Additional positions are created sequentially. A PostgreSQL advisory lock prevents overlapping refreshes. IDs persist between runs, including partial failures. Uncertain new-message requests block automatic creation retries for manual reconciliation. Existing posts are not deleted. Earlier week content is refreshed from Roulo; these Discord messages show the current monthly cycle, not permanent history.
-
-The old single-message CLI refuses to publish a weekly board so it cannot overwrite one of the four slots. `--preview` and `--preview-weeks` remain read-only. No Discord calls were made during development; the database publisher was exercised with mock HTTP functions in isolated PostgreSQL.
+The current-week migration removes only obsolete posts recorded in discord_leaderboard_messages, after successfully updating the retained post. Successful removal or an already-missing post clears that slot. Failures keep the slot for the next retry. No unrelated Discord messages are touched. The four-week feed remains available for read-only diagnostics and website history is unchanged.
 
 ## Validation and release dependencies
 
