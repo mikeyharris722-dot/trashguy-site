@@ -12,13 +12,25 @@ export async function trackerHunts(huntId?: string) {
   }
   const ids = (settings || []).map(h => h.hunt_id);
   if (!ids.length) return [];
-  const [entryRead, predictionRead] = await Promise.all([
-    db.from("site_tracker_entries").select("*").in("hunt_id", ids).is("deleted_at", null).order("sort_order").order("created_at"),
+  // PostgREST caps a response at 1,000 rows. Read every page before computing
+  // historical totals; an incomplete page must never look like a complete hunt.
+  const readEntries=async()=>{
+    const entries:any[]=[];
+    const pageSize=500;
+    for(let offset=0;;offset+=pageSize){
+      const page=await db.from("site_tracker_entries").select("*").in("hunt_id",ids).is("deleted_at",null)
+        .order("sort_order").order("created_at").order("id").range(offset,offset+pageSize-1);
+      if(page.error)throw new Error(page.error.message);
+      const rows=page.data||[];
+      entries.push(...rows);
+      if(rows.length<pageSize)return entries;
+    }
+  };
+  const [entries, predictionRead] = await Promise.all([
+    readEntries(),
     db.from("hunts").select("id,prediction_status").in("id", ids),
   ]);
-  if (entryRead.error) throw new Error(entryRead.error.message);
   if (predictionRead.error) throw new Error(predictionRead.error.message);
-  const entries = entryRead.data || [];
   const predictionStates = new Map<string, string>((predictionRead.data || []).map(h => [h.id, h.prediction_status === "open" ? "open" : "locked"]));
   return (settings || []).map((h) => {
     const rows = (entries || []).filter((e) => e.hunt_id === h.hunt_id),

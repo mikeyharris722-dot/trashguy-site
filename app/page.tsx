@@ -14,6 +14,7 @@ import { useRememberedBet } from "@/lib/use-remembered-bet";
 
 import { siteFetch } from "@/lib/site-fetch";
 import { startPolling } from "@/lib/polling";
+import {screenDataNeeds} from '@/lib/screen-data';
 import React, { Activity, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import SiteHeader from "@/components/site-header";
@@ -1563,12 +1564,14 @@ useEffect(() => {
 
 
 useEffect(() => {
+  if(activeSection!=="admin"||!giveawayDrawTime||giveawayRespondedTime)return;
+  setGiveawayTimerTick(Date.now());
   const timer = setInterval(() => {
     setGiveawayTimerTick(Date.now());
   }, 1000);
 
   return () => clearInterval(timer);
-}, []);
+}, [activeSection,giveawayDrawTime,giveawayRespondedTime]);
 
   const navButton = (id: string, label: string) => (
     <button
@@ -2260,15 +2263,15 @@ useEffect(() => {
     }
   }, []);
 
-// Fetch shared homepage summaries once, then refresh only relevant screens.
-useEffect(() => { void loadGiveaways(); void loadHunts(); void loadLiveStatus(); void loadBracket(); }, [loadGiveaways, loadHunts, loadLiveStatus, loadBracket]);
+// The homepage does not need the full hunt archive, tournament or slot catalogue.
+useEffect(()=>startPolling(loadLiveStatus,60000),[loadLiveStatus]);
 useEffect(() => {
-  const stops = [startPolling(loadLiveStatus, 60000, { immediate: false })];
-  if (["home", "hunts", "admin"].includes(activeSection)) stops.push(startPolling(loadHunts, 30000, { immediate: false }));
-  if (activeSection === "home") stops.push(startPolling(loadGiveaways, 30000, { immediate: false }));
-  if (activeSection === "tournaments") stops.push(startPolling(loadBracket, 30000, { immediate: false }));
+  const needs=screenDataNeeds(activeSection,activeAdminTab),stops:Array<()=>void>=[];
+  if (needs.hunts) stops.push(startPolling(loadHunts, 30000));
+  if (needs.giveaways) stops.push(startPolling(loadGiveaways, 30000));
+  if (needs.tournaments) stops.push(startPolling(loadBracket, 30000));
   return () => stops.forEach(stop => stop());
-}, [activeSection, loadLiveStatus, loadHunts, loadGiveaways, loadBracket]);
+}, [activeSection,activeAdminTab,loadHunts,loadGiveaways,loadBracket]);
 
 // LOAD USER SESSION
 useEffect(() => {
@@ -2437,13 +2440,15 @@ useEffect(() => {
 
 // REALTIME UPDATES
 useEffect(() => {
+  const needs=screenDataNeeds(activeSection,activeAdminTab);
+  if(!needs.hunts&&!needs.tournaments)return;
   const channel = supabaseBrowser
     .channel("trashguy-live-updates")
     .on(
       "postgres_changes",
       { event: "*", schema: "public", table: "predictions" },
       () => {
-        if (!activePredictionHuntId) return;
+        if (!needs.hunts||!activePredictionHuntId) return;
 
         if (predictionRealtimeTimerRef.current) {
           clearTimeout(predictionRealtimeTimerRef.current);
@@ -2458,14 +2463,14 @@ useEffect(() => {
       "postgres_changes",
       { event: "*", schema: "public", table: "hunts" },
       () => {
-        loadHunts();
+        if(needs.hunts)void loadHunts();
       }
     )
     .on(
       "postgres_changes",
       { event: "*", schema: "public", table: "tournaments" },
       () => {
-        loadBracket();
+        if(needs.tournaments)void loadBracket();
       }
     )
     .subscribe();
@@ -2477,7 +2482,7 @@ useEffect(() => {
     }
     supabaseBrowser.removeChannel(channel);
   };
-}, [activePredictionHuntId, loadBracket, loadHunts, loadPredictions]);
+}, [activeSection,activeAdminTab,activePredictionHuntId,loadBracket,loadHunts,loadPredictions]);
 
 useEffect(() => {
   if (!currentGiveawayWinner) {
@@ -2542,8 +2547,8 @@ useEffect(() => {
 
 
 async function slotFetch(url:string,options:RequestInit={}){const headers=new Headers(options.headers);if(options.method&&options.method!=="GET")headers.set("Authorization","Bearer "+await getAccessToken());return siteFetch(url,{...options,headers});}
-const refreshCatalogue=useCallback(async()=>{const r=await siteFetch("/api/catalogue?all=true");const d=await r.json();if(Array.isArray(d.games)&&d.games.length){const unique=new Map<string,SlotItem>();for(const g of d.games){if(g.enabled===false)continue;const studioProvider=providerName(g.provider,g.producer);const displayProvider=g.identifier?.startsWith("engine:")?"Engine":studioProvider;const key=g.identifier?.startsWith("engine:")?g.identifier:g.name.toLowerCase()+"|"+studioProvider.toLowerCase();if(!unique.has(key))unique.set(key,{name:g.name,provider:displayProvider,image:g.artwork_url||undefined});}setCatalogueSlots([...unique.values()]);}},[]);
-useEffect(()=>{void refreshCatalogue()},[refreshCatalogue]);
+const refreshCatalogue=useCallback(async()=>{const r=await siteFetch("/api/catalogue?all=true");if(!r.ok)throw Error("Slot catalogue could not load.");const d=await r.json();if(!Array.isArray(d.games)||!d.games.length)throw Error("Slot catalogue is temporarily unavailable.");if(Array.isArray(d.games)&&d.games.length){const unique=new Map<string,SlotItem>();for(const g of d.games){if(g.enabled===false)continue;const studioProvider=providerName(g.provider,g.producer);const displayProvider=g.identifier?.startsWith("engine:")?"Engine":studioProvider;const key=g.identifier?.startsWith("engine:")?g.identifier:g.name.toLowerCase()+"|"+studioProvider.toLowerCase();if(!unique.has(key))unique.set(key,{name:g.name,provider:displayProvider,image:g.artwork_url||undefined});}setCatalogueSlots([...unique.values()]);}},[]);
+useEffect(()=>{if(!screenDataNeeds(activeSection,activeAdminTab).catalogue)return;return startPolling(refreshCatalogue,300000);},[activeSection,activeAdminTab,refreshCatalogue]);
 const trackerSelectionPending = useRef(false);
 useEffect(() => {
   if (!["hunts", "slotpicker", "admin"].includes(activeSection)) return;

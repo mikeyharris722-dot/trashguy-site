@@ -46,11 +46,14 @@ export async function providerRows(start:string,end:string,options:{fresh?:boole
   catch(error){if(!options.fresh&&state.cache.get(key)?.rows===rows&&!(error instanceof Error&&error.message==="PROVIDER_RATE_LIMIT"))state.cache.delete(key);throw error;}
   finally{if(options.fresh&&state.fresh.get(key)===rows)state.fresh.delete(key);}
 }
-export async function leaderboardResults(selected?:string|null){
+export async function leaderboardResults(selected?:string|null,options:{afterResponse?:(work:()=>Promise<void>)=>void;persistQualification?:boolean}={}){
  const settings=await serverPrizeSettings(),periods=leaderboardPeriods(settings),period=periods.find(p=>p.start===(selected||settings.leaderboardStart));
  if(!period)throw Error('Choose an available leaderboard period.');
  if(!process.env.ROULO_API_KEY)throw Error('The provider leaderboard is not configured.');
  const affiliates=Date.parse(period.start+'T00:00:00Z')>Date.now()?[]:await providerRows(period.start,period.end);
- if(period.start===settings.leaderboardStart){try{await saveAffiliatePeriod(period.start,period.end,affiliates);}catch{console.error('Affiliate qualification cache refresh delayed');}}
+ if(period.start===settings.leaderboardStart&&options.persistQualification!==false){
+  const save=async()=>{try{await saveAffiliatePeriod(period.start,period.end,affiliates);}catch{console.error('Affiliate qualification cache refresh delayed');}};
+  if(options.afterResponse)options.afterResponse(save);else await save();
+ }
  return {...affiliateStandings(affiliates),affiliates,period,periods,currentStart:settings.leaderboardStart,weighting:settings.leaderboardWeighting||'',updatedAt:new Date().toISOString()};
 }
