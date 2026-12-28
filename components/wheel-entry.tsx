@@ -1,6 +1,6 @@
 "use client";
 import SlotCaller from "./slot-caller";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import SlotSearch, { type SlotOption } from "./slot-search";
 export type WheelCall = {
   id: string;
@@ -32,11 +32,23 @@ export default function WheelEntry({
   huntId: string;
   onClose: () => void;
   onResolve: (game: SlotOption) => Promise<void>;
-  onRecord: (status: "collected" | "failed", tier: string) => void;
+  onRecord: (status: "collected" | "failed", tier: string, payout?:string) => void | Promise<void>;
 }) {
   const [selected, setSelected] = useState<SlotOption | null>(null),
     [error, setError] = useState(""),
-    [tier, setTier] = useState("standard");
+    [tier, setTier] = useState("standard"),
+    [bonusBuy, setBonusBuy] = useState(false),
+    [payout, setPayout] = useState(""),
+    [saving, setSaving] = useState(false);
+  const pending=useRef(false),isBusy=busy||saving;
+  const validBet=/^\d+(?:\.\d{1,6})?$/.test(bet)&&Number.isFinite(Number(bet))&&Number(bet)>0;
+  const validPayout=/^\d+(?:\.\d{1,6})?$/.test(payout)&&Number.isFinite(Number(payout))&&Number(payout)>=0;
+  const record=async(status:"collected"|"failed",paid?:string)=>{
+    if(isBusy||pending.current||!huntId||!validBet||(paid!==undefined&&!validPayout))return;
+    pending.current=true;setSaving(true);setError("");
+    try{await onRecord(status,tier,paid);}catch(e){setError(e instanceof Error?e.message:"Could not save result");}
+    finally{pending.current=false;setSaving(false);}
+  };
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
       <section
@@ -45,7 +57,7 @@ export default function WheelEntry({
         aria-labelledby="slot-entry-title"
         className="max-h-[90vh] w-full max-w-lg overflow-auto rounded-2xl border border-purple-300/30 bg-[#100817] p-6 shadow-[0_0_70px_rgba(168,85,247,0.2)]"
         onKeyDown={(e) => {
-          if (e.key === "Escape" && !busy) onClose();
+          if (e.key === "Escape" && !isBusy) onClose();
           if (e.key === "Tab") {
             const items = Array.from(
               e.currentTarget.querySelectorAll<HTMLElement>(
@@ -78,7 +90,7 @@ export default function WheelEntry({
           <button
             autoFocus
             aria-label="Close result entry"
-            disabled={busy}
+            disabled={isBusy}
             onClick={onClose}
             className="rounded-lg border border-white/15 px-3 py-2 text-white"
           >
@@ -99,7 +111,7 @@ export default function WheelEntry({
               onSelect={setSelected}
             />
             <button
-              disabled={busy || !selected}
+              disabled={isBusy || !selected}
               className="w-full rounded-xl bg-purple-500/30 px-4 py-3 font-bold text-purple-100 disabled:opacity-40"
               onClick={async () => {
                 if (!selected) return;
@@ -124,6 +136,7 @@ export default function WheelEntry({
                 aria-label="Selected call bet size"
                 className="mt-2 w-full rounded-xl border border-purple-300/20 bg-black p-3 text-xl text-white"
                 value={bet}
+                disabled={isBusy}
                 onChange={(e) => onBet(e.target.value)}
                 inputMode="decimal"
                 placeholder="0.00"
@@ -131,7 +144,7 @@ export default function WheelEntry({
             </label>
             <label className="mt-4 block text-sm text-white/70">
               Bonus type
-              <select aria-label="Selected call bonus type" value={tier} disabled={busy} onChange={(e) => setTier(e.target.value)} className="mt-2 w-full rounded-xl border border-purple-300/20 bg-black p-3 text-sm text-white disabled:opacity-40">
+              <select aria-label="Selected call bonus type" value={tier} disabled={isBusy} onChange={(e) => setTier(e.target.value)} className="mt-2 w-full rounded-xl border border-purple-300/20 bg-black p-3 text-sm text-white disabled:opacity-40">
                 <option value="standard">Normal</option>
                 <option value="super">Super</option>
                 <option value="super_super">Super Super</option>
@@ -140,29 +153,36 @@ export default function WheelEntry({
             <div className="mt-5 grid grid-cols-2 gap-3">
               <button
                 disabled={
-                  busy ||
-                  !huntId ||
-                  !/^\d+(?:\.\d{1,6})?$/.test(bet) ||
-                  Number(bet) <= 0
+                  isBusy || bonusBuy || !huntId || !validBet
                 }
                 className="rounded-xl bg-emerald-500/20 p-3 text-sm font-black text-emerald-200 disabled:opacity-40"
-                onClick={() => onRecord("collected", tier)}
+                onClick={() => record("collected")}
               >
                 GOT IN
               </button>
               <button
                 disabled={
-                  busy ||
-                  !huntId ||
-                  !/^\d+(?:\.\d{1,6})?$/.test(bet) ||
-                  Number(bet) <= 0
+                  isBusy || bonusBuy || !huntId || !validBet
                 }
                 className="rounded-xl bg-red-500/20 p-3 text-sm font-black text-red-200 disabled:opacity-40"
-                onClick={() => onRecord("failed", tier)}
+                onClick={() => record("failed")}
               >
                 DIDN’T GET IN
               </button>
             </div>
+            {!bonusBuy?<button type="button" disabled={isBusy||!huntId||!validBet} onClick={()=>{setBonusBuy(true);setError("");}}
+              className="mt-3 w-full rounded-xl border border-purple-300/30 bg-purple-500/25 p-3 text-sm font-black text-purple-100 disabled:opacity-40">BONUS BUY</button>:
+              <form className="mt-3 space-y-3 rounded-xl border border-purple-300/25 bg-purple-500/10 p-3" onSubmit={e=>{e.preventDefault();void record("collected",payout);}}>
+                <label className="block text-sm text-white/70">Bonus buy payout ({currency})
+                  <input autoFocus aria-label={`Bonus buy payout (${currency})`} inputMode="decimal" placeholder="0.00" value={payout} disabled={isBusy}
+                    onChange={e=>setPayout(e.target.value)} className="mt-2 w-full rounded-xl border border-purple-300/20 bg-black p-3 text-xl text-white disabled:opacity-40" />
+                </label>
+                <p className="text-xs leading-relaxed text-white/50">Enter the total returned, not profit. Saves to this hunt and the caller’s Slot Monsters progress.</p>
+                <div className="grid grid-cols-[1fr_auto] gap-2">
+                  <button type="submit" disabled={isBusy||!huntId||!validBet||!validPayout} className="rounded-xl bg-purple-500/40 px-3 py-3 text-sm font-black text-purple-100 disabled:opacity-40">{isBusy?'SAVING…':'SAVE BONUS BUY'}</button>
+                  <button type="button" disabled={isBusy} onClick={()=>{setBonusBuy(false);setError("");}} className="rounded-xl border border-white/15 px-3 py-3 text-sm text-white/70 disabled:opacity-40">Cancel</button>
+                </div>
+              </form>}
             <p className="mt-3 text-xs text-white/45">
               {huntId
                 ? "Saves the result and removes this call from the wheel."
