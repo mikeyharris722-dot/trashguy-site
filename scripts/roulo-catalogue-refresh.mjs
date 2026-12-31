@@ -13,7 +13,7 @@ const liveResponse=await fetch('https://trashguy.me/api/catalogue?all=true',{sig
 if(!liveResponse.ok)throw Error('Current catalogue unavailable: '+liveResponse.status);
 const current=(await liveResponse.json()).games;
 if(!Array.isArray(current)||current.length<1000)throw Error('Current catalogue invalid');
-let browser,page,cards,reported=0;
+let browser,page,cards,reported=0,metadataFromBrowser={};
 const imageBodies=new Map();
 await fs.mkdir('.local',{recursive:true});
 if(assetManifest>=0){
@@ -37,37 +37,33 @@ try {
         const pending=response.body().catch(()=>null);imageBodies.set(url,pending);
       }
     });
+    const mainFeed=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/games/catalog',{timeout:60000}).then(async r=>{if(!r.ok())throw Error('Catalogue access HTTP '+r.status());return r.json();});
+    const engineFeed=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/engine/games'&&!new URL(r.url()).search,{timeout:60000}).then(async r=>{if(!r.ok())throw Error('Engine access HTTP '+r.status());return r.json();});
+    // Attach rejection handlers immediately while navigation is in flight.
+    mainFeed.catch(()=>{});engineFeed.catch(()=>{});
     const navigation=await page.goto('https://roulobets.com/casino/slots',{waitUntil:'domcontentloaded',timeout:60000});
     console.log('Public listing HTTP '+navigation?.status());
-    const gameLinks=page.locator('a[href^="/casino/slots/"],a[href^="/casino/engine/"]');
-    try{await gameLinks.first().waitFor({timeout:60000});}catch{
+    let feeds;
+    try{feeds=await Promise.all([mainFeed,engineFeed]);}catch{
       const diagnostic={status:navigation?.status(),title:await page.title(),headings:await page.getByRole('heading').allTextContents(),pageErrors,catalogueResponses};
       await fs.writeFile('.local/roulo-refresh-report.json',JSON.stringify({ok:false,diagnostic},null,2));
       console.log(JSON.stringify(diagnostic));
-      throw Error('Roulo did not expose game cards to the hosted browser. Existing catalogue retained.');
+      throw Error('Roulo did not supply its current catalogue feeds. Existing catalogue retained.');
     }
     if(blocked)throw Error('Roulo restricted hosted catalogue access. Existing catalogue retained.');
-    const sort=page.getByRole('button',{name:'Sort by',exact:true});
-    if(!(await sort.innerText()).includes('New Releases')){
-      await sort.click();await page.getByRole('menuitem',{name:'New Releases',exact:true}).click();
-    }
-    const countText=await page.getByRole('heading',{name:/[\d,]+ games/}).innerText();
-    reported=Number(countText.replace(/[^0-9]/g,''));
-    for(let i=0;i<350;i++){
-      const more=page.getByRole('button',{name:'Load More',exact:true});
-      if(!await more.isVisible())break;
-      const before=await gameLinks.count();
-      await more.focus();await more.press('Enter');
-      await page.waitForFunction(before=>document.querySelectorAll('a[href^="/casino/slots/"],a[href^="/casino/engine/"]').length>before||!Array.from(document.querySelectorAll('button')).some(e=>e.textContent==='Load More'),before,{timeout:15000});
-      if(blocked)throw Error('Roulo access restricted during collection; stopped.');
-      if(i%25===24)console.log('Loaded '+await gameLinks.count()+' game cards');
-    }
-    cards=await gameLinks.evaluateAll(els=>els.map(a=>({href:a.getAttribute('href'),title:a.querySelector('img')?.alt||'',imageUrl:a.querySelector('img')?.getAttribute('src')})));
-    if(reported<1000||cards.length<reported*0.95)throw Error('Incomplete catalogue listing; existing catalogue retained.');
+    const rows=body=>Array.isArray(body)?body:Object.values(body.entries||body.games||{});
+    const mainRows=rows(feeds[0]),engineRows=rows(feeds[1]);
+    console.log(JSON.stringify({main:mainRows.length,engine:engineRows.length,engineExample:engineRows[0]}));
+    if(mainRows.length<1000||engineRows.length<100)throw Error('Incomplete public catalogue feeds; existing catalogue retained.');
+    cards=[...mainRows,...engineRows].filter(g=>typeof g.identifier==='string'&&typeof g.title==='string').map(g=>({href:g.identifier.startsWith('engine:')?'/casino/'+g.identifier.replaceAll(':','/'):'/casino/slots/'+g.identifier,title:g.title+' slot on Roulo Casino',imageUrl:g.imageUrl||g.artwork_url||null}));
+    if(cards.length<(mainRows.length+engineRows.length)*0.95)throw Error('Public feed format changed; existing catalogue retained.');
+    reported=mainRows.length+engineRows.length;
+    // Preserve provider metadata from the current feed for alias matching.
+    metadataFromBrowser=feeds[0].entries||{};
   }
-  let metadata={};
+  let metadata=metadataFromBrowser;
   const source=await fetch('https://roulobets.com/game-maps/byKey.json',{signal:AbortSignal.timeout(25000)});
-  if(source.ok)metadata=(await source.json()).entries||{};
+  if(source.ok)metadata={...(await source.json()).entries,...metadata};
   const plan=planCatalogue(current,cards,metadata);
   let staticArtwork=new Map();
   try{staticArtwork=await artwork.refreshArtworkIndex();}catch{}
