@@ -1,5 +1,5 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
-type Entrant={username?:unknown;platform?:unknown};
+type Entrant={username?:unknown;platform?:unknown;roulo_username?:string|null};
 type Link={id:string;twitch_username:string|null;kick_username:string|null;roulo_username:string|null};
 const normalize=(value:unknown)=>String(value||'').replace(/^@/,'').trim().toLowerCase();
 /** Resolve the existing wallet; never migrate, merge, sum or reset live balances. */
@@ -30,7 +30,7 @@ export async function linkedGiveawayLuck<T extends Entrant>(db:Pick<SupabaseClie
   const name=active[0]||existing[0]||tw||ki;owners.set(row.id,{name,platform:name===tw?'twitch':'kick'});
  }
  return entries.map(entry=>{const name=normalize(entry.username),platform=entry.platform==='kick'?'kick':'twitch',link=byName.get(platform+':'+name),owner=link?owners.get(link.id):undefined;
-  return {...entry,luck_username:owner?.name||name,luck_platform:owner?.platform||platform,luck_identity:link?'account:'+link.id:platform+':'+name};
+  return {...entry,roulo_username:entry.roulo_username||(platform==='kick'?link?.roulo_username:null)||null,luck_username:owner?.name||name,luck_platform:owner?.platform||platform,luck_identity:link?'account:'+link.id:platform+':'+name};
  });
 }
 export function giveawayLuckIdentity(entry:{luck_username:string;luck_platform:string;luck_identity?:string}){return entry.luck_identity||entry.luck_platform+':'+entry.luck_username;}

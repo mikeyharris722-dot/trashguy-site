@@ -53,10 +53,20 @@ async function getSavedRouloBoost(
 
   let lookup=supabase.from('roulo_links').select('id,twitch_username,kick_username,kick_user_id,roulo_username,wagered,role,weight,is_in_discord,discord_id,discord_username');
   lookup=platform==='kick'&&kickId?lookup.eq('kick_user_id',kickId):lookup.in(usernameColumn,viewerOptions);
-  const {
+  let {
     data: link,
     error: linkError,
   } = await lookup.limit(1).maybeSingle();
+
+  // Older Kick-only accounts have a saved Kick login but no numeric Kick ID.
+  // Match only that exact login and only an unbound legacy record. Never fall
+  // back to a record already bound to another numeric Kick identity.
+  if(!linkError&&!link&&platform==='kick'&&kickId){
+    const legacy=await supabase.from('roulo_links')
+      .select('id,twitch_username,kick_username,kick_user_id,roulo_username,wagered,role,weight,is_in_discord,discord_id,discord_username')
+      .eq('kick_username',cleanUsername).is('kick_user_id',null).limit(1).maybeSingle();
+    link=legacy.data;linkError=legacy.error;
+  }
 
 
   if (linkError) {
