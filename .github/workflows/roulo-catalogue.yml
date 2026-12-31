@@ -23,6 +23,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: node scripts/roulo-catalogue-plan-tests.cjs
+      - run: node scripts/roulo-catalogue-merge-tests.cjs
       - run: node scripts/roulo-catalogue-refresh.mjs
       - name: Publish verified games and artwork
         run: |
