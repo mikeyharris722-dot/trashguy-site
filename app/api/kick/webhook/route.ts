@@ -2,6 +2,7 @@ import {siteDb} from '@/lib/site-db';
 import {kickPublicKey,validKickSignature} from '@/lib/kick-webhook';
 import {enterChatGiveaway} from '@/lib/chat-giveaway-entry';
 import {submitKickSlotCall} from '@/lib/kick-slot-call';
+import {saveKickWinnerChat} from '@/lib/kick-winner-chat';
 export const runtime='nodejs';
 export const maxDuration=30;
 export async function POST(request:Request){
@@ -13,7 +14,7 @@ export async function POST(request:Request){
   const body=JSON.parse(raw);
   const text=String(body.content||'').trim();
   const slot=text.match(/^!slot\s+([\s\S]+)$/i)?.[1].trim().slice(0,120);
-  if(text.toLowerCase()!=='trash'&&!slot)return new Response(null,{status:204});
+  if(!text)return new Response(null,{status:204});
   const db=siteDb();
   const config=await db.from('kick_chat_config').select('*').eq('id',true).single();
   if(config.error)throw Error('Kick configuration unavailable');
@@ -21,6 +22,10 @@ export async function POST(request:Request){
   const senderId=String(body.sender?.user_id||''),username=String(body.sender?.username||'').trim().toLowerCase();
   if(!/^\d+$/.test(senderId)||!username||username.length>80||body.sender?.is_anonymous)return new Response(null,{status:204});
   const id=request.headers.get('kick-event-message-id')!;
+  const sentAt=Date.parse(body.created_at||request.headers.get('kick-event-message-timestamp')||'');
+  if(!Number.isFinite(sentAt))return new Response(null,{status:400});
+  await saveKickWinnerChat({eventId:id,senderId,username,message:text,sentAt});
+  if(text.toLowerCase()!=='trash'&&!slot)return new Response(null,{status:204});
   if(slot){
    const saved=await db.from('kick_chat_receipts').upsert({id,sender_id:senderId,username,giveaway_ids:[]},{onConflict:'id',ignoreDuplicates:true});
    if(saved.error)throw Error('Could not save Kick slot receipt');
@@ -35,8 +40,6 @@ export async function POST(request:Request){
   }
   const giveaways=await db.from('chat_giveaways').select('id,created_at').eq('status','live').in('giveaway_type',['regular','vip']);
   if(giveaways.error)throw Error('Giveaway unavailable');
-  const sentAt=Date.parse(body.created_at||request.headers.get('kick-event-message-timestamp')||'');
-  if(!Number.isFinite(sentAt))return new Response(null,{status:400});
   const ids=(giveaways.data||[]).filter(g=>Date.parse(g.created_at)<=sentAt).map(g=>g.id);
   const saved=await db.from('kick_chat_receipts').upsert({id,sender_id:senderId,username,giveaway_ids:ids},{onConflict:'id',ignoreDuplicates:true});
   if(saved.error)throw Error('Could not save Kick receipt');

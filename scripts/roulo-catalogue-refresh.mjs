@@ -54,13 +54,14 @@ try {
     }
     if(blocked)throw Error('Roulo restricted hosted catalogue access. Existing catalogue retained.');
     const rows=body=>Array.isArray(body)?body:Object.values(body.entries||body.games||{});
-    const mainRows=rows(feeds[0]),engineRows=rows(feeds[1]);
-    console.log(JSON.stringify({main:mainRows.length,engine:engineRows.length,engineExample:engineRows[0]}));
+    const releases=Array.isArray(feeds[0].meta?.newReleases)?feeds[0].meta.newReleases:[];
+    const mainRows=[...rows(feeds[0]),...releases],engineRows=rows(feeds[1]);
+    console.log(JSON.stringify({main:mainRows.length,newReleases:releases.length,engine:engineRows.length}));
     if(mainRows.length<1000||engineRows.length<100)throw Error('Incomplete public catalogue feeds; existing catalogue retained.');
     cards=feedCards(mainRows,engineRows,staticArtwork);
     reported=mainRows.length+engineRows.length;
     // Preserve provider metadata from the current feed for alias matching.
-    metadataFromBrowser=feeds[0].entries||{};
+    metadataFromBrowser={...feeds[0].entries,...Object.fromEntries(releases.filter(g=>g?.identifier).map(g=>[g.identifier,g]))};
   }
   let metadata=metadataFromBrowser;
   const source=await fetch('https://roulobets.com/game-maps/byKey.json',{signal:AbortSignal.timeout(25000)});

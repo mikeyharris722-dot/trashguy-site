@@ -42,6 +42,6 @@ function feedCards(mainRows,engineRows,index){
   const all=[...mainRows,...normalizedEngine];
   const valid=all.filter(g=>typeof g.identifier==='string'&&typeof g.title==='string');
   if(valid.length<all.length*0.95)throw Error('Public feed format changed; existing catalogue retained.');
-  return valid.map(g=>({href:g.identifier.startsWith('engine:')?'/casino/'+g.identifier.replaceAll(':','/'):'/casino/slots/'+g.identifier,title:g.title+' slot on Roulo Casino',imageUrl:g.imageUrl||g.artwork_url||artwork.findArtwork(index,g)||null}));
+  return valid.map(g=>({href:g.identifier.startsWith('engine:')?'/casino/'+g.identifier.replaceAll(':','/'):'/casino/slots/'+g.identifier,title:g.title+' slot on Roulo Casino',imageUrl:g.imageUrl||g.artwork_url||(typeof g.image==='string'?g.image:null)||artwork.findArtwork(index,{...g,provider:g.provider||g.identifier.split(':')[0]})||null}));
 }
 module.exports={planCatalogue,artwork,feedCards};

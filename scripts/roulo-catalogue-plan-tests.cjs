@@ -15,4 +15,5 @@ assert.equal(feeds[1].href,'/casino/engine/studio/test/fresh');
 assert.equal(feeds[1].title,'Fresh slot on Roulo Casino');
 assert.equal(planCatalogue([],feeds).games.length,2);
 assert.equal(planCatalogue([],[card('/casino/slots/evolution:table','Table')]).games.length,0);
+assert.equal(feedCards([{identifier:'test:no-image',title:'No image'}],[],new Map())[0].imageUrl,null);
 console.log('PASS catalogue preservation, aliases, artwork allowlist, Engine grouping IDs and duplicate cards');
