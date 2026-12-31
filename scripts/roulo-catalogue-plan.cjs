@@ -24,6 +24,7 @@ function planCatalogue(current, cards, metadata = {}) {
     try {const u=new URL(card.imageUrl,'https://roulobets.com');if(u.protocol==='https:'&&['roulobets.com','api.roulobets.com','studio.engine.io'].includes(u.hostname))image=u.href;}catch{}
     const game={identifier:id,name,provider:engine?id.split(':')[2]:id.split(':')[0],producer:meta?.producer||'',artwork_url:image};
     const key=normaliseSlot(name)+'|'+normaliseSlot(providerName(game.provider,game.producer));
+    if(!games.has(id)&&['Evolution Gaming','Ezugi'].includes(providerName(game.provider,game.producer)))continue;
     const target=games.get(id)||(!engine&&games.get(logical.get(key)));
     if(target){
       // Keep manual names, disabled games and already-hosted artwork intact.
@@ -35,4 +36,12 @@ function planCatalogue(current, cards, metadata = {}) {
   }
   return {games:[...games.values()],changes:[...new Map(changes.map(g=>[g.identifier,g])).values()],skipped};
 }
-module.exports={planCatalogue,artwork:sourceModule('lib/roulo-artwork.ts')};
+const artwork=sourceModule('lib/roulo-artwork.ts');
+function feedCards(mainRows,engineRows,index){
+  const normalizedEngine=engineRows.map(g=>({identifier:g.identifier||['engine',g.product,g.publisher,g.game].join(':'),title:g.title||g.name,imageUrl:g.imageUrl||g.image}));
+  const all=[...mainRows,...normalizedEngine];
+  const valid=all.filter(g=>typeof g.identifier==='string'&&typeof g.title==='string');
+  if(valid.length<all.length*0.95)throw Error('Public feed format changed; existing catalogue retained.');
+  return valid.map(g=>({href:g.identifier.startsWith('engine:')?'/casino/'+g.identifier.replaceAll(':','/'):'/casino/slots/'+g.identifier,title:g.title+' slot on Roulo Casino',imageUrl:g.imageUrl||g.artwork_url||artwork.findArtwork(index,g)||null}));
+}
+module.exports={planCatalogue,artwork,feedCards};

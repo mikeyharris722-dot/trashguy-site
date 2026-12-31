@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import {createRequire} from 'node:module';
-import {planCatalogue,artwork} from './roulo-catalogue-plan.cjs';
+import {planCatalogue,artwork,feedCards} from './roulo-catalogue-plan.cjs';
 const require=createRequire(import.meta.url);
 const args=process.argv.slice(2);
 const snapshot=args.indexOf('--snapshot');
@@ -15,6 +15,8 @@ const current=(await liveResponse.json()).games;
 if(!Array.isArray(current)||current.length<1000)throw Error('Current catalogue invalid');
 let browser,page,cards,reported=0,metadataFromBrowser={};
 const imageBodies=new Map();
+let staticArtwork=new Map();
+try{staticArtwork=await artwork.refreshArtworkIndex();}catch{}
 await fs.mkdir('.local',{recursive:true});
 if(assetManifest>=0){
   const manifest=JSON.parse(await fs.readFile(args[assetManifest+1],'utf8'));
@@ -55,8 +57,7 @@ try {
     const mainRows=rows(feeds[0]),engineRows=rows(feeds[1]);
     console.log(JSON.stringify({main:mainRows.length,engine:engineRows.length,engineExample:engineRows[0]}));
     if(mainRows.length<1000||engineRows.length<100)throw Error('Incomplete public catalogue feeds; existing catalogue retained.');
-    cards=[...mainRows,...engineRows].filter(g=>typeof g.identifier==='string'&&typeof g.title==='string').map(g=>({href:g.identifier.startsWith('engine:')?'/casino/'+g.identifier.replaceAll(':','/'):'/casino/slots/'+g.identifier,title:g.title+' slot on Roulo Casino',imageUrl:g.imageUrl||g.artwork_url||null}));
-    if(cards.length<(mainRows.length+engineRows.length)*0.95)throw Error('Public feed format changed; existing catalogue retained.');
+    cards=feedCards(mainRows,engineRows,staticArtwork);
     reported=mainRows.length+engineRows.length;
     // Preserve provider metadata from the current feed for alias matching.
     metadataFromBrowser=feeds[0].entries||{};
@@ -65,8 +66,6 @@ try {
   const source=await fetch('https://roulobets.com/game-maps/byKey.json',{signal:AbortSignal.timeout(25000)});
   if(source.ok)metadata={...(await source.json()).entries,...metadata};
   const plan=planCatalogue(current,cards,metadata);
-  let staticArtwork=new Map();
-  try{staticArtwork=await artwork.refreshArtworkIndex();}catch{}
   const updates=new Map(prior.map(g=>[g.identifier,g]));
   const sharp=require('sharp');
   const artworkFailures=[];

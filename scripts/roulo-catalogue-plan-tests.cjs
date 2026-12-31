@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {planCatalogue}=require('./roulo-catalogue-plan.cjs');
+const {planCatalogue,feedCards}=require('./roulo-catalogue-plan.cjs');
 const current=[{identifier:'hacksawg:Old',name:'Old',provider:'hacksawg',producer:'',artwork_url:'https://trashguy.me/old.webp',enabled:false},{identifier:'nolimitcity:Test',name:'Test',provider:'nolimitcity',artwork_url:null}];
 const card=(href,title,imageUrl='/static/media/image.webp')=>({href,title:title+' slot on Roulo Casino',imageUrl});
 const result=planCatalogue(current,[card('/casino/slots/hacksawg:Old','Renamed'),card('/casino/slots/nolimit:Test','Test'),card('/casino/slots/popiplay:New','New'),card('/casino/slots/popiplay:New','New'),card('/casino/engine/studio/new-studio/new-slot','New Slot','https://studio.engine.io/api/asset/image/test'),card('/casino/slots/fake:bad','Bad','https://evil.example/image'),card('/casino/slots/live:Lobby','Lobby')]);
@@ -10,4 +10,9 @@ assert(result.games.some(g=>g.identifier==='engine:studio:new-studio:new-slot'&&
 assert.equal(result.changes.length,3);
 assert.equal(new Set(result.games.map(g=>g.identifier)).size,result.games.length);
 assert.equal(planCatalogue(current,[]).games.length,current.length);
+const feeds=feedCards([{identifier:'hacksawg:New',title:'New',provider:'hacksawg',imageUrl:'https://roulobets.com/static/media/new.webp'}],[{product:'studio',publisher:'test',game:'fresh',name:'Fresh',image:'https://studio.engine.io/api/asset/image/test'}],new Map());
+assert.equal(feeds[1].href,'/casino/engine/studio/test/fresh');
+assert.equal(feeds[1].title,'Fresh slot on Roulo Casino');
+assert.equal(planCatalogue([],feeds).games.length,2);
+assert.equal(planCatalogue([],[card('/casino/slots/evolution:table','Table')]).games.length,0);
 console.log('PASS catalogue preservation, aliases, artwork allowlist, Engine grouping IDs and duplicate cards');
