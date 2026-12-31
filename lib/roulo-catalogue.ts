@@ -3,6 +3,7 @@ import "server-only";
 import { siteDb } from "./site-db";
 import type { CatalogueGame } from "./slot-matching";
 import seed from "@/data/roulo-catalogue.json";
+import updates from "@/data/roulo-catalogue-updates.json";
 export async function catalogue(): Promise<CatalogueGame[]> {
   const db = siteDb();
   const { data, error } = await db
@@ -12,7 +13,12 @@ export async function catalogue(): Promise<CatalogueGame[]> {
     .maybeSingle();
   if (error && error.code !== "PGRST205" && error.code !== "42P01")
     throw new Error(error.message);
-  const base: CatalogueGame[] = data?.games || seed;
+  const merged = new Map<string,CatalogueGame>((data?.games || seed).map((g:CatalogueGame)=>[g.identifier,g]));
+  for (const game of updates as CatalogueGame[]) {
+    const existing=merged.get(game.identifier);
+    merged.set(game.identifier,existing ? {...game,...existing,artwork_url:existing.artwork_url||game.artwork_url} : game);
+  }
+  const base = [...merged.values()];
   const overrides = await db.from("roulo_catalogue_overrides").select("*");
   if (
     overrides.error &&

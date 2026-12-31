@@ -1,0 +1,3915 @@
+[
+  {
+    "identifier": "1spin4win:BurningSpins243CollectAndWin",
+    "name": "Burning Spins 243 Collect And Win",
+    "provider": "1spin4win",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "1spin4win:ChristmasJoy",
+    "name": "Christmas Joy",
+    "provider": "1spin4win",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ca80036a690d6b2938bedf3413af5f84.webp"
+  },
+  {
+    "identifier": "avatarux:MegaChocoBlocko",
+    "name": "Mega Choco Blocko",
+    "provider": "avatarux",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "backseatgaming:FatSacksHoldandWin",
+    "name": "Fat Sacks: Hold and Win",
+    "provider": "backseatgaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fcdc44033f4684cb7a92e1ec2369febd.webp"
+  },
+  {
+    "identifier": "backseatgaming:OdinsWheel",
+    "name": "Odins Wheel",
+    "provider": "backseatgaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/be8620eb43dc803f417ead84236dcacc.webp"
+  },
+  {
+    "identifier": "bgmng:RoyalNutcracker",
+    "name": "Royal Nutcracker",
+    "provider": "bgmng",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "clawbuster:SYNDICATE_VAULTS",
+    "name": "4 Syndicate Vaults: Hold&Win",
+    "provider": "clawbuster",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "endorphina:endorphina2_BookOfSanta2",
+    "name": "Book of Santa 2",
+    "provider": "endorphina",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/27f457bd0ef5276bd6eced941a9774f0.webp"
+  },
+  {
+    "identifier": "endorphina:endorphina2_JokerSanta",
+    "name": "Joker Santa",
+    "provider": "endorphina",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c1bcc090506f60064fff8d64b9952837.webp"
+  },
+  {
+    "identifier": "endorphina:endorphina2_SantaTrain",
+    "name": "Santa Train",
+    "provider": "endorphina",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7fd50f34762d16389a2df83d5a2897b7.webp"
+  },
+  {
+    "identifier": "endorphina:endorphina2_ThunderLuck",
+    "name": "Thunder Luck",
+    "provider": "endorphina",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "engine:studio:01demoers:suds-up",
+    "name": "SUDS UP!",
+    "provider": "01demoers",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5a5aece6eb14ea5c613d276ef4a52687.webp"
+  },
+  {
+    "identifier": "engine:studio:01demoers:veni-vidi-slice",
+    "name": "VENI VIDI SLICE",
+    "provider": "01demoers",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9ec05542783ee36437d3bb3bdaaa2bea.webp"
+  },
+  {
+    "identifier": "engine:studio:27th:too-hot-to-loot",
+    "name": "too Hot to Loot",
+    "provider": "27th",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c7c63681b376ea94443a8844f1ee904c.webp"
+  },
+  {
+    "identifier": "engine:studio:a-chicken-roaster:hades-hellpups",
+    "name": "Hades Hellpups",
+    "provider": "a-chicken-roaster",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/173251f2d66bca2b962240a888d09ae2.webp"
+  },
+  {
+    "identifier": "engine:studio:abax:reef-born",
+    "name": "Reef Born",
+    "provider": "abax",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3fedc95cf0493e0421312bdfd5745126.webp"
+  },
+  {
+    "identifier": "engine:studio:aceluxa-gaming:shock-lab",
+    "name": "Shock Lab",
+    "provider": "aceluxa-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bc3960fbe3eb72dadc89de4fbafadfcb.webp"
+  },
+  {
+    "identifier": "engine:studio:acorn-gaming:purraoh",
+    "name": "Purraoh",
+    "provider": "acorn-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d0f6ac084b2d3ef6e19a0be0a2be43cd.webp"
+  },
+  {
+    "identifier": "engine:studio:acrux-studio:zib-sticks",
+    "name": "Zib Sticks",
+    "provider": "acrux-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3aeb7f3bd92a6fdb456c5bc66c43ff69.webp"
+  },
+  {
+    "identifier": "engine:studio:aetherfall-studios:anvil-hero",
+    "name": "Anvil Hero",
+    "provider": "aetherfall-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6cb7bcc6dd2a5fa9c1885a51ba3bcb71.webp"
+  },
+  {
+    "identifier": "engine:studio:aetherfall-studios:clockwork-core",
+    "name": "Clockwork Core",
+    "provider": "aetherfall-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fc2f15816d7965de58ae7c215c0a2ac3.webp"
+  },
+  {
+    "identifier": "engine:studio:aetherfall-studios:frost-tome",
+    "name": "Frost Tome",
+    "provider": "aetherfall-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b25aea4b2bc92bc562d27e4fd46990c7.webp"
+  },
+  {
+    "identifier": "engine:studio:aetherfall-studios:hungry-hydra",
+    "name": "Hungry Hydra",
+    "provider": "aetherfall-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/06b43e772ca4179874373a3f0d052e00.webp"
+  },
+  {
+    "identifier": "engine:studio:aetherfall-studios:jewel-wheel",
+    "name": "Jewel Wheel",
+    "provider": "aetherfall-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bf200930326e5aad7a10d977369ce707.webp"
+  },
+  {
+    "identifier": "engine:studio:aetherfall-studios:puff-up",
+    "name": "Puff UP",
+    "provider": "aetherfall-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/31fb1db35c7603a892c0c2c61274a6c4.webp"
+  },
+  {
+    "identifier": "engine:studio:aetherfall-studios:ruby-reliquary",
+    "name": "Ruby Reliquary",
+    "provider": "aetherfall-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/60c9f42dfd154fa6bcbbf61f3e95eb73.webp"
+  },
+  {
+    "identifier": "engine:studio:aetherfall-studios:shadow-bloom",
+    "name": "Shadow Bloom",
+    "provider": "aetherfall-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/70113d2c0aeb4453ebfce4c3fa9b7d6d.webp"
+  },
+  {
+    "identifier": "engine:studio:aetherfall-studios:unmask",
+    "name": "UNMASK",
+    "provider": "aetherfall-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/cae4109b66869e70dbcb1a5fcc5f3b67.webp"
+  },
+  {
+    "identifier": "engine:studio:alpha-male-gaming:piston-punch",
+    "name": "Piston Punch",
+    "provider": "alpha-male-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a322c4aea5c6c917df052c4d45a0dd7c.webp"
+  },
+  {
+    "identifier": "engine:studio:alt-lab:lucky-caesar",
+    "name": "Lucky Caesar",
+    "provider": "alt-lab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bf6ea57098a91994ebd9f792525ceb08.webp"
+  },
+  {
+    "identifier": "engine:studio:aobuongiorno:greedy-gulp",
+    "name": "Greedy Gulp",
+    "provider": "aobuongiorno",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9f9d6ad0ec4e789b34718ce0033e8229.webp"
+  },
+  {
+    "identifier": "engine:studio:aobuongiorno:knights-keep",
+    "name": "Knight's Keep",
+    "provider": "aobuongiorno",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/160e8cbd87d91088ed5ebf13ad468ea6.webp"
+  },
+  {
+    "identifier": "engine:studio:arlington-north:pinball-payday",
+    "name": "Pinball Payday",
+    "provider": "arlington-north",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2e6f237244a030a5b8f3ec1048bb13e6.webp"
+  },
+  {
+    "identifier": "engine:studio:artheagamelab:huffnbuzz",
+    "name": "HuffnBuzz",
+    "provider": "artheagamelab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b3116b26c91fad1923528221a9ea0b4a.webp"
+  },
+  {
+    "identifier": "engine:studio:astrotilt:balkan-breakfast",
+    "name": "Balkan Breakfast",
+    "provider": "astrotilt",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/83d9a1d47f4aee15431631907f7509b9.webp"
+  },
+  {
+    "identifier": "engine:studio:auren-games-studio:grow-gang",
+    "name": "Grow Gang",
+    "provider": "auren-games-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2ba1325f9a9484a7bc061824054cdd7e.webp"
+  },
+  {
+    "identifier": "engine:studio:aviorix:captain-pig",
+    "name": "Captain Pig",
+    "provider": "aviorix",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/564379f84b3c85bb4adf55fae3a45af8.webp"
+  },
+  {
+    "identifier": "engine:studio:az-gameworks:xmasmaxxing",
+    "name": "XMASMAXXING",
+    "provider": "az-gameworks",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9279b7d8eceae9c77072b913e1797269.webp"
+  },
+  {
+    "identifier": "engine:studio:azurfield-games:blood-of-sparta",
+    "name": "BLOOD OF SPARTA",
+    "provider": "azurfield-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fdcad480ba9833e999f1b6568d74e525.webp"
+  },
+  {
+    "identifier": "engine:studio:azurfield-games:kneel-to-death",
+    "name": "KNEEL TO DEATH",
+    "provider": "azurfield-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7013f0cbc2c13a4d6e0dcea3d97897ec.webp"
+  },
+  {
+    "identifier": "engine:studio:backlit:brush-blade",
+    "name": "Brushblade",
+    "provider": "backlit",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8e3d98a5ddb0b477246f6fdf71550d2e.webp"
+  },
+  {
+    "identifier": "engine:studio:backlit:spider-bride",
+    "name": "Spider Bride",
+    "provider": "backlit",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f038b2cbd2e4c33dc8eb5304ac96ec76.webp"
+  },
+  {
+    "identifier": "engine:studio:bad-decision:mole-mining",
+    "name": "Mole Mining",
+    "provider": "bad-decision",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/59c676f09c07d93b952ac169c1dbe8bf.webp"
+  },
+  {
+    "identifier": "engine:studio:bad-math-games:berserker-brew",
+    "name": "Berserker Brew",
+    "provider": "bad-math-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/398178e9a45b397dee5f7ecf2611ece9.webp"
+  },
+  {
+    "identifier": "engine:studio:bad-math-games:grown-man",
+    "name": "Grown Man",
+    "provider": "bad-math-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/985823a743d9c8ba325b418889cd0bba.webp"
+  },
+  {
+    "identifier": "engine:studio:bad-math-games:smashed-thor",
+    "name": "Smashed Thor",
+    "provider": "bad-math-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4457c4a1875595e15df69145ea10f462.webp"
+  },
+  {
+    "identifier": "engine:studio:bad-math-games:stuffed",
+    "name": "Stitched",
+    "provider": "bad-math-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/26cecc6e1203d4b0bb4acb30dc6b7a91.webp"
+  },
+  {
+    "identifier": "engine:studio:balali-games:cold-hook",
+    "name": "COLD HOOK",
+    "provider": "balali-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fae796b51937221a660f12a8a5a4536d.webp"
+  },
+  {
+    "identifier": "engine:studio:basilisk:bad-influence",
+    "name": "Bad Influence",
+    "provider": "basilisk",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/79540d2b6161aeaeed6b3ef883001557.webp"
+  },
+  {
+    "identifier": "engine:studio:basilisk:naughty-claus",
+    "name": "Naughty Claus",
+    "provider": "basilisk",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/58d8f7785286f5010188ed8564f8d708.webp"
+  },
+  {
+    "identifier": "engine:studio:basilisk:valhalla-100k",
+    "name": "Valhalla 100k",
+    "provider": "basilisk",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/767df2eb0225f8bf6d50548dbc7488f6.webp"
+  },
+  {
+    "identifier": "engine:studio:beachside:baa-narchy",
+    "name": "BAA-NARCHY",
+    "provider": "beachside",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/83ffc15e2c4a601542a6dd4fb926b678.webp"
+  },
+  {
+    "identifier": "engine:studio:beachside:bear-back",
+    "name": "Bear Back",
+    "provider": "beachside",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/04ca52de9997e895753935da8166af09.webp"
+  },
+  {
+    "identifier": "engine:studio:beachside:big-cleaver",
+    "name": "BIG CLEAVER",
+    "provider": "beachside",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/01fd214fdfe3e77c81ab6e3b7a3c9bf1.webp"
+  },
+  {
+    "identifier": "engine:studio:beachside:going-twice",
+    "name": "Going Twice",
+    "provider": "beachside",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8948e8703603e12e27a9bef9103bc39d.webp"
+  },
+  {
+    "identifier": "engine:studio:beachside:hells-management",
+    "name": "Hell's Management",
+    "provider": "beachside",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/823a4b5a1800f3b90694b4a60e7196e8.webp"
+  },
+  {
+    "identifier": "engine:studio:beachside:hot-chicks",
+    "name": "Hot Chicks",
+    "provider": "beachside",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/601e174d3ba4e122791dfd62b714de6e.webp"
+  },
+  {
+    "identifier": "engine:studio:beachside:mochi-munch",
+    "name": "Mochi Munch",
+    "provider": "beachside",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/20a5b06000b6378e669c03e25a1ac943.webp"
+  },
+  {
+    "identifier": "engine:studio:beasthand:beerfoot",
+    "name": "BEERFOOT",
+    "provider": "beasthand",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5d767b852dbfc84d997ca4880b096e13.webp"
+  },
+  {
+    "identifier": "engine:studio:beasthand:nut-eater",
+    "name": "NUT EATER",
+    "provider": "beasthand",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fbd5e25dcbfbe0c19b26ab56ab088aff.webp"
+  },
+  {
+    "identifier": "engine:studio:big-ducking-wings:krampus-chains",
+    "name": "Krampus Coal",
+    "provider": "big-ducking-wings",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ae1b12adbef03ecff3c4cdc04cb35ffe.webp"
+  },
+  {
+    "identifier": "engine:studio:big-ducking-wings:sleigh-what",
+    "name": "Sleigh What?!",
+    "provider": "big-ducking-wings",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d799dd4da6581ac6bc7a224cfc9194c4.webp"
+  },
+  {
+    "identifier": "engine:studio:bigdogstudios:hot-reels",
+    "name": "Hot Reels",
+    "provider": "bigdogstudios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3566f4967ed5130d833d40e270f835d7.webp"
+  },
+  {
+    "identifier": "engine:studio:binroll:rip",
+    "name": "RIP",
+    "provider": "binroll",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e7001a62eb1bc40d629e59df51a8da05.webp"
+  },
+  {
+    "identifier": "engine:studio:black-coffee-studios:go-fore-it",
+    "name": "Go Fore It",
+    "provider": "black-coffee-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f83723ff2898c08603eb65888cb4ee46.webp"
+  },
+  {
+    "identifier": "engine:studio:black-tooth-gaming:lump-of-coal",
+    "name": "Lump of Coal",
+    "provider": "black-tooth-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2abac324676cbc4436f7a168e29bd22b.webp"
+  },
+  {
+    "identifier": "engine:studio:black-tooth-gaming:pawn-stars",
+    "name": "Pawn Stars",
+    "provider": "black-tooth-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/cb8225e53a5635bdf66eb5b0583fefa5.webp"
+  },
+  {
+    "identifier": "engine:studio:blackout:gutter-bug",
+    "name": "Gutter Bug",
+    "provider": "blackout",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9860fdd0609a22afb42d730f9bfb49fa.webp"
+  },
+  {
+    "identifier": "engine:studio:bloodrush:heartcore",
+    "name": "Heartcore",
+    "provider": "bloodrush",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d6c7ada1697b181daac24fa9bc5df214.webp"
+  },
+  {
+    "identifier": "engine:studio:bloop:swamp-tax",
+    "name": "Swamp Tax",
+    "provider": "bloop",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ace4ed7a40aaa8d849a008f7ec0e1f2b.webp"
+  },
+  {
+    "identifier": "engine:studio:blueprint:clown-show",
+    "name": "Clown Show",
+    "provider": "blueprint",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d1a2692fb247d9f86b79d570480d4129.webp"
+  },
+  {
+    "identifier": "engine:studio:blunt-object:poles-apart",
+    "name": "Poles Apart",
+    "provider": "blunt-object",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7f4331a08733dfa84f3fcfb73dac6e16.webp"
+  },
+  {
+    "identifier": "engine:studio:blytz:penny-pincher",
+    "name": "PENNY PINCHER",
+    "provider": "blytz",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8f40363c8283559cebe24355844fc955.webp"
+  },
+  {
+    "identifier": "engine:studio:boldbet:angel-tingy",
+    "name": "Angel Tingy",
+    "provider": "boldbet",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/db0780901e7292a5a744458996dc5007.webp"
+  },
+  {
+    "identifier": "engine:studio:boldbet:granny-smash",
+    "name": "Granny Smash",
+    "provider": "boldbet",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fa33691c1665814a00b9eee737bcc8b4.webp"
+  },
+  {
+    "identifier": "engine:studio:bolly-studios:ghoul-magnet",
+    "name": "Ghoul Magnet",
+    "provider": "bolly-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a631752ff4c096192f35e97dc03dced0.webp"
+  },
+  {
+    "identifier": "engine:studio:bolly-studios:milf-santa",
+    "name": "MILF Santa",
+    "provider": "bolly-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1083ab9e50704c2d81da8f0584f37b06.webp"
+  },
+  {
+    "identifier": "engine:studio:bombshell:countess-valeria",
+    "name": "Countess Valeria",
+    "provider": "bombshell",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4e1915b81f812cfa2608714906e974f9.webp"
+  },
+  {
+    "identifier": "engine:studio:bow21-studios:house-call",
+    "name": "House Call",
+    "provider": "bow21-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ed46e2bdeb229ae62483042a2c03ea2f.webp"
+  },
+  {
+    "identifier": "engine:studio:brainrot-interactive:tinseltusk",
+    "name": "TINSELTUSK",
+    "provider": "brainrot-interactive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d08c9b7127f2f1e3f84e912e262280f2.webp"
+  },
+  {
+    "identifier": "engine:studio:brainrot-lab:bombardino-crocodilo",
+    "name": "Bombardino Crocodilo",
+    "provider": "brainrot-lab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/113b7edbe4ccf4b2c18ff157e34a3dbc.webp"
+  },
+  {
+    "identifier": "engine:studio:brimvale-games:skrips-christmas",
+    "name": "Skrip's Christmas",
+    "provider": "brimvale-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0a2e277115075e4db938b6ef9593b808.webp"
+  },
+  {
+    "identifier": "engine:studio:bros-play:flufferno",
+    "name": "FLUFFERNO",
+    "provider": "bros-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/24bdaad0594ceea673ceb061a346409d.webp"
+  },
+  {
+    "identifier": "engine:studio:bubi-play:beast-of-three",
+    "name": "BEAST OF THREE",
+    "provider": "bubi-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b24c8808d3f232781020f1abacafbd9e.webp"
+  },
+  {
+    "identifier": "engine:studio:bubi-studios:deer-devil",
+    "name": "DEER DEVIL",
+    "provider": "bubi-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2d1270d16b3ec99f07c3fdeab95d7f5c.webp"
+  },
+  {
+    "identifier": "engine:studio:butter:drunk-nick",
+    "name": "Drunk Nick",
+    "provider": "butter",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/47175654a665e87fc9c397cfffffb535.webp"
+  },
+  {
+    "identifier": "engine:studio:cake:velvet-riot",
+    "name": "Velvet Riot",
+    "provider": "cake",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/09c6d195663da86770979fe88f848f93.webp"
+  },
+  {
+    "identifier": "engine:studio:camel:samurai-beatdown",
+    "name": "Samurai Beatdown",
+    "provider": "camel",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f3d3388907c47248297dd3d1abae61e1.webp"
+  },
+  {
+    "identifier": "engine:studio:camel:sister-perdita",
+    "name": "Sister Perdita",
+    "provider": "camel",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4958e8e95f874bd127dc6667c3f9d6ab.webp"
+  },
+  {
+    "identifier": "engine:studio:catnipstudios:last-life",
+    "name": "Last Life",
+    "provider": "catnipstudios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/eb7c5c77a50d1155e207007619815da0.webp"
+  },
+  {
+    "identifier": "engine:studio:chaos-theory:ash-iron",
+    "name": "Ash & Iron",
+    "provider": "chaos-theory",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/23caf4e6a11ec63b63d456e13157dccb.webp"
+  },
+  {
+    "identifier": "engine:studio:chaos-theory:grim-banker",
+    "name": "Grim Banker",
+    "provider": "chaos-theory",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1c6ec83ddfc91218db1c64b38303fc57.webp"
+  },
+  {
+    "identifier": "engine:studio:chaos-theory:krampus",
+    "name": "Krampus",
+    "provider": "chaos-theory",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b6163571b70fa553da31e441a3b6e404.webp"
+  },
+  {
+    "identifier": "engine:studio:citadel:icarus",
+    "name": "Icarus",
+    "provider": "citadel",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ff9a9743c6337720b5170512c4b59b05.webp"
+  },
+  {
+    "identifier": "engine:studio:citadel:payback",
+    "name": "Payback",
+    "provider": "citadel",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/cac9478a396ce2b84baeb28d8c861907.webp"
+  },
+  {
+    "identifier": "engine:studio:clean-high:rich-prick",
+    "name": "RICH PRICK",
+    "provider": "clean-high",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ad305777b20456753b3a3ddae541cd4b.webp"
+  },
+  {
+    "identifier": "engine:studio:clover-labs:midnight-blade",
+    "name": "Midnight Blade",
+    "provider": "clover-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a7036a08bb75ae3fd07d3676a0fb0f0e.webp"
+  },
+  {
+    "identifier": "engine:studio:cnbs:street-to-suite",
+    "name": "Street To Suite",
+    "provider": "cnbs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b9bc9757a98bff354019ee0a164e323f.webp"
+  },
+  {
+    "identifier": "engine:studio:compay-studios:don-skeeto",
+    "name": "DON SKEETO",
+    "provider": "compay-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/cb3a8a5b06fce04fd971e5a88d35a405.webp"
+  },
+  {
+    "identifier": "engine:studio:compay-studios:full-of-hot-air",
+    "name": "Full of Hot Air",
+    "provider": "compay-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/847e868eb76619071a2b8aee26fed758.webp"
+  },
+  {
+    "identifier": "engine:studio:compay-studios:stay-buried",
+    "name": "Stay Buried",
+    "provider": "compay-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b7796709ee66659458924f848ae8f72f.webp"
+  },
+  {
+    "identifier": "engine:studio:cozy-gaming:quiet-blade",
+    "name": "Quiet Blade",
+    "provider": "cozy-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a92ac3eab1038d163410be6446084dee.webp"
+  },
+  {
+    "identifier": "engine:studio:creative-city:santa-vs-elfs",
+    "name": "Santa vs Elfs",
+    "provider": "creative-city",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/83aed50ceb8e1268c07f23a1db75b0ee.webp"
+  },
+  {
+    "identifier": "engine:studio:cromison:war-pigsss",
+    "name": "War Pigs",
+    "provider": "cromison",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9e88069a65aa6310fd3804f230944d80.webp"
+  },
+  {
+    "identifier": "engine:studio:cthulhu:rip-them-all",
+    "name": "Rip Them All",
+    "provider": "cthulhu",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4cc25ec9ef456a0602b07a81e9ef56fa.webp"
+  },
+  {
+    "identifier": "engine:studio:daddyshot:mental-fracture",
+    "name": "Mental Fracture",
+    "provider": "daddyshot",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6728970e3a002c5d76a216c583bf8dc9.webp"
+  },
+  {
+    "identifier": "engine:studio:dazzle-gaming:hammerfiend",
+    "name": "Hammerfiend",
+    "provider": "dazzle-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b9906d34357879be8a3b7ce12136e091.webp"
+  },
+  {
+    "identifier": "engine:studio:degan-games:blackwater-curse-the-phantom-galleon",
+    "name": "Blackwater Curse: The Phantom Galleon",
+    "provider": "degan-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2b9745aae771b1590a470e35ef3a5fe9.webp"
+  },
+  {
+    "identifier": "engine:studio:devil-lab:alley-gator",
+    "name": "Alley Gator",
+    "provider": "devil-lab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/409df224fdedf3ee19f353e4b4afb6e0.webp"
+  },
+  {
+    "identifier": "engine:studio:devil-lab:santa-devil",
+    "name": "Santa Devil",
+    "provider": "devil-lab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b06a8a5e08c1132f801798bcc400b22b.webp"
+  },
+  {
+    "identifier": "engine:studio:divine-studios:cozy-christmas",
+    "name": "Cozy Christmas",
+    "provider": "divine-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/273b0f3e69562957c3e9787810c8e04f.webp"
+  },
+  {
+    "identifier": "engine:studio:divine-studios:forgotten-goddess",
+    "name": "Forgotten Goddess",
+    "provider": "divine-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f3e02dfc76a40c0a04558647ead0b867.webp"
+  },
+  {
+    "identifier": "engine:studio:dodep-club:doda-2-xmas",
+    "name": "Doda 2 Xmas",
+    "provider": "dodep-club",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/647cabefec1cfc0de8b60c3a5a3ae5a4.webp"
+  },
+  {
+    "identifier": "engine:studio:dodep-club:vanishing-act",
+    "name": "Vanishing Act",
+    "provider": "dodep-club",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/55b190aaa0ea1522df4571a1db987f3f.webp"
+  },
+  {
+    "identifier": "engine:studio:donut-gaming:submission",
+    "name": "Submission",
+    "provider": "donut-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3e01181ce1fb4176eacc23f2606415d3.webp"
+  },
+  {
+    "identifier": "engine:studio:double-dutch:last-shaman",
+    "name": "Last Shaman",
+    "provider": "double-dutch",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/da123c8678e7ce071bcf0c192696349d.webp"
+  },
+  {
+    "identifier": "engine:studio:drift-play:golden-gargoyles-midnight",
+    "name": "Golden Gargoyles Midnight",
+    "provider": "drift-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7fb2840de53fa3bda49da34e3802c094.webp"
+  },
+  {
+    "identifier": "engine:studio:duskpenny-games:tunnel-of-loud",
+    "name": "TUNNEL OF LOUD",
+    "provider": "duskpenny-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9734c8732a15900735e68aa07cd2bdc7.webp"
+  },
+  {
+    "identifier": "engine:studio:east-gaming:get-stuffed",
+    "name": "Get Stuffed!",
+    "provider": "east-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0b641e08892e1d18e77f6956920f8e1c.webp"
+  },
+  {
+    "identifier": "engine:studio:edge-lords-studio:hotfix",
+    "name": "Hotfix",
+    "provider": "edge-lords-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7c93f09891e58f7d1e1206ffa070bb4f.webp"
+  },
+  {
+    "identifier": "engine:studio:edge-lords-studio:oni-fans",
+    "name": "Oni Fans",
+    "provider": "edge-lords-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5f449bc890b6b2c4bfc19dd51622b3b0.webp"
+  },
+  {
+    "identifier": "engine:studio:edge-lords-studio:sky-gooner",
+    "name": "Sky Gooner",
+    "provider": "edge-lords-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7ed33eb08703882010dabc48ea86653f.webp"
+  },
+  {
+    "identifier": "engine:studio:edge-lords-studio:thirst-trap",
+    "name": "Thirst Trap",
+    "provider": "edge-lords-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/958bf1b07dca876cbe9eef7145e842a9.webp"
+  },
+  {
+    "identifier": "engine:studio:elevation:frankenfury",
+    "name": "Frankenfury",
+    "provider": "elevation",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d33efa0b29074e683a357f24db6d132b.webp"
+  },
+  {
+    "identifier": "engine:studio:elevation:power-chord",
+    "name": "Power Chord",
+    "provider": "elevation",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5fcaf5e1c6d24c1dd3356bd069b5c6df.webp"
+  },
+  {
+    "identifier": "engine:studio:empire-studio:vampire-manor",
+    "name": "Vampire Manor",
+    "provider": "empire-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b251481744bb0844fa62510026d322c1.webp"
+  },
+  {
+    "identifier": "engine:studio:emporium:chaos-at-xmas",
+    "name": "Chaos at Xmas",
+    "provider": "emporium",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/318f47d7c2698fcb7afe0d66d7e83d91.webp"
+  },
+  {
+    "identifier": "engine:studio:emporium:wanted-for-christmas",
+    "name": "Wanted For Christmas",
+    "provider": "emporium",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d09ad678718d7280ec15ffe34e39e6fa.webp"
+  },
+  {
+    "identifier": "engine:studio:energi:captain-goldplume-black-tide",
+    "name": "Captain Goldplume: Black Tide",
+    "provider": "energi",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c2286dd006e276e4c70b7728b48f7479.webp"
+  },
+  {
+    "identifier": "engine:studio:energi:hold-my-shield",
+    "name": "Hold My Shield",
+    "provider": "energi",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/98d90014e4fe85a10dbd517271168622.webp"
+  },
+  {
+    "identifier": "engine:studio:escape-velocity:kilnheart",
+    "name": "KilnHeart",
+    "provider": "escape-velocity",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6577b57d3c841f868a1bda713b4ad2b8.webp"
+  },
+  {
+    "identifier": "engine:studio:escape-velocity:wicked-runes",
+    "name": "Wicked Runes",
+    "provider": "escape-velocity",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1928d7917f110edbd1a41e6b96269167.webp"
+  },
+  {
+    "identifier": "engine:studio:exoframe:riches-of-anubis",
+    "name": "Riches of Anubis",
+    "provider": "exoframe",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b5874f1e3cc0f69a112d662684667eaf.webp"
+  },
+  {
+    "identifier": "engine:studio:eye-gaming:bull-sheet",
+    "name": "BULL SHEET",
+    "provider": "eye-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1c60819e27c292b23ca9d887c3b8320b.webp"
+  },
+  {
+    "identifier": "engine:studio:fair-dinkum-games:bin-chickens",
+    "name": "Bin Chickens",
+    "provider": "fair-dinkum-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/41829904b720994b5cd67b494d177fdf.webp"
+  },
+  {
+    "identifier": "engine:studio:farseer-studios:hollow-hunt",
+    "name": "Hollow Hunt",
+    "provider": "farseer-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6cbc2a17e25d2e1a5ea9bcaf614dee97.webp"
+  },
+  {
+    "identifier": "engine:studio:fate-creations:bombo",
+    "name": "BOMBO!",
+    "provider": "fate-creations",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c9e99bedc8dd2261a1c2350af27ace89.webp"
+  },
+  {
+    "identifier": "engine:studio:fivezero:last-lance",
+    "name": "LAST LANCE",
+    "provider": "fivezero",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/164f18373fc37273b0e9db9486480850.webp"
+  },
+  {
+    "identifier": "engine:studio:fivezero:x-mass",
+    "name": "XMASS",
+    "provider": "fivezero",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2c99fc56cce337c1ab000338597722ac.webp"
+  },
+  {
+    "identifier": "engine:studio:flooerer:medusa",
+    "name": "Medusa",
+    "provider": "flooerer",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6d0baf775d079a107e9a3900afc6ba2c.webp"
+  },
+  {
+    "identifier": "engine:studio:forge-gaming:sewer-flush",
+    "name": "Sewer Flush",
+    "provider": "forge-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ff36a232a8235d624c04f141ba193c8c.webp"
+  },
+  {
+    "identifier": "engine:studio:foxforge-studios:cardboard-highness",
+    "name": "CARDBOARD HIGHNESS",
+    "provider": "foxforge-studios",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "engine:studio:foxforge-studios:sun-eater",
+    "name": "SUN EATER",
+    "provider": "foxforge-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e85c86e80630ff5ccd708c73d48da786.webp"
+  },
+  {
+    "identifier": "engine:studio:freaky-lab:raven-jarl",
+    "name": "Raven Jarl",
+    "provider": "freaky-lab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/19ee5005c7918329d63ef5c0d328dedd.webp"
+  },
+  {
+    "identifier": "engine:studio:frost-gaming:cosmic-clash-2",
+    "name": "Cosmic Clash 2",
+    "provider": "frost-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f0349df77d73935333e0782be3045439.webp"
+  },
+  {
+    "identifier": "engine:studio:fuzey-studios:barnacles-booty",
+    "name": "Barnacle's Booty",
+    "provider": "fuzey-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d9f63c45f9b31c0c968c5e0ce28a6c87.webp"
+  },
+  {
+    "identifier": "engine:studio:gaben-gaming:lich",
+    "name": "Lich",
+    "provider": "gaben-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/804d39e270d841074d539663607fea75.webp"
+  },
+  {
+    "identifier": "engine:studio:gambagaming:kodamas-tribute",
+    "name": "KODAMAS TRIBUTE",
+    "provider": "gambagaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3b1c356c076410ee307e044afb15c18f.webp"
+  },
+  {
+    "identifier": "engine:studio:genesis:anchor-drop",
+    "name": "Anchor Drop",
+    "provider": "genesis",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/38466b18231945b4a74dedf2b97e8f8d.webp"
+  },
+  {
+    "identifier": "engine:studio:gexor-games:baccarat-story",
+    "name": "Baccarat Story",
+    "provider": "gexor-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f7cc06d0abbfa3c193bdf238b5ac97db.webp"
+  },
+  {
+    "identifier": "engine:studio:gexor-games:trash-stash",
+    "name": "Trash Stash",
+    "provider": "gexor-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0ede21b2bd4844a4753d5eebee3a7d1f.webp"
+  },
+  {
+    "identifier": "engine:studio:glab:capoosta",
+    "name": "CAPOOSTA",
+    "provider": "glab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1c034cec039b2597f6b0b20019e96c10.webp"
+  },
+  {
+    "identifier": "engine:studio:glab:home-patrol",
+    "name": "Home Patrol",
+    "provider": "glab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/99bcd936be4bd21f109bbab54a4196a4.webp"
+  },
+  {
+    "identifier": "engine:studio:goblinjack:money-digger",
+    "name": "Money Digger",
+    "provider": "goblinjack",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/99ff01f58d23b4bc43421356b158e9c2.webp"
+  },
+  {
+    "identifier": "engine:studio:gold-leaf-studios:mk-ultra-mart",
+    "name": "MK-ULTRA Mart",
+    "provider": "gold-leaf-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3d045d1421c6458ad85014109e27f935.webp"
+  },
+  {
+    "identifier": "engine:studio:golos-games:basilisk-bullion",
+    "name": "Basilisk Bullion",
+    "provider": "golos-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/01f7c4ee93843c294da24f2d0f58de2c.webp"
+  },
+  {
+    "identifier": "engine:studio:golos-games:candy-devil-blast",
+    "name": "Candy Devil Blast",
+    "provider": "golos-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/43f08e0d6c8ad4e4ce02a697c49520d2.webp"
+  },
+  {
+    "identifier": "engine:studio:golos-games:gilded-lich",
+    "name": "Gilded Lich",
+    "provider": "golos-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1451e909ef73391f3f182d74d34250eb.webp"
+  },
+  {
+    "identifier": "engine:studio:golos-games:packs-of-mister-karat",
+    "name": "Packs of Mister Karat",
+    "provider": "golos-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/60225558bc7aea069f1d45df21bcf44a.webp"
+  },
+  {
+    "identifier": "engine:studio:golos-games:packs-of-noxhaven",
+    "name": "Packs of Noxhaven",
+    "provider": "golos-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/39c55325f01bf89d198bf4091be6ffa5.webp"
+  },
+  {
+    "identifier": "engine:studio:golos-games:raven-knight",
+    "name": "Raven Knight",
+    "provider": "golos-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a070ec714fe9bc3f2e12ef32e8524cbc.webp"
+  },
+  {
+    "identifier": "engine:studio:grandmas-arcade:snowed-inn",
+    "name": "Snowed Inn",
+    "provider": "grandmas-arcade",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/977f6562ed78454f701f5e9a1878bca5.webp"
+  },
+  {
+    "identifier": "engine:studio:grim-grin-studio:dum-dum",
+    "name": "DUM DUM",
+    "provider": "grim-grin-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/94710a391fd32ce5df8622c1c3b305f8.webp"
+  },
+  {
+    "identifier": "engine:studio:grim-grin-studio:holy-carp",
+    "name": "HOLY CARP",
+    "provider": "grim-grin-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8c3a7bada6c785bbffc899d607bd4e61.webp"
+  },
+  {
+    "identifier": "engine:studio:grim-grin-studio:last-station",
+    "name": "LAST STATION",
+    "provider": "grim-grin-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/caeb9d36c79ccbd375144e75f981ced7.webp"
+  },
+  {
+    "identifier": "engine:studio:ground-studio:papa-seed-packet",
+    "name": "PAPA SEED PACKET",
+    "provider": "ground-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f99dc30cbc8220fc44decd4e6b9a9f1f.webp"
+  },
+  {
+    "identifier": "engine:studio:ground-studio:tipsy-tower",
+    "name": "TIPSY TOWER",
+    "provider": "ground-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3a03c017c0446299a41b66dc02025f56.webp"
+  },
+  {
+    "identifier": "engine:studio:gunpowder-studios:rimelda",
+    "name": "Rimelda",
+    "provider": "gunpowder-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/97305efdeebca5065352f09c3cf56e04.webp"
+  },
+  {
+    "identifier": "engine:studio:halfmoon:the-cat-did-it",
+    "name": "Bad Paw Day",
+    "provider": "halfmoon",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/aa289b23f506db62b46a2c14796041c8.webp"
+  },
+  {
+    "identifier": "engine:studio:happy-tree-gaming:pond-boss",
+    "name": "Pond Boss",
+    "provider": "happy-tree-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f17a3b09a4339333286d5c3a7eb6f083.webp"
+  },
+  {
+    "identifier": "engine:studio:happypills:lava-lords",
+    "name": "Lava Lords",
+    "provider": "happypills",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/44bb53e8537f9381502ca084fa5bcacb.webp"
+  },
+  {
+    "identifier": "engine:studio:happypills:small-claws",
+    "name": "Small Claws",
+    "provider": "happypills",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a51d9be893e94e32e81e91cc9e8d61c7.webp"
+  },
+  {
+    "identifier": "engine:studio:happypills:sweet-pinata",
+    "name": "Sweet Pinata",
+    "provider": "happypills",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/abbf7e6313fa93056334c0c37b37c627.webp"
+  },
+  {
+    "identifier": "engine:studio:havoc-gaming:bad-aim",
+    "name": "Bad Aim",
+    "provider": "havoc-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/00c4c4cbe1ba3da6fc2a6ecad40d4fad.webp"
+  },
+  {
+    "identifier": "engine:studio:havox-gaming:hexvault",
+    "name": "HEXVAULT",
+    "provider": "havox-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6b98c59849549748329b2795e93723b7.webp"
+  },
+  {
+    "identifier": "engine:studio:havox-gaming:overfed",
+    "name": "OVERFED",
+    "provider": "havox-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7f4cd1cf52b445724974f7950d3aba80.webp"
+  },
+  {
+    "identifier": "engine:studio:havox-gaming:tip-included",
+    "name": "Tip Included",
+    "provider": "havox-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/61e7a5fcccd4327dec0c06697bd7c220.webp"
+  },
+  {
+    "identifier": "engine:studio:havox-gaming:tootin-n-hollerin",
+    "name": "Tootin' N' Hollerin'",
+    "provider": "havox-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3e35d259adcecb5273ddc56cf17ca3e9.webp"
+  },
+  {
+    "identifier": "engine:studio:haystack-gaming:candy-snaps",
+    "name": "Candy Snaps",
+    "provider": "haystack-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c62cc793713296d3f85ece14ea2e9695.webp"
+  },
+  {
+    "identifier": "engine:studio:hazlei-studios:the-cleaver",
+    "name": "The Cleaver",
+    "provider": "hazlei-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9d23123c127555e29d2ec6c00605716d.webp"
+  },
+  {
+    "identifier": "engine:studio:head-glitch:bits-of-blitzen",
+    "name": "Bits of Blitzen",
+    "provider": "head-glitch",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/15d1893532b2e7ade2a456956298eded.webp"
+  },
+  {
+    "identifier": "engine:studio:heatcheck:creepy-crawlers",
+    "name": "Creepy Crawlers",
+    "provider": "heatcheck",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/37d1d77c8333c762dda03c356f965061.webp"
+  },
+  {
+    "identifier": "engine:studio:heatcheck:sushi-showdown",
+    "name": "Sushi Showdown",
+    "provider": "heatcheck",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1f1c77e624e9ef80d51b1210f1eba9a7.webp"
+  },
+  {
+    "identifier": "engine:studio:heroic:hewn",
+    "name": "Hewn",
+    "provider": "heroic",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8e76ad3756d71f9f2414cc6bbaf2aa01.webp"
+  },
+  {
+    "identifier": "engine:studio:hetzner:dead-man-tidess",
+    "name": "Dead Man Tide",
+    "provider": "hetzner",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2ecf5c16fe6f49b36b9a72ffc64f0e60.webp"
+  },
+  {
+    "identifier": "engine:studio:hexhold:anu",
+    "name": "ANU",
+    "provider": "hexhold",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7941aa6a0fe99545d5287255a22ff83d.webp"
+  },
+  {
+    "identifier": "engine:studio:high-jackers:succubus-bobus",
+    "name": "Succubus Bobus",
+    "provider": "high-jackers",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/970f13fed3f8ed6a563845bdea0e6fd0.webp"
+  },
+  {
+    "identifier": "engine:studio:hit-piece:dirty-deal",
+    "name": "Dirty Deal",
+    "provider": "hit-piece",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/adb4cac73cc62dbfd489a203f39181d4.webp"
+  },
+  {
+    "identifier": "engine:studio:hotspot-gaming:bad-medicine",
+    "name": "Bad Medicine",
+    "provider": "hotspot-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9ba32818bc71a5c47cadd0eb0f06264a.webp"
+  },
+  {
+    "identifier": "engine:studio:hotspot-gaming:hells-degens",
+    "name": "Hell’s Degens",
+    "provider": "hotspot-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7ad1cea7edf5a89c2b588a981bef4d6b.webp"
+  },
+  {
+    "identifier": "engine:studio:hotspot-gaming:rest-in-grease",
+    "name": "Rest In Grease",
+    "provider": "hotspot-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1b4607853eeb1c2e9d7dcbfb8bf30dbf.webp"
+  },
+  {
+    "identifier": "engine:studio:hotspot-gaming:rock-gods",
+    "name": "Rock Gods",
+    "provider": "hotspot-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2afbdf87734d0bd6c96c6d963016db9f.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:dead-walker",
+    "name": "DEAD WALKER",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5cc583b29ca58824bbe38b517f6031e0.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:demon-sisters-2",
+    "name": "DEMON SISTERS 2",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1a0b848c0969a69b8076154ca487cb0b.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:elder-roots",
+    "name": "ELDER ROOTS",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/776aabe4cd2a8a56abf93930392e1fa9.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:grave-queen-2",
+    "name": "GRAVE QUEEN 2",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1279aa71464e680c3e37fee5c1a3740f.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:hell-swing",
+    "name": "HELL SWING",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/84e21a46176b16b889f2a951b0fef7a3.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:hell-web",
+    "name": "Hell Web",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f7a30d34baf3397a7f0be97fc2b5b17e.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:octa-bots",
+    "name": "OCTA BOTS",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/10e81bd97c806119e6b02232fc7d7810.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:organ-donor",
+    "name": "ORGAN DONOR",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/162660de16d10959c80de539c907a8f9.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:six-left-feet",
+    "name": "SIX LEFT FEET",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2e7263183ec2db3fa3042be7a17354a5.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:street-goons",
+    "name": "STREET GOONS",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5655992bf08a8db926291ed22034e0f8.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:vesper",
+    "name": "VESPER",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f83f463992dce323727c5f799374c19c.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:vipers-vow",
+    "name": "VIPERS VOW",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e22d2bad7c7d334a4d7cc16a92046a2e.webp"
+  },
+  {
+    "identifier": "engine:studio:hustlehouse:zombie-buffet",
+    "name": "ZOMBIE BUFFET",
+    "provider": "hustlehouse",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/59f902891ea3edcca2c755959ef4400d.webp"
+  },
+  {
+    "identifier": "engine:studio:hyperdrop:redroar",
+    "name": "Redroar",
+    "provider": "hyperdrop",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3ffec8a0bb15a65812ac02b42ea72baa.webp"
+  },
+  {
+    "identifier": "engine:studio:hyperion:wendigo-moon",
+    "name": "Wendigo Moon",
+    "provider": "hyperion",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b43111d9585afc2a28d9efdd9231d6f0.webp"
+  },
+  {
+    "identifier": "engine:studio:ign:scuba-bear",
+    "name": "Scuba Bear",
+    "provider": "ign",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/67da403c40b70a77e956f674d4d7931a.webp"
+  },
+  {
+    "identifier": "engine:studio:infinity-labs:calamity",
+    "name": "Calamity",
+    "provider": "infinity-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/07623b6338c78359e15fdd0679c69eea.webp"
+  },
+  {
+    "identifier": "engine:studio:insane-play:fangs-of-noon",
+    "name": "Fangs of Noon",
+    "provider": "insane-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/04277947df758aed7f3d3872f888cb2e.webp"
+  },
+  {
+    "identifier": "engine:studio:intervention:money-pit",
+    "name": "Money Pit",
+    "provider": "intervention",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4ca6cec309bee8512f0f4b178818c4b2.webp"
+  },
+  {
+    "identifier": "engine:studio:ironhowl-studios:ghost-wash",
+    "name": "Ghost Wash",
+    "provider": "ironhowl-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5d2d88bfcd9267dc6836b8643f86e2e1.webp"
+  },
+  {
+    "identifier": "engine:studio:joy-quest:blood-arena",
+    "name": "Blood Arena",
+    "provider": "joy-quest",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/44dc5824aa6bd2fe14ffc99e14aec090.webp"
+  },
+  {
+    "identifier": "engine:studio:kanava-interactive:meowgic",
+    "name": "Meowgic",
+    "provider": "kanava-interactive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/619525d770b6c2151bd07472ef49d435.webp"
+  },
+  {
+    "identifier": "engine:studio:keyframe-gaming:gladius-clash",
+    "name": "Gladius Clash",
+    "provider": "keyframe-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/43335689d4290d19d68b9e208895eb8c.webp"
+  },
+  {
+    "identifier": "engine:studio:kikirika:inkbeards-bounty",
+    "name": "Inkbeard's Bounty",
+    "provider": "kikirika",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/109306de8f9452181c76f454cbaccd11.webp"
+  },
+  {
+    "identifier": "engine:studio:kikirika:welcome-to-plague-wick",
+    "name": "Welcome to Plague wick",
+    "provider": "kikirika",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ae34be092b20611d356cca0d29c15bef.webp"
+  },
+  {
+    "identifier": "engine:studio:killswitch:miss-spell",
+    "name": "MISS SPELL",
+    "provider": "killswitch",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5d49da490ea096ef8c40e3689f53d163.webp"
+  },
+  {
+    "identifier": "engine:studio:killswitch:unicorny",
+    "name": "UNICORNY",
+    "provider": "killswitch",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9838987c03ff69bf325a2d5275e4f84b.webp"
+  },
+  {
+    "identifier": "engine:studio:kiwii:sundown-siren",
+    "name": "Sundown Siren",
+    "provider": "kiwii",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/30f872cbd45493e6367d697ea1e12c48.webp"
+  },
+  {
+    "identifier": "engine:studio:knockout-labs:jelly-gnome",
+    "name": "Jelly Gnome",
+    "provider": "knockout-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b30c21b8624e3717a3e0802e33e74e76.webp"
+  },
+  {
+    "identifier": "engine:studio:lamoard:eclips-of-death",
+    "name": "Eclips of Death",
+    "provider": "lamoard",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8ec563ec2feeed1a87ea0a3b71272975.webp"
+  },
+  {
+    "identifier": "engine:studio:larpstudios:cookies-and-milf",
+    "name": "Cookies and Milf",
+    "provider": "larpstudios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ec559a49ae1acbea21eea0ae26d6b298.webp"
+  },
+  {
+    "identifier": "engine:studio:laser-pvp:alone-for-christmas",
+    "name": "ALONE FOR CHRISTMAS",
+    "provider": "laser-pvp",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f1020d3fed6eda5036d24e82a8765c79.webp"
+  },
+  {
+    "identifier": "engine:studio:lazy-pig-games:pig-out",
+    "name": "Pig Out",
+    "provider": "lazy-pig-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e923d0b166c69f360226dcc7752b65b0.webp"
+  },
+  {
+    "identifier": "engine:studio:lega:plinko-2-winter",
+    "name": "PLINKO 2 : WINTER",
+    "provider": "lega",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c45da74929373ccdcd3fdaa6d920a424.webp"
+  },
+  {
+    "identifier": "engine:studio:loosescrew-studios:balls-out",
+    "name": "Balls Out",
+    "provider": "loosescrew-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d06897f877bc12547d290ec60b8393ce.webp"
+  },
+  {
+    "identifier": "engine:studio:lotors:caged-sins",
+    "name": "CAGED SINS",
+    "provider": "lotors",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c6fffac46e03bbf500d971824483883e.webp"
+  },
+  {
+    "identifier": "engine:studio:lotors:lightning-sovereign",
+    "name": "Lightning Sovereign",
+    "provider": "lotors",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d2c6e710261f3be7825be29e9a920deb.webp"
+  },
+  {
+    "identifier": "engine:studio:lt-studios:the-map",
+    "name": "The Map",
+    "provider": "lt-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/10469e07d9b6dcee522f913750d43da9.webp"
+  },
+  {
+    "identifier": "engine:studio:lucid-gaming:ski-zone",
+    "name": "Ski Zone",
+    "provider": "lucid-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5662fc87b7e7a3f9bfa13c91a13ac33e.webp"
+  },
+  {
+    "identifier": "engine:studio:lucky-bastards-studio:that-doesn-t-add-up",
+    "name": "That Doesn't Add Up",
+    "provider": "lucky-bastards-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d6c29bc7de276d369e28633c27a4f805.webp"
+  },
+  {
+    "identifier": "engine:studio:lucky-labs:royal-greed",
+    "name": "Royal Greed",
+    "provider": "lucky-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c8c9ac068933adff914cc14e37574190.webp"
+  },
+  {
+    "identifier": "engine:studio:lucky-ruckus:invisible",
+    "name": "Invisible",
+    "provider": "lucky-ruckus",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/85d52cd79bf9f407799d17c8ed02b65f.webp"
+  },
+  {
+    "identifier": "engine:studio:lunch-money:hoho-boom",
+    "name": "HoHo BooM",
+    "provider": "lunch-money",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b9d2fb6cd9d046347f14a7efdcf92719.webp"
+  },
+  {
+    "identifier": "engine:studio:lunch-money:katana-frost",
+    "name": "Katana Frost",
+    "provider": "lunch-money",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6e820217c3b2b297dcf49e9333809f3c.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:carny-vore",
+    "name": "Carny Vore",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8ce6e3866580fe9c4065aa23b01c971f.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:checked-out",
+    "name": "Checked Out",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3495abc690dab843b461d778e1025791.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:chopped-liver",
+    "name": "Chopped Liver",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/381af6ca77a67a7448e97a254191caa3.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:dead-quiet",
+    "name": "Dead Quiet",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/51fa78d3c55a0927a81f95a7bad4ad44.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:double-wide",
+    "name": "Double Wide",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bf3987a3a117112da5d80f67f200a2e0.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:load-bearing",
+    "name": "Load Bearing",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c083cf08dd26d29e548a7d9917d00ff5.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:nobodys-home",
+    "name": "Nobodys Home",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/09b1e35221f2b44a520e3f9b5b803724.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:open-casket",
+    "name": "Open Casket",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/324fc5b3fa6a28c7541d02d4dde376f8.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:sawn-in-half",
+    "name": "Sawn In Half",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3199578fffed90e329b8c38692e42cad.webp"
+  },
+  {
+    "identifier": "engine:studio:mad-mammoth-labs:snow-way-in-hail",
+    "name": "Snow Way In Hail",
+    "provider": "mad-mammoth-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d732974a28042343652aa9173e1ccc77.webp"
+  },
+  {
+    "identifier": "engine:studio:major-play:mummy-quack",
+    "name": "Mummy Quack",
+    "provider": "major-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1e630097e440bdfa8713b6a015703e40.webp"
+  },
+  {
+    "identifier": "engine:studio:major-play:rune-foundry",
+    "name": "Rune Foundry",
+    "provider": "major-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/89644e7f1ff42773c823a308712d05eb.webp"
+  },
+  {
+    "identifier": "engine:studio:major-play:santa-xl",
+    "name": "Santa XL",
+    "provider": "major-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5a970f7b6440f562f4a33ea2d1166e44.webp"
+  },
+  {
+    "identifier": "engine:studio:mapogep:zebra-zookeeper",
+    "name": "Zebra Zookeeper",
+    "provider": "mapogep",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/891a423e0985380e15f6e64b356a635e.webp"
+  },
+  {
+    "identifier": "engine:studio:mazalgames:ufo-plinkball",
+    "name": "Ufo Plinkball",
+    "provider": "mazalgames",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/81c0251c9ada347babe1d3050b064cd6.webp"
+  },
+  {
+    "identifier": "engine:studio:memory-lane:candy-rain-1k",
+    "name": "Candy Rain 1K",
+    "provider": "memory-lane",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/627ef9297cfa6ae674e22b3e2a7a3585.webp"
+  },
+  {
+    "identifier": "engine:studio:memory-lane:frosty-multi",
+    "name": "Frosty Multi",
+    "provider": "memory-lane",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b860384a353f7b0e4a5e1a7244b94ad3.webp"
+  },
+  {
+    "identifier": "engine:studio:memory-lane:valkyrie",
+    "name": "Valk 100K",
+    "provider": "memory-lane",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f07cee2d39bd40d23dae974d48484030.webp"
+  },
+  {
+    "identifier": "engine:studio:mercy-labs:charged-up",
+    "name": "Charged Up",
+    "provider": "mercy-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4db4c5d22fe18dea0ca416f19d3bc722.webp"
+  },
+  {
+    "identifier": "engine:studio:mercy-labs:jingle-junkies",
+    "name": "Jingle Junkies",
+    "provider": "mercy-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d171a0391d061b079bd9d55854e86130.webp"
+  },
+  {
+    "identifier": "engine:studio:mercy-labs:naughty-elf",
+    "name": "Naughty elf",
+    "provider": "mercy-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/25c180ccc615aadc44554d3bdcc704e3.webp"
+  },
+  {
+    "identifier": "engine:studio:mercy-labs:unholy-list",
+    "name": "Unholy List",
+    "provider": "mercy-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/03fa34af400fe0f4a95f173a68c951a3.webp"
+  },
+  {
+    "identifier": "engine:studio:minewin:bad-santa",
+    "name": "SANTABRINE",
+    "provider": "minewin",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0127f2d41482b5f0b7025f4319587a1b.webp"
+  },
+  {
+    "identifier": "engine:studio:minewin:mine-scratch",
+    "name": "MINE SCRATCH",
+    "provider": "minewin",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ae1d72edd99f76d0aaf81161778a0df5.webp"
+  },
+  {
+    "identifier": "engine:studio:moonez:plinko-orbit",
+    "name": "Plinko Orbit",
+    "provider": "moonez",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/edb283b05e98853db232018c026e8874.webp"
+  },
+  {
+    "identifier": "engine:studio:moonjaw-studios:bloodglass",
+    "name": "Bloodglass",
+    "provider": "moonjaw-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/955e91c5b6707b001dfb71e7f64878f3.webp"
+  },
+  {
+    "identifier": "engine:studio:moonjaw-studios:hex-shooter",
+    "name": "Hex Shooter",
+    "provider": "moonjaw-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b380d145090f0b7a68993fdb3fa41fdf.webp"
+  },
+  {
+    "identifier": "engine:studio:mvp1337:london-killer",
+    "name": "London Killer",
+    "provider": "mvp1337",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5feb8e6256d6b2f1e2b035b6c94f11ec.webp"
+  },
+  {
+    "identifier": "engine:studio:neo-studios:sunset-rider",
+    "name": "Sunset Rider",
+    "provider": "neo-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/56aec2d609f9d0e9feeb8b3d9101fab9.webp"
+  },
+  {
+    "identifier": "engine:studio:neva:midnight-bites",
+    "name": "Midnight Bites",
+    "provider": "neva",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/aa81a0ca38cd8ba78b292a0766fbd502.webp"
+  },
+  {
+    "identifier": "engine:studio:nightpackstudios:witch-doctor",
+    "name": "Witch Doctor",
+    "provider": "nightpackstudios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fd9e817368d5c7398d43db66a30d7d9c.webp"
+  },
+  {
+    "identifier": "engine:studio:nila-gaming:bomboclock",
+    "name": "Bomboclock",
+    "provider": "nila-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/cf296320e55cb6662016a1bf99bf9efc.webp"
+  },
+  {
+    "identifier": "engine:studio:nitro-gaming:thronwake",
+    "name": "Thronwake",
+    "provider": "nitro-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c18194903788020cc9f4b4fa99c53a47.webp"
+  },
+  {
+    "identifier": "engine:studio:nofilterstudios:pearl-plunder",
+    "name": "Pearl Plunder",
+    "provider": "nofilterstudios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/20df9647b9e69d3df798bbf16e883fb7.webp"
+  },
+  {
+    "identifier": "engine:studio:nord-gaming:moneyopoly-xmas",
+    "name": "Moneyopoly XMas",
+    "provider": "nord-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1a70f4bfafbde2fda4e692c37628f5c0.webp"
+  },
+  {
+    "identifier": "engine:studio:novahex-games:hot-buns",
+    "name": "Hot Buns",
+    "provider": "novahex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/923d58968efa1a5110345e1746ce1214.webp"
+  },
+  {
+    "identifier": "engine:studio:noydea:wendigo",
+    "name": "Wendigo",
+    "provider": "noydea",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/82572268e5fed8aed43d72d351c53ee1.webp"
+  },
+  {
+    "identifier": "engine:studio:obscure-studio:grinch-stole-christmas",
+    "name": "Grinch Stole Christmas",
+    "provider": "obscure-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/14dfd4e75457ea6639f678b1204acc78.webp"
+  },
+  {
+    "identifier": "engine:studio:obscure-studio:santa-on-the-way",
+    "name": "Santa On The Way",
+    "provider": "obscure-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e9fa414e0c6d2700274477588663615e.webp"
+  },
+  {
+    "identifier": "engine:studio:obscure-studio:santa-production-line",
+    "name": "Santa Production Line",
+    "provider": "obscure-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4d393411234fc0aa14090055ce4cefc2.webp"
+  },
+  {
+    "identifier": "engine:studio:octalabs:bun-santa",
+    "name": "Bun Santa",
+    "provider": "octalabs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9333ff044d01b5a6b2a4e44c78c40ea3.webp"
+  },
+  {
+    "identifier": "engine:studio:oddsocketstudio:extra-butter",
+    "name": "Extra Butter",
+    "provider": "oddsocketstudio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4c737b2217af0b74cf4d5399dde3f5cb.webp"
+  },
+  {
+    "identifier": "engine:studio:oddwin-studios:big-big-bang",
+    "name": "BIG BIG BANG",
+    "provider": "oddwin-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2226d850604a735e8bf41567150191a4.webp"
+  },
+  {
+    "identifier": "engine:studio:offline-studios:cushion-impossible",
+    "name": "Cushion Impossible",
+    "provider": "offline-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/216e6d032f41f13b849df1bb59306086.webp"
+  },
+  {
+    "identifier": "engine:studio:olimp:alien-dude-100k",
+    "name": "Alien Dude 100k",
+    "provider": "olimp",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9510cf046cc74ce1ecdd0206a4090baa.webp"
+  },
+  {
+    "identifier": "engine:studio:one-man-studio:fury-unbound",
+    "name": "Fury Unbound",
+    "provider": "one-man-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b303bf5fb7bfe983eba86e9c832e512c.webp"
+  },
+  {
+    "identifier": "engine:studio:one-man-studio:venom-bloom",
+    "name": "Venom Bloom",
+    "provider": "one-man-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/98d43215f54bd8ab51ba56ba44339381.webp"
+  },
+  {
+    "identifier": "engine:studio:one-more-studios:hell-spell",
+    "name": "Hell Spell",
+    "provider": "one-more-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1d47ea79b08489a8e6e24ae65457f11e.webp"
+  },
+  {
+    "identifier": "engine:studio:onespin:the-dark-mathematician",
+    "name": "The Dark Mathematician",
+    "provider": "onespin",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/722b68fe00726465d24ccc0fdf6d0dd2.webp"
+  },
+  {
+    "identifier": "engine:studio:paco-21:apecunia",
+    "name": "Apecunia",
+    "provider": "paco-21",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d57fb9005f0681e956fac7ba34a76b11.webp"
+  },
+  {
+    "identifier": "engine:studio:pancake-studios:crusher-bay",
+    "name": "Crusher Bay",
+    "provider": "pancake-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/54fcf8532cedf877e16c0b35ee6cf5e1.webp"
+  },
+  {
+    "identifier": "engine:studio:papaya-play:balkangrad",
+    "name": "Balkangrad",
+    "provider": "papaya-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8e8b63d70767248e3e6a9eb55f35abd9.webp"
+  },
+  {
+    "identifier": "engine:studio:papaya-play:gymbecile",
+    "name": "Gymbecile",
+    "provider": "papaya-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b78ad853c0a3c882758e161f8e8297c2.webp"
+  },
+  {
+    "identifier": "engine:studio:payline:fluffy-spells",
+    "name": "FLUFFY SPELLS",
+    "provider": "payline",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7dc42f7fb72b2a41b86f139c0a27943e.webp"
+  },
+  {
+    "identifier": "engine:studio:payline:grumpygifts",
+    "name": "GRUMPY GIFTS",
+    "provider": "payline",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/888165a0ba27c1a70afab532dbb28b15.webp"
+  },
+  {
+    "identifier": "engine:studio:payline:inkfinite-deep",
+    "name": "INKFINITE DEEP",
+    "provider": "payline",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bacca76b5bdd008780b5dea062152ce3.webp"
+  },
+  {
+    "identifier": "engine:studio:peach-studios:headless",
+    "name": "HEADLESS",
+    "provider": "peach-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fc7bf4ed10e21a147fb1284e3dd6b432.webp"
+  },
+  {
+    "identifier": "engine:studio:pecorino-gaming:limp",
+    "name": "Limp",
+    "provider": "pecorino-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/968e7e4eef68c447b8608936511ae1d1.webp"
+  },
+  {
+    "identifier": "engine:studio:phantom-interactive:chop-shop",
+    "name": "Chop Shop",
+    "provider": "phantom-interactive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/30679d2c60378e5fbd428de46f745a3b.webp"
+  },
+  {
+    "identifier": "engine:studio:phantom-interactive:gumball-guards",
+    "name": "Gumball Guards",
+    "provider": "phantom-interactive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bee28079a0bd2b31e2bd67d71f066ef8.webp"
+  },
+  {
+    "identifier": "engine:studio:phantom-interactive:legend-of-talos",
+    "name": "Legend of Talos",
+    "provider": "phantom-interactive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/023ec08e87d2dd545dac3825bc256aa2.webp"
+  },
+  {
+    "identifier": "engine:studio:phantom-interactive:norse-code",
+    "name": "Norse Code",
+    "provider": "phantom-interactive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6d6bc1128f14e4a4b90e1fe1b63740c8.webp"
+  },
+  {
+    "identifier": "engine:studio:phantom-interactive:thousand-steps",
+    "name": "Thousand Steps",
+    "provider": "phantom-interactive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f8ca2ed82037f0145d24827c34b006e2.webp"
+  },
+  {
+    "identifier": "engine:studio:phantom-interactive:wild-surge",
+    "name": "Wild Surge",
+    "provider": "phantom-interactive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3990ee394ae7b746cbbf8d28592772b7.webp"
+  },
+  {
+    "identifier": "engine:studio:pickles:eddie-deals",
+    "name": "Eddie Deals",
+    "provider": "pickles",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bf2e2270ca36a03aeada14a59dc02b35.webp"
+  },
+  {
+    "identifier": "engine:studio:playmint-studios:blurry-face",
+    "name": "Blurry Face",
+    "provider": "playmint-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7df1cfed3f35292afd582a4acc65856a.webp"
+  },
+  {
+    "identifier": "engine:studio:pocket-play:banquest",
+    "name": "Banquest",
+    "provider": "pocket-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f24d63065b56fc92b91d5d8259889a4b.webp"
+  },
+  {
+    "identifier": "engine:studio:pocket-play:hoardling",
+    "name": "Hoardling",
+    "provider": "pocket-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9b071f5c8fe28da0bef0bca5945db429.webp"
+  },
+  {
+    "identifier": "engine:studio:pocket-play:joke-s-on-you",
+    "name": "Joke's on You",
+    "provider": "pocket-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e9293e32bcf6121975ccc18b1ca760c9.webp"
+  },
+  {
+    "identifier": "engine:studio:pocket-play:out-of-pocket",
+    "name": "Out of Pocket",
+    "provider": "pocket-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e06df547aa2d47371b762cc8e7cc7d42.webp"
+  },
+  {
+    "identifier": "engine:studio:pocket-play:over-the-moon",
+    "name": "Over The Moon",
+    "provider": "pocket-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/da4392653610e2aa0d3ad4f2d3121a98.webp"
+  },
+  {
+    "identifier": "engine:studio:pocket-play:rocket-science",
+    "name": "Rocket Science",
+    "provider": "pocket-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6d23332c927df3e7296dd187db7ab094.webp"
+  },
+  {
+    "identifier": "engine:studio:ponygang:curl-to-kill",
+    "name": "Curl to Kill",
+    "provider": "ponygang",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0f66a20ce42f8d9253c7bfc7f5d67fe7.webp"
+  },
+  {
+    "identifier": "engine:studio:ponygang:death-knight",
+    "name": "Bloodseal Reaper",
+    "provider": "ponygang",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6f6b5ab8b946aaeb9eb6da9703c62298.webp"
+  },
+  {
+    "identifier": "engine:studio:ponygang:pony-corn",
+    "name": "PONY CORN",
+    "provider": "ponygang",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/42becdf96f46592c6876e5342e5659c5.webp"
+  },
+  {
+    "identifier": "engine:studio:pop-up-gaming:pop-up-hollow-earth",
+    "name": "POP UP HOLLOW EARTH",
+    "provider": "pop-up-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3118b39c3085b978a35aa5a0a99c69ec.webp"
+  },
+  {
+    "identifier": "engine:studio:poppin:croc-rocket",
+    "name": "Croc Rocket",
+    "provider": "poppin",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3f8e2048502ac1cdc15eda733e1478d4.webp"
+  },
+  {
+    "identifier": "engine:studio:portals:aurora-forge",
+    "name": "AURORA FORGE",
+    "provider": "portals",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9e3cc09f1b6f077ea8edcc847fbf0eb3.webp"
+  },
+  {
+    "identifier": "engine:studio:portals:bite-club",
+    "name": "BITE CLUB",
+    "provider": "portals",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c53e653a3a9f7ebdbd53188dfd62923d.webp"
+  },
+  {
+    "identifier": "engine:studio:portals:zombie-disco",
+    "name": "ZOMBIE DISCO",
+    "provider": "portals",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ecc2a73fdb960fb27d8734b347dca1e1.webp"
+  },
+  {
+    "identifier": "engine:studio:powershell:road-hogs",
+    "name": "Road Hogs",
+    "provider": "powershell",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/574bbd179b4248a04178f3ee28f78a7c.webp"
+  },
+  {
+    "identifier": "engine:studio:ppbizon:sabletide-archive",
+    "name": "Sabletide Archive",
+    "provider": "ppbizon",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ca521e33c37a131ccf9d6384172ff8c7.webp"
+  },
+  {
+    "identifier": "engine:studio:priisme:gulp",
+    "name": "GULP!",
+    "provider": "priisme",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0a02a79915c9a3711cd3cd8254970f47.webp"
+  },
+  {
+    "identifier": "engine:studio:probably-fair-gaming:loan-me",
+    "name": "Loan Me",
+    "provider": "probably-fair-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f19a0737ce137530cf0b1a73826faf31.webp"
+  },
+  {
+    "identifier": "engine:studio:project-panic:midnight-harvest",
+    "name": "Midnight Harvest",
+    "provider": "project-panic",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/199a864a669eb98ded04538c50b45450.webp"
+  },
+  {
+    "identifier": "engine:studio:project-panic:the-dead-drop-double-up",
+    "name": "The Dead Drop: Double Up",
+    "provider": "project-panic",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/af30affc2637cd4689f1e5f225a8310c.webp"
+  },
+  {
+    "identifier": "engine:studio:project-panic:three-slithering-snakes",
+    "name": "Three Slithering Snakes",
+    "provider": "project-panic",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5e88b912bb4bedfff5fb8f5297558a22.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:antlerdash",
+    "name": "ANTLERDASH",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a6d092e18e1a15a89287c4d4c37a2c31.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:axemirth",
+    "name": "AXEMIRTH",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ecad73dac5e93ea456bbb4e42d6dbb13.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:coilspire",
+    "name": "COILSPIRE",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/28ee79efbf1a2243616b99b7034d314a.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:cometdome",
+    "name": "COMETDOME",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6f9ecfbb61815f2beb4d72bd23c70a45.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:cupolark",
+    "name": "CUPOLARK",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4d60b5b69aad6f2f2a00f1f2aa998be4.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:fjordglint",
+    "name": "FJORDGLINT",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a8a5bd34a30577d95718ddf34af6c18d.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:glimmercap",
+    "name": "GLIMMERCAP",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6296abdd6484bf57255ee735a0c2d534.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:globewright",
+    "name": "GLOBEWRIGHT",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/39cc04181fc6f3634bbc0752de924d6e.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:hatsupurr",
+    "name": "HATSUPURR",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d0067964c0e6003ae37f770028e83fb7.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:kindlecrest",
+    "name": "KINDLECREST",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b217bd027bfa81ac082f010468f4ab9b.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:ribbonrail",
+    "name": "RIBBONRAIL",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ba343a940b4e4fc618a02c259b610ccc.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:rimetrill",
+    "name": "RIMETRILL",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/29ce454607a5256ff2844f7652015294.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:roofbloom",
+    "name": "ROOFBLOOM",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a8e9f7e0f0c4be7c66143b5b6f600d7b.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:shoalhymn",
+    "name": "SHOALHYMN",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ca76ef37bcdb2a7e6166b000e37373b6.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:skydrum",
+    "name": "SKYDRUM",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6c5f9be14fad5a11287ccd412166f7e0.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:snugstrike",
+    "name": "SNUGSTRIKE",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4599f72896649502548c728fccc839b2.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:strobevox",
+    "name": "STROBEVOX",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4c2b275b03e0627c4aae0eeb63cb1429.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:tasselwyrm",
+    "name": "TASSELWYRM",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bc6ec24f9536a5abb9d9b2b51c2d8c01.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:teremglow",
+    "name": "TEREMGLOW",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d45ff53b6892d474776a6ef005d11fa0.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:volleydrift",
+    "name": "VOLLEYDRIFT",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7a8267ee4219335a5f3ee1ae3814d3aa.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:wave-wish",
+    "name": "WAVE WISH",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8e5533dd5549a8a605e3737bf1ae397f.webp"
+  },
+  {
+    "identifier": "engine:studio:pupool-play:whistlepeak",
+    "name": "WHISTLEPEAK",
+    "provider": "pupool-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b65885e27071a1c64d3d00370d02cab4.webp"
+  },
+  {
+    "identifier": "engine:studio:quackstage-games:swannabe",
+    "name": "SWANNABE",
+    "provider": "quackstage-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c0afe0e2df1a6b51267c10f294d6412e.webp"
+  },
+  {
+    "identifier": "engine:studio:quirkworks:bonus-hunt",
+    "name": "Bonus Hunt",
+    "provider": "quirkworks",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/de29a15b41113bd0c7f021b30cf81a18.webp"
+  },
+  {
+    "identifier": "engine:studio:quirkworks:nobody-runs-better",
+    "name": "Nobody Runs Better",
+    "provider": "quirkworks",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/77d1dd2a16138b84882f23379d417290.webp"
+  },
+  {
+    "identifier": "engine:studio:rainfall-gaming:alien-squad",
+    "name": "Alien Squad",
+    "provider": "rainfall-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a072e821be99b7c35b48cdf80372edbe.webp"
+  },
+  {
+    "identifier": "engine:studio:rainfall-gaming:dice-fever",
+    "name": "Dice Fever",
+    "provider": "rainfall-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1555260ec90dadf6174aa7b549cd5c2c.webp"
+  },
+  {
+    "identifier": "engine:studio:rara-gaming:hollow-frost",
+    "name": "Hollow Frost",
+    "provider": "rara-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2decfb524a0cd0b63615dae5924844a3.webp"
+  },
+  {
+    "identifier": "engine:studio:rara-gaming:sky-duel",
+    "name": "Sky Duel",
+    "provider": "rara-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/59e31bbcf62b2579ea6b3cdcbd649203.webp"
+  },
+  {
+    "identifier": "engine:studio:reckless:capn-jacks-treasures",
+    "name": "Capn Jacks Treasures",
+    "provider": "reckless",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9236786929910c29c0e4bff09b9bb8b2.webp"
+  },
+  {
+    "identifier": "engine:studio:red-comet:molotov-madman",
+    "name": "Molotov Madman",
+    "provider": "red-comet",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ee5b2ffbfbf49065b03d466f5690a344.webp"
+  },
+  {
+    "identifier": "engine:studio:remote-play:gutter-crew",
+    "name": "Gutter Crew",
+    "provider": "remote-play",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5c88fa48b185066af766c73ddd0a7abb.webp"
+  },
+  {
+    "identifier": "engine:studio:replay-gaming:rat-haze",
+    "name": "Rat Haze",
+    "provider": "replay-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f3864bfca6ef1ba8506bf36b51f35244.webp"
+  },
+  {
+    "identifier": "engine:studio:richfella:nothing-stays-buried",
+    "name": "Nothing Stays Buried",
+    "provider": "richfella",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6c367a5688ebe221e08b9a0b76845600.webp"
+  },
+  {
+    "identifier": "engine:studio:rivetshift:fang-forge",
+    "name": "Fang Forge",
+    "provider": "rivetshift",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/97d2495e7d7c49a0561ec3930e3869b9.webp"
+  },
+  {
+    "identifier": "engine:studio:rivetshift:ho-ho-harder",
+    "name": "Ho Ho Harder",
+    "provider": "rivetshift",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fd8e34e6caa67b97ab80988efa26a9c1.webp"
+  },
+  {
+    "identifier": "engine:studio:rivetshift:jingle-balls",
+    "name": "Jingle Balls",
+    "provider": "rivetshift",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6f03fc2ce678dc01a2413424f68fa4d3.webp"
+  },
+  {
+    "identifier": "engine:studio:rocboys-studios:hand-of-hades",
+    "name": "Hand of Hades",
+    "provider": "rocboys-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/893357403ceae071cb7ae99c8b2077b3.webp"
+  },
+  {
+    "identifier": "engine:studio:royalspins:carrot-king",
+    "name": "Carrot Crown",
+    "provider": "royalspins",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d00c023e6213c82feca04e0ee6aa3d39.webp"
+  },
+  {
+    "identifier": "engine:studio:royalspins:elf-pranks",
+    "name": "Elf Pranks",
+    "provider": "royalspins",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fde6a0cf6050f83b2e585d7767217930.webp"
+  },
+  {
+    "identifier": "engine:studio:royalspins:sumo-panda",
+    "name": "Sumo Panda",
+    "provider": "royalspins",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ad3825096ba8ca6a1cc74c990e22e553.webp"
+  },
+  {
+    "identifier": "engine:studio:rubberhose-games:closed-stacks",
+    "name": "Closed Stacks",
+    "provider": "rubberhose-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/696fe198c3d3df10f615545be8dd0982.webp"
+  },
+  {
+    "identifier": "engine:studio:rubberhose-games:scarlet-exhibit",
+    "name": "Scarlet Exhibit",
+    "provider": "rubberhose-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4f27509b035eed19e0b97e1bafd0ef87.webp"
+  },
+  {
+    "identifier": "engine:studio:rubygaming:cookie-claus",
+    "name": "Cookie Claus",
+    "provider": "rubygaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3ab3f86c5ec6d6cc9cefbb5eff1c1e21.webp"
+  },
+  {
+    "identifier": "engine:studio:rubygaming:forge-fever",
+    "name": "Forge Fever",
+    "provider": "rubygaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/391421dde3f2567d28c0b188dc19d25e.webp"
+  },
+  {
+    "identifier": "engine:studio:s3i-interactive:jinxo",
+    "name": "Jinxo",
+    "provider": "s3i-interactive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d633aa980f746c62b85a2a51e093c0cf.webp"
+  },
+  {
+    "identifier": "engine:studio:sabotage-studio:three-jumping-jellies",
+    "name": "Three Jumping Jellies",
+    "provider": "sabotage-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/310f8934e4952b8c12502220174e2715.webp"
+  },
+  {
+    "identifier": "engine:studio:scaldhart:wardens-wrath",
+    "name": "Wardens Wrath",
+    "provider": "scaldhart",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6edd4aed517fa267be707bfc0c1d96b9.webp"
+  },
+  {
+    "identifier": "engine:studio:scorched-studios:gustmund",
+    "name": "Gustmund",
+    "provider": "scorched-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2da55af560d123f385748618aa3334e8.webp"
+  },
+  {
+    "identifier": "engine:studio:scumbag-studios:scumbag-tacos-2",
+    "name": "Scumbag Tacos 2: Backyard Bender",
+    "provider": "scumbag-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f59d5382a51ebe376b9cbe2a1608a438.webp"
+  },
+  {
+    "identifier": "engine:studio:sevenstudiosio:boats",
+    "name": "Boats!",
+    "provider": "sevenstudiosio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/36a3ad23fb786395825094c733ec1007.webp"
+  },
+  {
+    "identifier": "engine:studio:sevenstudiosio:to-the-cleaners",
+    "name": "To The Cleaners",
+    "provider": "sevenstudiosio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/506fda9214e3596d0916e8743b1f8478.webp"
+  },
+  {
+    "identifier": "engine:studio:shadduction:dumped",
+    "name": "DUMPED",
+    "provider": "shadduction",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fac42a2d435499c42c4098ee3de4e835.webp"
+  },
+  {
+    "identifier": "engine:studio:shift-gaming:yeti-spa",
+    "name": "Yeti Spa",
+    "provider": "shift-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/cfae440dd52d2979c9dbc75dfae4ee1a.webp"
+  },
+  {
+    "identifier": "engine:studio:shortcut-gaming:hold-your-cows",
+    "name": "Hold Your Cows",
+    "provider": "shortcut-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/cf905320ec15870e8feef102f1a45fb7.webp"
+  },
+  {
+    "identifier": "engine:studio:silver-stars:fangfrenzy",
+    "name": "FangFrenzy",
+    "provider": "silver-stars",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2e97910245675fa926be2f232c31f241.webp"
+  },
+  {
+    "identifier": "engine:studio:silver-stars:midnightbloom",
+    "name": "MidnightBloom",
+    "provider": "silver-stars",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f33d29d75567ceae5681c37ada6ac55e.webp"
+  },
+  {
+    "identifier": "engine:studio:skrylab:emberglass",
+    "name": "Ember Glass",
+    "provider": "skrylab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/01d561740af0ea53c8f1fa33545cda5d.webp"
+  },
+  {
+    "identifier": "engine:studio:skrylab:felon",
+    "name": "Felon",
+    "provider": "skrylab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3a57971e10d85250f0eeb6bcda6a104a.webp"
+  },
+  {
+    "identifier": "engine:studio:skrylab:mushroom-forest",
+    "name": "Mushroom Forest",
+    "provider": "skrylab",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/914f804e29d78f27765df8b87fc6d114.webp"
+  },
+  {
+    "identifier": "engine:studio:slash:baddie-heist",
+    "name": "Baddie Heist",
+    "provider": "slash",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5a6a67af5d2bbb1e621669e3f19638aa.webp"
+  },
+  {
+    "identifier": "engine:studio:slash:last-stop-limbo",
+    "name": "Last Stop Limbo",
+    "provider": "slash",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/90cd938ff635e788bec98ec17e3ac702.webp"
+  },
+  {
+    "identifier": "engine:studio:slash:oxblood",
+    "name": "Oxblood",
+    "provider": "slash",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/49e2588065ec75729f52b3c7ccfd690b.webp"
+  },
+  {
+    "identifier": "engine:studio:slash:roach-rumble",
+    "name": "Roach Rumble",
+    "provider": "slash",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7f33cedfb2815d730f19bce08ed59855.webp"
+  },
+  {
+    "identifier": "engine:studio:slash:shred-heads",
+    "name": "Shred Heads",
+    "provider": "slash",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/114189217ff368cf0c159923d97e5819.webp"
+  },
+  {
+    "identifier": "engine:studio:slotica:blackjack-multiplier",
+    "name": "Blackjack Multiplier",
+    "provider": "slotica",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3fd00cbd4db64d4869bf8fd86bf86f9a.webp"
+  },
+  {
+    "identifier": "engine:studio:smallprint:checked-twice",
+    "name": "Checked Twice",
+    "provider": "smallprint",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/068441b524922a22824ecb96e6072a21.webp"
+  },
+  {
+    "identifier": "engine:studio:snooze-labs:beware-of-tank",
+    "name": "Beware of Tank",
+    "provider": "snooze-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bbc4abd339371ac6193d07f5f6cbf34c.webp"
+  },
+  {
+    "identifier": "engine:studio:snooze-labs:fangs-for-nothing",
+    "name": "Fangs for Nothing",
+    "provider": "snooze-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/47be76413da1551b41a88ca7909eb249.webp"
+  },
+  {
+    "identifier": "engine:studio:snowstudio:max-settings",
+    "name": "Max Settings",
+    "provider": "snowstudio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5c7610573896d3da9981867b9590a8cc.webp"
+  },
+  {
+    "identifier": "engine:studio:sore-loser:beetle-the-clock",
+    "name": "Beetle the Clock",
+    "provider": "sore-loser",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5d3ceb127c56ea764b0e29b1679bfca0.webp"
+  },
+  {
+    "identifier": "engine:studio:sp-games:trash-exe",
+    "name": "Trash Exe",
+    "provider": "sp-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/667ac1f920548316d7e202d054303052.webp"
+  },
+  {
+    "identifier": "engine:studio:spark-studios:toy-soldier",
+    "name": "Toy Soldier",
+    "provider": "spark-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/03db6bf29dcec8052e6dd542c8312d2e.webp"
+  },
+  {
+    "identifier": "engine:studio:spectre:midnight-swing",
+    "name": "Midnight Swing",
+    "provider": "spectre",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/39140374bb0b577fa1986781ab318381.webp"
+  },
+  {
+    "identifier": "engine:studio:spectre:threadline",
+    "name": "Threadline",
+    "provider": "spectre",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8f659b2c7a2ab2cd2c3c2c1cefce3790.webp"
+  },
+  {
+    "identifier": "engine:studio:spectrum-slots:seasons-eatings",
+    "name": "Seasons Eatings",
+    "provider": "spectrum-slots",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4fd710ea4ea585606de491b8faedfa7b.webp"
+  },
+  {
+    "identifier": "engine:studio:spicy-gaming:cruel-doctor",
+    "name": "Cruel Doctor",
+    "provider": "spicy-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c6b2e7da2e985fd06c3f79b6928b4ef2.webp"
+  },
+  {
+    "identifier": "engine:studio:spin-4-fun:monkeys-bounty",
+    "name": "Monkeys Bounty",
+    "provider": "spin-4-fun",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1cd5402384970401e405f0f995e596f8.webp"
+  },
+  {
+    "identifier": "engine:studio:spinify:elf-factory",
+    "name": "Elf Factory",
+    "provider": "spinify",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bd442f6858e587fb686843cd79b80e27.webp"
+  },
+  {
+    "identifier": "engine:studio:spinify:fat-knight",
+    "name": "Fat Knight",
+    "provider": "spinify",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/995065d6a3f66920a9d47b8926053200.webp"
+  },
+  {
+    "identifier": "engine:studio:spinova:jingle-bender",
+    "name": "Jingle Bender",
+    "provider": "spinova",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bd756bbbdeb9794e462716c05824f349.webp"
+  },
+  {
+    "identifier": "engine:studio:squiffy-slots:ganja-town",
+    "name": "Ganja Town",
+    "provider": "squiffy-slots",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/be9233ffe51c376a27e05d960c9df49b.webp"
+  },
+  {
+    "identifier": "engine:studio:squizive:backyard-brawl-dogs-vs-cats",
+    "name": "Backyard Brawl: Dogs vs Cats",
+    "provider": "squizive",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f348338527e339da01bd073c9cc98fe8.webp"
+  },
+  {
+    "identifier": "engine:studio:stickerbomb:old-tricks",
+    "name": "Old Tricks",
+    "provider": "stickerbomb",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b9cb462075e9c1f412ca1aaba036fc28.webp"
+  },
+  {
+    "identifier": "engine:studio:sticky-games:angry-grandpa",
+    "name": "Angry Grandpa",
+    "provider": "sticky-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/99fd395ccf65f3e464ee7868c81cebbd.webp"
+  },
+  {
+    "identifier": "engine:studio:sticky-games:dee-jay",
+    "name": "Dee Jay",
+    "provider": "sticky-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b679db74aa4f21b481bd8e95104e66a0.webp"
+  },
+  {
+    "identifier": "engine:studio:stormwick-gaming:stink-bomb",
+    "name": "Stink Bomb",
+    "provider": "stormwick-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9ea1b7067772c83b4513de988752cfcd.webp"
+  },
+  {
+    "identifier": "engine:studio:switchblade-labs:grimbite",
+    "name": "Grimbite",
+    "provider": "switchblade-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/29c8b37540c979e6def416b0f3d2e64c.webp"
+  },
+  {
+    "identifier": "engine:studio:t-ramp:black-pyre",
+    "name": "BLACK PYRE",
+    "provider": "t-ramp",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bde1185a7cb6d680387fefd21a751910.webp"
+  },
+  {
+    "identifier": "engine:studio:t-ramp:cow-nappers",
+    "name": "COW NAPPERS",
+    "provider": "t-ramp",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f9c04c68b414e3688f688659e9520f11.webp"
+  },
+  {
+    "identifier": "engine:studio:t-ramp:dusk-queen",
+    "name": "DUSK QUEEN",
+    "provider": "t-ramp",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2423a816cb55ceabfb9b70e30e8a8d1c.webp"
+  },
+  {
+    "identifier": "engine:studio:t-ramp:fire-knight",
+    "name": "Fire Knight",
+    "provider": "t-ramp",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/df10efa92f9afd1e415593eafe8b462e.webp"
+  },
+  {
+    "identifier": "engine:studio:t-ramp:gullty",
+    "name": "GULLTY",
+    "provider": "t-ramp",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/868eb08ea54241c962a96e5957413459.webp"
+  },
+  {
+    "identifier": "engine:studio:t-ramp:jelly-flop",
+    "name": "JELLY FLOP",
+    "provider": "t-ramp",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6be8baf189ad777e1aba016be86e2934.webp"
+  },
+  {
+    "identifier": "engine:studio:talon:tiki-blend",
+    "name": "Tiki Blend",
+    "provider": "talon",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c245c1e4927b9c65de7f3bc707db896c.webp"
+  },
+  {
+    "identifier": "engine:studio:therat-gaming:mixed-results",
+    "name": "Mixed Results",
+    "provider": "therat-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/17ff7b1a4bedde074955c18c00ca5d30.webp"
+  },
+  {
+    "identifier": "engine:studio:thunderbox-studios:storm-samurai",
+    "name": "Storm Samurai",
+    "provider": "thunderbox-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/27e4f7d7e1c13b0119dcdd1bde1c3b31.webp"
+  },
+  {
+    "identifier": "engine:studio:tigerz-blood:sake-me",
+    "name": "SAKE ME",
+    "provider": "tigerz-blood",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7616902f5bc90887530feb952be87c4b.webp"
+  },
+  {
+    "identifier": "engine:studio:tim-games-tom:last-card-standing",
+    "name": "Last Card Standing",
+    "provider": "tim-games-tom",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7fd4d6ee8ff211613b729088a987ceb0.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:bad-eggs",
+    "name": "Bad Eggs",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2afdb7ae6fc107b2557ece37518f6863.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:big-sugar-daddy",
+    "name": "Big Sugar Daddy",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f2173a630f85b862d847ba238e630b25.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:blackout",
+    "name": "BLACKOUT",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a88f09c5809d638242ccbed4ca9f8138.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:dam-it-dale",
+    "name": "Dam it Dale",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b8b927354f9997787edc038b8815762b.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:extra-cheesy",
+    "name": "Extra Cheesy",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a7154acee3bdb1918c71393e10c9d533.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:flush-it",
+    "name": "Flush It",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a42941221be4718f6be680d4daa2984a.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:fowl-ball",
+    "name": "Fowl Ball",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ba5e6218bde6455971d6c0c7693719e4.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:holy-mackerel",
+    "name": "Holy Mackerel",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/73efa2babb531484fec4d24250dce812.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:lawn-and-disorder",
+    "name": "Mow Madness",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d09a1985075867cd285fff6bb81c6bf7.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:one-more-pec",
+    "name": "One More Pec",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3e238428afc1f4168148bc9cb3b431a2.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:quill-spill",
+    "name": "Quill Spill",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bf4ead612f32a86917d86558c5460237.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:sticky-santa",
+    "name": "Sticky Santa",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/dacb5374817a0db3ef01f49d0457d016.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:super-size-me",
+    "name": "Super Size Me",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/524daa3577f2ed736f53c6b733a4cbdb.webp"
+  },
+  {
+    "identifier": "engine:studio:tinex-games:too-hot-to-handle",
+    "name": "Too Hot to Handle",
+    "provider": "tinex-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fbed105a02d38cee368629a8b86fa03f.webp"
+  },
+  {
+    "identifier": "engine:studio:tofu:goatlock",
+    "name": "GoatLock",
+    "provider": "tofu",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7b1cc9d876a7a0d3ac26f8e7f2eba8b4.webp"
+  },
+  {
+    "identifier": "engine:studio:total-fluke:what-elephant",
+    "name": "What Elephant",
+    "provider": "total-fluke",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/66ec5b451a6fd4ba0ac14c9dba00016d.webp"
+  },
+  {
+    "identifier": "engine:studio:trifecta:gaia-vs-krampus",
+    "name": "Gaia Vs Krampus",
+    "provider": "trifecta",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c096ff541b6c86118549cd8efac7e0a2.webp"
+  },
+  {
+    "identifier": "engine:studio:triton-labs:jingle-rush",
+    "name": "Jingle Rush",
+    "provider": "triton-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/eb5bd0fd0cf36c8d10275494276c859b.webp"
+  },
+  {
+    "identifier": "engine:studio:triton-labs:mojo-mike",
+    "name": "Mojo Mike",
+    "provider": "triton-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6eff48b8c5c20929f410eb26e44efdf5.webp"
+  },
+  {
+    "identifier": "engine:studio:tusk-gaming:saber-peak",
+    "name": "Saber Peak",
+    "provider": "tusk-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/12e97fa33d2ea27770df8056efda0b2d.webp"
+  },
+  {
+    "identifier": "engine:studio:twisted-soul-studios:gem-gremlin",
+    "name": "Gem Gremlin",
+    "provider": "twisted-soul-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bc183ea39d786d3583fee5f05f3cc353.webp"
+  },
+  {
+    "identifier": "engine:studio:twisted-soul-studios:hell-fighter",
+    "name": "Hell Fighter",
+    "provider": "twisted-soul-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/559e3f35b77dbfd8549463406fda6449.webp"
+  },
+  {
+    "identifier": "engine:studio:twisted-soul-studios:hell-grove",
+    "name": "Hell Grove",
+    "provider": "twisted-soul-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/795e8bad2f5cf2acfb29549355734469.webp"
+  },
+  {
+    "identifier": "engine:studio:twisted-soul-studios:mullet-mayhem",
+    "name": "Mullet Mayhem",
+    "provider": "twisted-soul-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bce84f714dd7d76148eaec24a737dbb8.webp"
+  },
+  {
+    "identifier": "engine:studio:twisted-soul-studios:rap-sheet",
+    "name": "Rap Sheet",
+    "provider": "twisted-soul-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0f012f20855cfceb5d95bba697c2578c.webp"
+  },
+  {
+    "identifier": "engine:studio:uncrop-games:coalition-wars",
+    "name": "Coalition Wars",
+    "provider": "uncrop-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5bb2a4b37933976b9788624ab1ae0bcd.webp"
+  },
+  {
+    "identifier": "engine:studio:upend-studios:but-wait",
+    "name": "BUT WAIT!",
+    "provider": "upend-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/2dfa6825beabcdac6d1a82b9925c74b8.webp"
+  },
+  {
+    "identifier": "engine:studio:upend-studios:hit-me",
+    "name": "HIT ME",
+    "provider": "upend-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/1f3f4c3080c2c303ca7cb6d46d56be6d.webp"
+  },
+  {
+    "identifier": "engine:studio:upend-studios:sprung",
+    "name": "SPRUNG",
+    "provider": "upend-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f908cc715eb8ce15a9490e179ba89dea.webp"
+  },
+  {
+    "identifier": "engine:studio:upend-studios:top-dog-darts",
+    "name": "Top Dog Darts",
+    "provider": "upend-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/44954b2f38478f0c381088e1d13ec0e2.webp"
+  },
+  {
+    "identifier": "engine:studio:upend-studios:trunk-shot",
+    "name": "Trunk Shot",
+    "provider": "upend-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d01236d13817175ec210950f466bb9cb.webp"
+  },
+  {
+    "identifier": "engine:studio:upend-studios:under-the-kilt",
+    "name": "Under the Kilt",
+    "provider": "upend-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9aec2d4cc7e71a028635b0e6d1f8b310.webp"
+  },
+  {
+    "identifier": "engine:studio:upend-studios:whole-lot",
+    "name": "Whole Lot",
+    "provider": "upend-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f6550d0111cc94278666121eca12509d.webp"
+  },
+  {
+    "identifier": "engine:studio:uppercut:immortal-empire",
+    "name": "Immortal Empire",
+    "provider": "uppercut",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/be1d4e54ee081da3c023034ca64f9467.webp"
+  },
+  {
+    "identifier": "engine:studio:uppercut:mad-cow",
+    "name": "Mad Cow",
+    "provider": "uppercut",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d17b0837a6743017671c55c7065eb685.webp"
+  },
+  {
+    "identifier": "engine:studio:uppercut:peacekeeper",
+    "name": "Peacekeeper",
+    "provider": "uppercut",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c6b292245d2f832f510762807972ee6b.webp"
+  },
+  {
+    "identifier": "engine:studio:uppercut:power-of-poseidon",
+    "name": "Power Of Poseidon",
+    "provider": "uppercut",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/544c3ff38e16e12dbd28a36c635b08a3.webp"
+  },
+  {
+    "identifier": "engine:studio:uppercut:sabertooth",
+    "name": "Sabertooth",
+    "provider": "uppercut",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/775afe1c5c90a5154fae7a882c203af9.webp"
+  },
+  {
+    "identifier": "engine:studio:useful-gaming:seasoned",
+    "name": "Seasoned",
+    "provider": "useful-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d67b10f0e9e514094d934506ec71f7d8.webp"
+  },
+  {
+    "identifier": "engine:studio:vandal:small-claims",
+    "name": "Small Claims",
+    "provider": "vandal",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/15c85ebcb2675da02d570d18f2cfd9a2.webp"
+  },
+  {
+    "identifier": "engine:studio:vandal:the-hungry-dryer",
+    "name": "THE HUNGRY DRYER",
+    "provider": "vandal",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6e103e80bcb8e742eafc85399e230ebb.webp"
+  },
+  {
+    "identifier": "engine:studio:vanta-labs:champagne-room",
+    "name": "Champagne Room",
+    "provider": "vanta-labs",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a77ccae7d22feb50709199b68854ada2.webp"
+  },
+  {
+    "identifier": "engine:studio:vantixgames:howl-shaman",
+    "name": "Howl Shaman",
+    "provider": "vantixgames",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/bf8b8339bd6ad7ce185c772499513327.webp"
+  },
+  {
+    "identifier": "engine:studio:vantixgames:keening-banshee",
+    "name": "Keening Banshee",
+    "provider": "vantixgames",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/21f85c2b5320a20210483e3242256cf9.webp"
+  },
+  {
+    "identifier": "engine:studio:vantixgames:raijin-storm",
+    "name": "Raijin Storm",
+    "provider": "vantixgames",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5930d395d5c8608e7e4e8ff6528395a0.webp"
+  },
+  {
+    "identifier": "engine:studio:vantixgames:rogue-elf",
+    "name": "Rogue Elf",
+    "provider": "vantixgames",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b736e5aa2a1996c273d0766c6e023438.webp"
+  },
+  {
+    "identifier": "engine:studio:vantixgames:sinful-seraph",
+    "name": "Sinful Seraph",
+    "provider": "vantixgames",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c0a73cc2149d4d321151ef9ed643bfa1.webp"
+  },
+  {
+    "identifier": "engine:studio:vantixgames:spray-queen",
+    "name": "Spray Queen",
+    "provider": "vantixgames",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3354d4b720d39d80c8ddedfa9d0e1a96.webp"
+  },
+  {
+    "identifier": "engine:studio:vantrel-gaming:borago-hive",
+    "name": "BORAGO HIVE",
+    "provider": "vantrel-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5c15f9eea8c82bc39e66f591fa1a5b2e.webp"
+  },
+  {
+    "identifier": "engine:studio:veniline:pachlands",
+    "name": "PATCHLANDS",
+    "provider": "veniline",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/62d93fb21bc01b3b0db8a4321b24f382.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:5-star-hotel",
+    "name": "5 Star Hotel",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/20ba7d586cb502fa5b43669e8c02a99f.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:a-bad-cat",
+    "name": "a bad cat",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e702fbcd8393af57c4edf6641276009e.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:adam-and-eve-2",
+    "name": "Adam and Eve 2",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/31a0d2ca8e3496a58932507ff4551dbc.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:agio-fos",
+    "name": "Agio Fos",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d06687950de9b957b176973dfe2e2bdf.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:all-night-eddie",
+    "name": "All Night Eddie",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/51757d934c49fe72c4899ae822af4493.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:ark-of-worms",
+    "name": "Ark of Worms",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/500303d0b724ec755874fcee9eecdce1.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:brass-barrage",
+    "name": "Brass Barrage",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/11451ddb20e28de1cbac3de79b5fd4e9.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:cleanshot",
+    "name": "#Cleanshot",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c36c46a252fb635cd1d456380aa08007.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:constantine-christmas",
+    "name": "Constantine Christmas",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ff12b9db3b5267c2b7546bd3b9e0dd7b.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:corn",
+    "name": "#corn",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e3fedd5a89a90e3cff5fbdb2dc0506cd.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:derailed",
+    "name": "Derailed",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6cbbdc119facb3298d9ba76e7786927a.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:gonefishing",
+    "name": "#GoneFishing",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/28bd1837fa741201707a9fb73dc55010.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:ivan",
+    "name": "Ivan",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d5501681aae33a9f52695bfd9c357619.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:jericho",
+    "name": "Jericho",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4521e9b825ed545a4932c0a90c180206.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:jonah-2",
+    "name": "Jonah 2",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/810049f8d792704e983ca63e882e8efa.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:jujus-secret",
+    "name": "Jujus Secret",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/62203d40a3be0f29647fa29d888c855e.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:jungle-juju-3",
+    "name": "Jungle Juju 3",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/189bdf61010ccea90ea04b041d714330.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:messiah",
+    "name": "Messiah",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/37d04fc24209055cd875474a23f366d6.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:stunt-double",
+    "name": "Stunt Double",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5d5198403d1863a20d4498a47fde8432.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:tome-of-exorcism-2",
+    "name": "Tome Of Exorcism 2",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/fed16a3d989121e6c27c0c7ed220be2f.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:ukraine",
+    "name": "Ukraine",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/48abcc1ea0c1a32116f3183811036eaa.webp"
+  },
+  {
+    "identifier": "engine:studio:venos-studio:worm-hole",
+    "name": "Worm Hole",
+    "provider": "venos-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e032aeb505106c3ef89b141dc5a93116.webp"
+  },
+  {
+    "identifier": "engine:studio:vertigo-gaming:anubis-s-queen",
+    "name": "Anubis's Queen",
+    "provider": "vertigo-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b56f8d63c84e86113a24864833da556f.webp"
+  },
+  {
+    "identifier": "engine:studio:vertigo-gaming:sandman",
+    "name": "Sandman",
+    "provider": "vertigo-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/833977c9949bb343523f6c5c7bf3d181.webp"
+  },
+  {
+    "identifier": "engine:studio:vexorium-studios:thimble-trove",
+    "name": "Thimble Trove",
+    "provider": "vexorium-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/52959fc267d06925729d720a8c256c50.webp"
+  },
+  {
+    "identifier": "engine:studio:voidstudios:fruit-crush",
+    "name": "Fruit Crush",
+    "provider": "voidstudios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/13e660babd48064612814eb2c19d3994.webp"
+  },
+  {
+    "identifier": "engine:studio:voidstudios:gummy-mania",
+    "name": "Gummy Mania",
+    "provider": "voidstudios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/00cb7f9053cd0be765ef770980c4033a.webp"
+  },
+  {
+    "identifier": "engine:studio:wendigo:monster-motorworks",
+    "name": "MONSTER MOTORWORKS",
+    "provider": "wendigo",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7afe4420a47e8f35f8902e4a7464248e.webp"
+  },
+  {
+    "identifier": "engine:studio:wensen-studio:gift-of-madness",
+    "name": "Gift Of Madness",
+    "provider": "wensen-studio",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a3f592e7d9b0ba12c8d47c731d156928.webp"
+  },
+  {
+    "identifier": "engine:studio:white-out:hells-lawyer",
+    "name": "Hell's Lawyer",
+    "provider": "white-out",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5c6ac586bc43eb935f650e28ea2ee43a.webp"
+  },
+  {
+    "identifier": "engine:studio:wild-empire:gaslight-medium",
+    "name": "Gaslight Medium",
+    "provider": "wild-empire",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9a6aaa84661f1601f8136267eb117b36.webp"
+  },
+  {
+    "identifier": "engine:studio:wild-empire:grave-mistress",
+    "name": "Grave Mistress",
+    "provider": "wild-empire",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0b2a28e76c034175babbcfb36bcb4c2c.webp"
+  },
+  {
+    "identifier": "engine:studio:wild-empire:morrigan-rising",
+    "name": "Morrigan Rising",
+    "provider": "wild-empire",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c4b200da4487706282804d9f13476146.webp"
+  },
+  {
+    "identifier": "engine:studio:wild-empire:obsidian-huntress",
+    "name": "Obsidian Huntress",
+    "provider": "wild-empire",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/afdadc0bf7a2a59e101fdaa9114f5bcc.webp"
+  },
+  {
+    "identifier": "engine:studio:wild-empire:onryo-seal",
+    "name": "Onryo Seal",
+    "provider": "wild-empire",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c7ec20826050e91f1d6ee4c633779661.webp"
+  },
+  {
+    "identifier": "engine:studio:wild-empire:roo-late",
+    "name": "Roo Late",
+    "provider": "wild-empire",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b9cfa6257b3cc2318f17cd357e39712d.webp"
+  },
+  {
+    "identifier": "engine:studio:wilson-studios:high-santa",
+    "name": "High Santa",
+    "provider": "wilson-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/02c82a2a45abe4000842bc52bc7c94be.webp"
+  },
+  {
+    "identifier": "engine:studio:wilson-studios:high-wilson",
+    "name": "High Wilson",
+    "provider": "wilson-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/76bb6e8b2c438d170168cc753e27f7e7.webp"
+  },
+  {
+    "identifier": "engine:studio:wishingwell:candy-mate",
+    "name": "Candy Mate",
+    "provider": "wishingwell",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/a365e0858e6b665c4305ced3339659b2.webp"
+  },
+  {
+    "identifier": "engine:studio:wishingwell:joust-kidding",
+    "name": "Lance Encounter",
+    "provider": "wishingwell",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/b0b60f2b2707c18c56978da3044d0b18.webp"
+  },
+  {
+    "identifier": "engine:studio:wishingwell:main-squeeze",
+    "name": "Main Squeeze",
+    "provider": "wishingwell",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c8afd190e0a6e04ae15a99cc99fe8d19.webp"
+  },
+  {
+    "identifier": "engine:studio:wishingwell:off-the-shelf",
+    "name": "Off the Shelf",
+    "provider": "wishingwell",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/45ddddf3532624e516993b0862c2a803.webp"
+  },
+  {
+    "identifier": "engine:studio:wishingwell:pageburner",
+    "name": "Pageburner",
+    "provider": "wishingwell",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/26e6b1b9e14c586690fe029444555f2a.webp"
+  },
+  {
+    "identifier": "engine:studio:wishingwell:soil-mates",
+    "name": "Soil Mates",
+    "provider": "wishingwell",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e6e1a21c84941d821cf17194b8d4b953.webp"
+  },
+  {
+    "identifier": "engine:studio:wishingwell:swelloween",
+    "name": "Swelloween",
+    "provider": "wishingwell",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5c8e41acd26bd2b61f30173dbc0527ce.webp"
+  },
+  {
+    "identifier": "engine:studio:wizard-hat:spacevikings",
+    "name": "Space Vikings",
+    "provider": "wizard-hat",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7433bef4181c441bc362f3b792e7cd26.webp"
+  },
+  {
+    "identifier": "engine:studio:wok-gaming:ratolombia",
+    "name": "Ratolombia",
+    "provider": "wok-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/7f140544b0f1b1dafb2e7ae5811227ca.webp"
+  },
+  {
+    "identifier": "engine:studio:wombat-nomad:last-gas",
+    "name": "Last Gas",
+    "provider": "wombat-nomad",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/8300ec746c9bd3e87acfba1e7cae9019.webp"
+  },
+  {
+    "identifier": "engine:studio:wombat-nomad:oni-alley",
+    "name": "Oni Alley",
+    "provider": "wombat-nomad",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/3d193ff4274e75a2a868d0b46022dccb.webp"
+  },
+  {
+    "identifier": "engine:studio:worst-games:worst-vampire-ever",
+    "name": "Worst Vampire Ever",
+    "provider": "worst-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/44cd75b9ac9dbcda247d5be7689bcf52.webp"
+  },
+  {
+    "identifier": "engine:studio:wyrmlight-games:green-candle",
+    "name": "Green Candle",
+    "provider": "wyrmlight-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/62bb572660ce56e2a97f217b33a75d1f.webp"
+  },
+  {
+    "identifier": "engine:studio:wyrmlight-games:mines-xtreme",
+    "name": "Mines Xtreme",
+    "provider": "wyrmlight-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e1891874a4b446837327654ebba779c7.webp"
+  },
+  {
+    "identifier": "engine:studio:wyrmlight-games:spitmas",
+    "name": "SpitMas",
+    "provider": "wyrmlight-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e91732b8c6dfff53d8edfa336d455131.webp"
+  },
+  {
+    "identifier": "engine:studio:wyrmlight-games:tidebreaker",
+    "name": "Tidebreaker",
+    "provider": "wyrmlight-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/240bce4ac5c2a8fa59c8db1c600d0fba.webp"
+  },
+  {
+    "identifier": "engine:studio:wyrmlight-games:upper-decky",
+    "name": "Upper Decky",
+    "provider": "wyrmlight-games",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/99601aff6ef1f18efbbbb90396acbe31.webp"
+  },
+  {
+    "identifier": "engine:studio:xposed-studios:godstrike",
+    "name": "Godstrike",
+    "provider": "xposed-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/ff0467930d1f53e9527628e1bad84504.webp"
+  },
+  {
+    "identifier": "engine:studio:xposed-studios:grave-robber",
+    "name": "Grave Robber",
+    "provider": "xposed-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0b62424d40b30b222a148dc0cc3d8012.webp"
+  },
+  {
+    "identifier": "engine:studio:xposed-studios:wild-punch",
+    "name": "Wild Punch",
+    "provider": "xposed-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/169955b0decd262c97aaf37e11a5dbb7.webp"
+  },
+  {
+    "identifier": "engine:studio:yikes:gorehook",
+    "name": "GOREHOOK",
+    "provider": "yikes",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/f46f31f7f87eaec4d6a7bd9ee6ba1bf5.webp"
+  },
+  {
+    "identifier": "engine:studio:yuthies:brieg-and-aurorass",
+    "name": "Brieg and Aurora",
+    "provider": "yuthies",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/93d51a534bbdace65a943a764ea5e935.webp"
+  },
+  {
+    "identifier": "engine:studio:z-gaming:cursed-steel",
+    "name": "Cursed Steel",
+    "provider": "z-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/c44ae7d9d3dd0af68aea454711ac8f28.webp"
+  },
+  {
+    "identifier": "engine:studio:zanphase-studios:fresnel",
+    "name": "Fresnel",
+    "provider": "zanphase-studios",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/903f62ef1058214b791b5cede63842a1.webp"
+  },
+  {
+    "identifier": "engine:studio:zerind:inkwing",
+    "name": "INKWING",
+    "provider": "zerind",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d675121cd139ab9b2b63c1c7c82d5a72.webp"
+  },
+  {
+    "identifier": "engine:studio:zillabyte-gaming:zillabyte-rune-rising",
+    "name": "Rune Rising",
+    "provider": "zillabyte-gaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6df672e0daf21e50b5cf57b7b4349c9d.webp"
+  },
+  {
+    "identifier": "engine:studio:zipmouth:pantomonium",
+    "name": "Pantomonium",
+    "provider": "zipmouth",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/5d82a16068eaf12a09cce56d90ce1eb5.webp"
+  },
+  {
+    "identifier": "engine:studio:zongaming:moonsand-mender",
+    "name": "Moonsand Mender",
+    "provider": "zongaming",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4945e41f42967b9fbd91d927e5c7b020.webp"
+  },
+  {
+    "identifier": "hacksawg:Diner51",
+    "name": "Diner 51",
+    "provider": "hacksawg",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/4a361c00fd4497791b10d0fbb7b0524d.webp"
+  },
+  {
+    "identifier": "hacksawg:DonnyDoughOG",
+    "name": "Donny Dough OG",
+    "provider": "hacksawg",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/326e87e7d8642f3a4cf1f54da5c35c75.webp"
+  },
+  {
+    "identifier": "hacksawg:EclipsePrincess",
+    "name": "Eclipse Princess",
+    "provider": "hacksawg",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d39ef4c69cee29d858b3aa5a0d06e283.webp"
+  },
+  {
+    "identifier": "hacksawg:HACKEDHandofAnubis",
+    "name": "HACKED Hand of Anubis",
+    "provider": "hacksawg",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "hacksawg:LeadforLunch",
+    "name": "Lead for Lunch",
+    "provider": "hacksawg",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/57987bdf9972766f1db76afaaa68f9b1.webp"
+  },
+  {
+    "identifier": "hacksawg:RedHotChiliClovers",
+    "name": "Red Hot Chili Clovers",
+    "provider": "hacksawg",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "hacksawg:ThroneofGoldHoldAndWin",
+    "name": "Throne of Gold Hold & Win",
+    "provider": "hacksawg",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/9b3fc53b42d80c9e50c8275c79f03894.webp"
+  },
+  {
+    "identifier": "hacksawg:ValhallaCrazySummer",
+    "name": "Valhalla: Crazy Summer",
+    "provider": "hacksawg",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "nolimit:Wasted",
+    "name": "Wasted - Community Service",
+    "provider": "nolimit",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/e4b8b2a54c6c40fc60eb11199702e30d.webp"
+  },
+  {
+    "identifier": "pgsoft:SlimeKingdom",
+    "name": "Slime Kingdom",
+    "provider": "pgsoft",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "popiplay:BisonBowl",
+    "name": "Bison Bowl",
+    "provider": "popiplay",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/94998d01e0fcc4948307be67d729b1b6.webp"
+  },
+  {
+    "identifier": "popiplay:PigsontheRun",
+    "name": "Pigs on the Run",
+    "provider": "popiplay",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/0fd29a8bbc7ffeabde7e237d6648c6d8.webp"
+  },
+  {
+    "identifier": "pragmaticexternal:BigBassClusterCatch",
+    "name": "Big Bass Cluster Catch",
+    "provider": "pragmaticexternal",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "pragmaticexternal:GreatGreatGhosts",
+    "name": "Great Great Ghosts",
+    "provider": "pragmaticexternal",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "pragmaticexternal:Pump",
+    "name": "Pump+",
+    "provider": "pragmaticexternal",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "redtiger:TrailofDeath",
+    "name": "Trail of Death",
+    "provider": "redtiger",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/d75bc289239518913ee6af0f4522e2d2.webp"
+  },
+  {
+    "identifier": "spnmnl:1ReelMajesticPolarBear",
+    "name": "1 Reel - Majestic Polar Bear",
+    "provider": "spnmnl",
+    "producer": "",
+    "artwork_url": "https://trashguy.me/slot-artwork/roulo-sync/6fc0d65d564d7887ee99c4b2de04f8a9.webp"
+  },
+  {
+    "identifier": "spnmnl:KingOfTrash",
+    "name": "King Of Trash",
+    "provider": "spnmnl",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "spnmnl:TheReindeerExpressHoldAndHit3x5",
+    "name": "The Reindeer Express - Hold & Hit 3x5",
+    "provider": "spnmnl",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "voltent:ProsperityFrog",
+    "name": "Prosperity Frog",
+    "provider": "voltent",
+    "producer": "",
+    "artwork_url": null
+  },
+  {
+    "identifier": "zillion:XmasBuffaloNileGold",
+    "name": "Xmas Buffalo: Nile Gold",
+    "provider": "zillion",
+    "producer": "",
+    "artwork_url": null
+  }
+]
