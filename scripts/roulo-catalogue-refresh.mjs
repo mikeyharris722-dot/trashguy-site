@@ -27,18 +27,21 @@ try {
     browser=await chromium.launch();
     page=await browser.newPage();
     let blocked=false;
+    const pageErrors=[],catalogueResponses=[];
+    page.on('pageerror',error=>pageErrors.push(error.message));
     page.on('response',response=>{
       const url=response.url();
+      if(/(api\.roulobets\.com\/api\/(games\/catalog|engine)|game-maps\/byKey\.json)/.test(url))catalogueResponses.push({url,status:response.status()});
       if(/api\.roulobets\.com\/api\/(games\/catalog|engine)/.test(url)&&[401,403,429].includes(response.status())) blocked=true;
       if(response.request().resourceType()==='image'&&response.ok()&&/^(https:\/\/(api\.roulobets\.com|studio\.engine\.io)\/)/.test(url)) {
         const pending=response.body().catch(()=>null);imageBodies.set(url,pending);
       }
     });
-    const navigation=await page.goto('https://roulobets.com/casino/slots?sort=new-releases',{waitUntil:'domcontentloaded',timeout:60000});
+    const navigation=await page.goto('https://roulobets.com/casino/slots',{waitUntil:'domcontentloaded',timeout:60000});
     console.log('Public listing HTTP '+navigation?.status());
     const gameLinks=page.locator('a[href^="/casino/slots/"],a[href^="/casino/engine/"]');
     try{await gameLinks.first().waitFor({timeout:60000});}catch{
-      const diagnostic={status:navigation?.status(),title:await page.title(),message:(await page.locator('body').innerText()).slice(0,900)};
+      const diagnostic={status:navigation?.status(),title:await page.title(),headings:await page.getByRole('heading').allTextContents(),pageErrors,catalogueResponses};
       await fs.writeFile('.local/roulo-refresh-report.json',JSON.stringify({ok:false,diagnostic},null,2));
       console.log(JSON.stringify(diagnostic));
       throw Error('Roulo did not expose game cards to the hosted browser. Existing catalogue retained.');
