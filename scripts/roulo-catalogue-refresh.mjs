@@ -15,6 +15,7 @@ const current=(await liveResponse.json()).games;
 if(!Array.isArray(current)||current.length<1000)throw Error('Current catalogue invalid');
 let browser,page,cards,reported=0;
 const imageBodies=new Map();
+await fs.mkdir('.local',{recursive:true});
 if(assetManifest>=0){
   const manifest=JSON.parse(await fs.readFile(args[assetManifest+1],'utf8'));
   for(const asset of manifest.assets||[])imageBodies.set(asset.url,fs.readFile(asset.path).catch(()=>null));
@@ -33,9 +34,15 @@ try {
         const pending=response.body().catch(()=>null);imageBodies.set(url,pending);
       }
     });
-    await page.goto('https://roulobets.com/casino/slots?sort=new-releases',{waitUntil:'domcontentloaded',timeout:60000});
+    const navigation=await page.goto('https://roulobets.com/casino/slots?sort=new-releases',{waitUntil:'domcontentloaded',timeout:60000});
+    console.log('Public listing HTTP '+navigation?.status());
     const gameLinks=page.locator('a[href^="/casino/slots/"],a[href^="/casino/engine/"]');
-    await gameLinks.first().waitFor({timeout:60000});
+    try{await gameLinks.first().waitFor({timeout:60000});}catch{
+      const diagnostic={status:navigation?.status(),title:await page.title(),message:(await page.locator('body').innerText()).slice(0,900)};
+      await fs.writeFile('.local/roulo-refresh-report.json',JSON.stringify({ok:false,diagnostic},null,2));
+      console.log(JSON.stringify(diagnostic));
+      throw Error('Roulo did not expose game cards to the hosted browser. Existing catalogue retained.');
+    }
     if(blocked)throw Error('Roulo restricted hosted catalogue access. Existing catalogue retained.');
     const sort=page.getByRole('button',{name:'Sort by',exact:true});
     if(!(await sort.innerText()).includes('New Releases')){
